@@ -14,4 +14,5 @@ jobs:
           FB_PAGE_ID: me
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           VENTANA: "08:00-23:30"
+          TELEGRAM_CANAL: "https://t.me/recetasdeairfryer_es"
         run: python3 publicar_facebook.py

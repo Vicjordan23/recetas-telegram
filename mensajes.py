@@ -38,6 +38,12 @@ def elegir(mensajes, segundos=1800):
     return next(m for m in mensajes if m["n"] == n)
 
 
+def con_utm(url, fuente):
+    """Añade UTM para medir en GA4 de qué red llegan las visitas (fuente = 'telegram' o 'facebook')."""
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}utm_source={fuente}&utm_medium=social&utm_campaign=automatico"
+
+
 def sin_enlace(texto):
     """Quita la linea del enlace (en Facebook el enlace va aparte, como tarjeta)."""
     lineas = [l for l in texto.splitlines() if not URL.search(l)]

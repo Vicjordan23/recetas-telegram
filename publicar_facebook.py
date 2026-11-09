@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime
 
-from mensajes import cargar, elegir, sin_enlace
+from mensajes import cargar, con_utm, elegir, sin_enlace
 
 API = "https://graph.facebook.com/v21.0"
 
@@ -42,6 +42,7 @@ def main():
         print("Fuera de la ventana horaria; no se publica.")
         return
     m = elegir(cargar())
+    m = {**m, "url": con_utm(m["url"], "facebook")}
     texto = sin_enlace(m["texto"])
     canal = os.environ.get("TELEGRAM_CANAL", "")
     if canal:
