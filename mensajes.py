@@ -5,9 +5,11 @@ Formato del archivo: bloques que empiezan con una linea  ━━━ N · TIPO ━
 Cada bloque lleva una linea con el enlace (👉 https://recetasdeairfryer.com/...).
 Solo biblioteca estandar.
 """
+import os
 import random
 import re
 import time
+from datetime import date
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -15,16 +17,30 @@ CABECERA = re.compile(r"^━━━ (\d+) · ([^━\n]+?) ━━━[ \t]*$", re.M
 URL = re.compile(r"https://recetasdeairfryer\.com/[^\s<>\"']+")
 
 
+# Mensajes que caducan: (ultimo dia en que se publican, patron). Pasada esa fecha dejan de salir.
+# Black Friday 2026 termina el 30/11/2026 (acordado con Vic el 09/11/2026).
+CADUCAN = [(date(2026, 11, 30), re.compile(r"black friday", re.I))]
+
+
+def _hoy():
+    """HOY=AAAA-MM-DD fuerza la fecha (solo para probar)."""
+    forzada = os.environ.get("HOY")
+    return date.fromisoformat(forzada) if forzada else date.today()
+
+
 def cargar(ruta=None):
-    """Devuelve [{'n': int, 'tipo': str, 'texto': str, 'url': str}] solo con los que tienen enlace."""
+    """Devuelve [{'n': int, 'tipo': str, 'texto': str, 'url': str}] solo con los que tienen enlace
+    y no han caducado."""
     t = (ruta or AQUI / "mensajes.txt").read_text(encoding="utf-8")
+    hoy = _hoy()
     marcas = list(CABECERA.finditer(t))
     res = []
     for i, m in enumerate(marcas):
         fin = marcas[i + 1].start() if i + 1 < len(marcas) else len(t)
         cuerpo = t[m.end():fin].strip()
         u = URL.search(cuerpo)
-        if cuerpo and u:
+        caducado = any(hoy > limite and rx.search(cuerpo) for limite, rx in CADUCAN)
+        if cuerpo and u and not caducado:
             res.append({"n": int(m.group(1)), "tipo": m.group(2).strip(), "texto": cuerpo, "url": u.group(0)})
     return res
 
