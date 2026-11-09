@@ -1,0 +1,17 @@
+name: Publicar en Telegram
+
+on:
+  workflow_dispatch: {}       # lo dispara cron-job.org cada 30 min; tambien vale el boton "Run workflow"
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar el mensaje de esta franja
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VENTANA: "08:00-23:30"
+        run: python3 publicar_telegram.py

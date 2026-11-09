@@ -1,0 +1,18 @@
+# Publicación automática de recetasdeairfryer.com en Telegram y Facebook
+
+Copia el sistema del canal Tesla (`Proyectos/telegram-tesla/`), pero el contenido son los mensajes de `mensajes.txt`
+(copia de `Proyectos/whatsapp-mensajes.txt`).
+
+- `mensajes.py`: lee los bloques `━━━ N · TIPO ━━━`, saca el enlace y elige el mensaje de cada franja de 30 min
+  (lista barajada con semilla 2026; no se repite hasta acabar la vuelta; Telegram y Facebook comparten franja).
+- `publicar_telegram.py`: cada 30 min, 08:00-23:30 (hora de Madrid). Texto del mensaje + vista previa del enlace + botón «Leer en la web».
+- `publicar_facebook.py`: 5 al día (`0 9,12,16,19,22 * * *`). Texto sin el enlace + `link` (tarjeta con foto).
+- Flujos en `.github/workflows/` (solo `workflow_dispatch`); los dispara **cron-job.org** con POST a
+  `https://api.github.com/repos/<usuario>/<repo>/actions/workflows/<flujo>.yml/dispatches` y cuerpo `{"ref":"main"}`.
+- Secretos del repo: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `FB_PAGE_TOKEN` (token de la página «Recetas de airfryer»; `FB_PAGE_ID` va fijo a `me`).
+
+## Cada vez que se añada un mensaje a WhatsApp
+Copiar `Proyectos/whatsapp-mensajes.txt` sobre `mensajes.txt` y subirlo al repo (commit + push).
+
+## Pruebas locales (no envían nada)
+`python publicar_telegram.py --prueba --forzar` y `python publicar_facebook.py --prueba --forzar`
