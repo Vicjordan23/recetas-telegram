@@ -2,7 +2,7 @@ name: Mensajes de WhatsApp del dia
 
 on:
   schedule:
-    - cron: "30 6 * * *"      # 06:30 UTC = 07:30/08:30 en Madrid
+    - cron: "0 9 * * *"       # 09:00 UTC = 10:00 en Madrid en invierno (11:00 en verano: cambiar a "0 8" el 29/03/2027)
   workflow_dispatch: {}       # tambien vale el boton "Run workflow" o cron-job.org
 
 jobs:
