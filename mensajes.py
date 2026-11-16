@@ -19,7 +19,7 @@ URL = re.compile(r"https://recetasdeairfryer\.com/[^\s<>\"']+")
 
 # Mensajes que caducan: (ultimo dia en que se publican, patron). Pasada esa fecha dejan de salir.
 # Black Friday 2026 termina el 30/11/2026 (acordado con Vic el 09/11/2026).
-CADUCAN = [(date(2026, 11, 30), re.compile(r"black friday", re.I))]
+CADUCAN = [(date(2026, 11, 30), re.compile(r"black friday|cyber monday", re.I))]
 
 
 def _hoy():
