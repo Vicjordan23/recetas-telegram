@@ -16,3 +16,6 @@ Copiar `Proyectos/whatsapp-mensajes.txt` sobre `mensajes.txt` y subirlo al repo 
 
 ## Pruebas locales (no envían nada)
 `python publicar_telegram.py --prueba --forzar` y `python publicar_facebook.py --prueba --forzar`
+
+## Botón «Ver en Amazon.es» (desde 25/11/2026)
+Los mensajes de tipo REVIEW llevan un segundo botón que abre el producto en Amazon con la etiqueta `freidorastelegram-21`. El ASIN sale de `asin_map.json` (URL de la reseña -> ASIN). Tras publicar reseñas nuevas: `python generar_asin_map.py` y subir `asin_map.json` (commit + push).

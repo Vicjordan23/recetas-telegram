@@ -32,12 +32,33 @@ def dentro_de_ventana(texto):
     return ini.strip() <= ahora <= fin.strip()
 
 
+TAG_TELEGRAM = "freidorastelegram-21"
+
+
+def asin_de(url_base):
+    """ASIN del producto de una reseña (asin_map.json, generado leyendo las páginas); None si no hay."""
+    try:
+        ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "asin_map.json")
+        with open(ruta, encoding="utf-8") as f:
+            return json.load(f).get(url_base)
+    except Exception:
+        return None
+
+
+def botones(m):
+    fila = [{"text": "📖 Leer en la web", "url": m["url"]}]
+    asin = asin_de(m.get("base", ""))
+    if asin:
+        fila.append({"text": "🛒 Ver en Amazon.es", "url": f"https://www.amazon.es/dp/{asin}?tag={TAG_TELEGRAM}"})
+    return [fila]
+
+
 def enviar(token, chat, m):
     cuerpo = {
         "chat_id": chat,
         "text": m["texto"],
         "link_preview_options": {"url": m["url"], "prefer_large_media": True, "show_above_text": False},
-        "reply_markup": {"inline_keyboard": [[{"text": "📖 Leer en la web", "url": m["url"]}]]},
+        "reply_markup": {"inline_keyboard": botones(m)},
     }
     req = urllib.request.Request(
         f"https://api.telegram.org/bot{token}/sendMessage",
@@ -57,9 +78,9 @@ def main():
         return
     m = elegir(cargar())
     destino = con_utm(m["url"], "telegram", etiqueta(m))
-    m = {**m, "texto": m["texto"].replace(m["url"], destino), "url": destino}
+    m = {**m, "texto": m["texto"].replace(m["url"], destino), "base": m["url"], "url": destino}
     if "--prueba" in args:
-        print(f"[#{m['n']} {m['tipo']}]\n{m['texto']}\n\nVISTA PREVIA -> {m['url']}")
+        print(f"[#{m['n']} {m['tipo']}]\n{m['texto']}\n\nVISTA PREVIA -> {m['url']}\nBOTONES -> {botones(m)}")
         return
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
     if not token or not chat:
