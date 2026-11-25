@@ -54,10 +54,19 @@ def elegir(mensajes, segundos=1800):
     return next(m for m in mensajes if m["n"] == n)
 
 
-def con_utm(url, fuente):
-    """Añade UTM para medir en GA4 de qué red llegan las visitas (fuente = 'telegram' o 'facebook')."""
+def con_utm(url, fuente, contenido=None):
+    """Añade UTM para medir en GA4 de qué red llegan las visitas (fuente = 'telegram' o 'facebook').
+    contenido (opcional) = 'tipo-numero' del mensaje, para saber qué tipo de mensaje atrae más clics."""
     sep = "&" if "?" in url else "?"
-    return f"{url}{sep}utm_source={fuente}&utm_medium=social&utm_campaign=automatico"
+    base = f"{url}{sep}utm_source={fuente}&utm_medium=social&utm_campaign=automatico"
+    return f"{base}&utm_content={contenido}" if contenido else base
+
+
+def etiqueta(m):
+    """'review-781', 'receta-12'... (solo minusculas, sin tildes ni espacios) para utm_content."""
+    base = m["tipo"].split("(")[0].split(" enviar")[0].lower().translate(str.maketrans("áéíóúñ", "aeioun"))
+    tipo = re.sub(r"[^a-z0-9]+", "", base)
+    return f"{tipo}-{m['n']}"
 
 
 def sin_enlace(texto):

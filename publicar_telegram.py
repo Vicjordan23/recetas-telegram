@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime
 
-from mensajes import cargar, con_utm, elegir
+from mensajes import cargar, con_utm, elegir, etiqueta
 
 
 def dentro_de_ventana(texto):
@@ -56,7 +56,7 @@ def main():
         print("Fuera de la ventana horaria; no se publica.")
         return
     m = elegir(cargar())
-    destino = con_utm(m["url"], "telegram")
+    destino = con_utm(m["url"], "telegram", etiqueta(m))
     m = {**m, "texto": m["texto"].replace(m["url"], destino), "url": destino}
     if "--prueba" in args:
         print(f"[#{m['n']} {m['tipo']}]\n{m['texto']}\n\nVISTA PREVIA -> {m['url']}")
