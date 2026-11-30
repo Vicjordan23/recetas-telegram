@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime
 
-from mensajes import cargar, con_utm, elegir, etiqueta
+from mensajes import cargar, con_utm, elegir_telegram, etiqueta
 
 
 def dentro_de_ventana(texto):
@@ -45,12 +45,25 @@ def asin_de(url_base):
         return None
 
 
+AVISO_AFILIADO = "ℹ️ El botón de Amazon es un enlace de afiliado."
+
+
 def botones(m):
-    fila = [{"text": "📖 Leer en la web", "url": m["url"]}]
+    """Reseña: Amazon arriba, a todo el ancho; la web debajo. Resto: solo la web."""
+    filas = [[{"text": "📖 Leer en la web", "url": m["url"]}]]
     asin = asin_de(m.get("base", ""))
     if asin:
-        fila.append({"text": "🛒 Ver en Amazon.es", "url": f"https://www.amazon.es/dp/{asin}?tag={TAG_TELEGRAM}"})
-    return [fila]
+        filas.insert(0, [{"text": "🛒 Ver en Amazon.es", "url": f"https://www.amazon.es/dp/{asin}?tag={TAG_TELEGRAM}"}])
+    return filas
+
+
+def preparar(m):
+    """Añade UTM al enlace y, si el mensaje lleva boton de Amazon, el aviso de afiliado."""
+    destino = con_utm(m["url"], "telegram", etiqueta(m))
+    texto = m["texto"].replace(m["url"], destino)
+    if asin_de(m["url"]):
+        texto += f"\n\n{AVISO_AFILIADO}"
+    return {**m, "texto": texto, "base": m["url"], "url": destino}
 
 
 def enviar(token, chat, m):
@@ -76,9 +89,7 @@ def main():
     if "--forzar" not in args and not dentro_de_ventana(os.environ.get("VENTANA", "")):
         print("Fuera de la ventana horaria; no se publica.")
         return
-    m = elegir(cargar())
-    destino = con_utm(m["url"], "telegram", etiqueta(m))
-    m = {**m, "texto": m["texto"].replace(m["url"], destino), "base": m["url"], "url": destino}
+    m = preparar(elegir_telegram(cargar(), lambda x: x["tipo"].upper().startswith("REVIEW") and bool(asin_de(x["url"]))))
     if "--prueba" in args:
         print(f"[#{m['n']} {m['tipo']}]\n{m['texto']}\n\nVISTA PREVIA -> {m['url']}\nBOTONES -> {botones(m)}")
         return

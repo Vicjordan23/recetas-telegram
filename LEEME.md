@@ -19,3 +19,6 @@ Copiar `Proyectos/whatsapp-mensajes.txt` sobre `mensajes.txt` y subirlo al repo 
 
 ## Botón «Ver en Amazon.es» (desde 25/11/2026)
 Los mensajes de tipo REVIEW llevan un segundo botón que abre el producto en Amazon con la etiqueta `freidorastelegram-21`. El ASIN sale de `asin_map.json` (URL de la reseña -> ASIN). Tras publicar reseñas nuevas: `python generar_asin_map.py` y subir `asin_map.json` (commit + push).
+
+## Alternancia reseñas / resto (desde 30/11/2026, solo Telegram)
+En punto sale una reseña con botón «Ver en Amazon.es» (arriba) y aviso de enlace de afiliado; a y media, recetas, guías, comparativas, etc. (`elegir_telegram` en `mensajes.py`). Facebook sigue eligiendo al azar entre todo.

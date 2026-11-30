@@ -54,6 +54,20 @@ def elegir(mensajes, segundos=1800):
     return next(m for m in mensajes if m["n"] == n)
 
 
+def elegir_telegram(mensajes, con_amazon, segundos=1800):
+    """Telegram alterna (Vic, 30/11/2026): en punto, una reseña con botón de Amazon; a y media, el resto
+    (recetas, guias, comparativas...). con_amazon(m) dice si el mensaje lleva boton. Cada grupo da su
+    propia vuelta sin repetir."""
+    franja = int(time.time() // segundos)
+    resenas = [m for m in mensajes if con_amazon(m)]
+    resto = [m for m in mensajes if not con_amazon(m)]
+    grupo = (resenas if franja % 2 == 0 else resto) or mensajes
+    ns = sorted(m["n"] for m in grupo)
+    random.Random(2026).shuffle(ns)
+    n = ns[(franja // 2) % len(ns)]
+    return next(m for m in grupo if m["n"] == n)
+
+
 def con_utm(url, fuente, contenido=None):
     """Añade UTM para medir en GA4 de qué red llegan las visitas (fuente = 'telegram' o 'facebook').
     contenido (opcional) = 'tipo-numero' del mensaje, para saber qué tipo de mensaje atrae más clics."""
