@@ -229,6 +229,8 @@ def anadir(video, textos, desde, raiz=AQUI):
         entrada["telegram"] = {"texto": entrada["telegram"], "botones": botones}
     if not any(entrada[red] for red in REDES):
         raise Fallo("El archivo de textos no tiene secciones «## Facebook» ni «## Instagram»")
+    if seccion(texto, "tiktok"):  # lo publica publicar_tiktok.py (API de Buffer)
+        entrada["tiktok"] = seccion(texto, "tiktok")
     ruta_cola.parent.mkdir(exist_ok=True)
     shutil.copyfile(str(video), str(raiz / entrada["video"]))
     escribir(ruta_cola, cola + [entrada])
