@@ -131,5 +131,29 @@
         ]
       ]
     }
+  },
+  {
+    "id": "raf-freidora-instant-vortex",
+    "desde": "2026-12-07 11:59",
+    "video": "reels/raf-freidora-instant-vortex.mp4",
+    "facebook": "🔥 Instant Pot Vortex 4 en 1, 5,7 L\n\n💶 PRECIO: 91,60 € (el 07/12)\n\n5,7 litros, 4 funciones y cesta apta para lavavajillas.\n\n🛒 Comprar: https://www.amazon.es/dp/B08SR2VJG1?tag=freidoras002-21\n🌐 Recetas: https://recetasdeairfryer.com/instant-pot-vortex-4-en-1-freidora-5-7l-review/?utm_source=facebook&utm_medium=social&utm_campaign=video-freidora-instant-vortex\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "instagram": "🔥 Instant Pot Vortex 4 en 1, 5,7 L\n\n💶 PRECIO: 91,60 € (el 07/12)\n\n5,7 litros, 4 funciones y cesta apta para lavavajillas.\n\nEnlaces en la bio.\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "telegram": {
+      "texto": "🔥 Instant Pot Vortex 4 en 1, 5,7 L\n\n💶 PRECIO: 91,60 € (el 07/12)\n\n5,7 litros, 4 funciones y cesta apta para lavavajillas.\n\nEnlace de afiliado de Amazon. Voz creada con IA.",
+      "botones": [
+        [
+          "🛒 Comprar en Amazon",
+          "https://www.amazon.es/dp/B08SR2VJG1?tag=freidoras002-21"
+        ],
+        [
+          "🔥 Más en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/instant-pot-vortex-4-en-1-freidora-5-7l-review/?utm_source=telegram&utm_medium=social&utm_campaign=video-freidora-instant-vortex"
+        ],
+        [
+          "📘 Síguenos en Facebook",
+          "https://www.facebook.com/1144067245466140"
+        ]
+      ]
+    }
   }
 ]
