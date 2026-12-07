@@ -104,6 +104,9 @@ def preparar_instagram(video, texto, token, llamar, dormir):
 
 
 def preparar_telegram(video, texto, token, llamar, dormir):
+    botones = []
+    if isinstance(texto, dict):  # {"texto": ..., "botones": [[rotulo, url], ...]}
+        botones, texto = texto.get("botones", []), texto["texto"]
     """Envia el video al canal con sendVideo. El token va en la URL: nunca se imprime la URL."""
     bot, chat = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
     if not bot or not chat:
@@ -113,8 +116,12 @@ def preparar_telegram(video, texto, token, llamar, dormir):
         limite = "----recetasvideo"
         nl = chr(13) + chr(10)
         partes = b""
-        for nombre, valor in (("chat_id", chat), ("caption", texto[:1024]), ("supports_streaming", "true"),
-                              ("width", "1080"), ("height", "1920")):
+        campos = [("chat_id", chat), ("caption", texto[:1024]), ("supports_streaming", "true"),
+                  ("width", "1080"), ("height", "1920")]
+        if botones:
+            teclado = {"inline_keyboard": [[{"text": t, "url": u}] for t, u in botones]}
+            campos.append(("reply_markup", json.dumps(teclado)))
+        for nombre, valor in campos:
             partes += (f"--{limite}{nl}Content-Disposition: form-data; name={chr(34)}{nombre}{chr(34)}{nl}{nl}{valor}{nl}").encode()
         partes += (f"--{limite}{nl}Content-Disposition: form-data; name={chr(34)}video{chr(34)}; filename={chr(34)}video.mp4{chr(34)}{nl}"
                    f"Content-Type: video/mp4{nl}{nl}").encode() + video + f"{nl}--{limite}--{nl}".encode()
@@ -199,7 +206,7 @@ def seccion(texto, red):
     for linea in texto.splitlines():
         if linea.startswith("## "):
             dentro = linea[3:].strip().lower() == red
-        elif dentro and not linea.startswith(("TITULO:", "ENLACE:")):
+        elif dentro and not linea.startswith(("TITULO:", "ENLACE:", "BOTON:")):
             lineas.append(linea)
     return "\n".join(lineas).strip()
 
@@ -217,6 +224,9 @@ def anadir(video, textos, desde, raiz=AQUI):
     texto = Path(textos).read_text(encoding="utf-8")
     entrada = {"id": id_, "desde": desde, "video": f"reels/{id_}.mp4"}
     entrada.update({red: seccion(texto, red) for red in REDES})
+    botones = [[x.strip() for x in l[len("BOTON:"):].split("|", 1)] for l in texto.splitlines() if l.startswith("BOTON:")]
+    if botones and entrada["telegram"]:
+        entrada["telegram"] = {"texto": entrada["telegram"], "botones": botones}
     if not any(entrada[red] for red in REDES):
         raise Fallo("El archivo de textos no tiene secciones «## Facebook» ni «## Instagram»")
     ruta_cola.parent.mkdir(exist_ok=True)
