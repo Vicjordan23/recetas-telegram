@@ -7,6 +7,7 @@ on:
 
 jobs:
   enviar:
+    if: false  # parado el 07/12/2026 (Vic): solo se publican los videos nuevos
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
