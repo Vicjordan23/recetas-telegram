@@ -1,0 +1,14 @@
+name: Probar Buffer
+on:
+  workflow_dispatch: {}
+  push:
+    paths: [".github/workflows/probar-buffer.yml", "publicar_tiktok.py"]
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python3 publicar_tiktok.py --probar

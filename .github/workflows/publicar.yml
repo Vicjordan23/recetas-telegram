@@ -41,3 +41,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GUARDAR_GIT: "1"
         run: python3 publicar_reels.py
+      - name: Publicar en TikTok el video que toque (Buffer)
+        if: ${{ !cancelled() }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GUARDAR_GIT: "1"
+        run: python3 publicar_tiktok.py
