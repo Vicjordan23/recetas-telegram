@@ -12,5 +12,6 @@ git add mensajes.txt
 git -c user.name="Vicjordan23" -c user.email="victor.martin.juanas@gmail.com" commit -q -m "Mensajes actualizados
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+git pull -q --rebase   # el robot de los vídeos guarda su estado en el repo (07/12)
 git push -q
 echo "mensajes.txt subido: $(python -c 'from mensajes import cargar; print(len(cargar()))') mensajes con enlace"
