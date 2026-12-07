@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Recetas de Airfryer (07/12/2026): publica en Facebook (Reel), Instagram (si hay IG_USER_ID) y Telegram el siguiente video de la cola (reels/cola.json).
+
+Los videos se suben directamente desde el repositorio (subida reanudable de Meta): no hace falta URL publica.
+Cada ejecucion publica como mucho UN video, y solo si su hora ya paso hace menos de 24 h (nada de atrasos en bloque).
+reels/publicados.json evita repetir: antes de publicar se marca «revisar» (y se guarda en el repo); si Meta
+confirma pasa a «publicado». Lo que quede en «revisar» NO se reintenta solo: mirar la red y, si no salio,
+borrar esa entrada del archivo. Un fallo al subir (antes de publicar) se reintenta en la siguiente ejecucion.
+
+Variables: FB_PAGE_TOKEN (obligatoria), IG_TOKEN e IG_USER_ID (opcionales), GUARDAR_GIT=1 en GitHub Actions.
+
+Uso:
+  python publicar_reels.py --prueba                                   muestra lo que tocaria, sin enviar
+  python publicar_reels.py                                            publica
+  python publicar_reels.py --anadir video.mp4 textos.txt "2026-12-01 19:30"   pone un video en la cola (hora de Madrid)
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+API = "https://graph.facebook.com/v21.0"
+REDES = ("facebook", "instagram", "telegram")
+FORMATO = "%Y-%m-%d %H:%M"
+VIGENCIA = timedelta(hours=24)
+ESPERAS, PAUSA = 30, 10  # Instagram procesa el video: hasta 5 minutos
+
+
+class Fallo(Exception):
+    pass
+
+
+def peticion(url, token, datos=None, cabeceras=None, cuerpo=None):
+    """GET si no hay datos ni cuerpo; POST si los hay. El token va en la cabecera (nunca en la URL ni en el registro)."""
+    cabeceras = dict(cabeceras or {}, Authorization="OAuth " + token)
+    if datos is not None:
+        cuerpo = urllib.parse.urlencode(datos).encode()
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, data=cuerpo, headers=cabeceras), timeout=180) as resp:
+            return json.loads(resp.read().decode())
+    except urllib.error.HTTPError as e:
+        raise Fallo(f"Meta devolvio {e.code}: {e.read().decode(errors='replace')[:400]}")
+    except (OSError, ValueError) as e:  # red caida, tiempo agotado o respuesta que no es JSON
+        raise Fallo(f"Sin respuesta valida de Meta: {e}")
+
+
+def campo(respuesta, nombre):
+    if not respuesta.get(nombre):
+        raise Fallo(f"Meta no devolvio «{nombre}»: {str(respuesta)[:300]}")
+    return respuesta[nombre]
+
+
+def subir(url, video, token, llamar):
+    cabeceras = {"offset": "0", "file_size": str(len(video)), "Content-Type": "application/octet-stream"}
+    campo(llamar(url, token, cabeceras=cabeceras, cuerpo=video), "success")
+
+
+def preparar_facebook(video, texto, token, llamar, dormir):
+    """Sube el video sin publicarlo. Devuelve la funcion que lo publica."""
+    ruta = f"{API}/me/video_reels"  # con un token de pagina, «me» es la pagina
+    inicio = llamar(ruta, token, datos={"upload_phase": "start"})
+    video_id = campo(inicio, "video_id")
+    subir(campo(inicio, "upload_url"), video, token, llamar)
+
+    def publicar():
+        campo(llamar(ruta, token, datos={"upload_phase": "finish", "video_id": video_id,
+                                          "video_state": "PUBLISHED", "description": texto}), "success")
+        return video_id
+
+    return publicar
+
+
+def preparar_instagram(video, texto, token, llamar, dormir):
+    usuario = os.environ.get("IG_USER_ID", "")
+    if not usuario:
+        cuenta = llamar(f"{API}/me?fields=instagram_business_account", token)
+        usuario = campo(campo(cuenta, "instagram_business_account"), "id")
+    contenedor = llamar(f"{API}/{usuario}/media", token,
+                        datos={"media_type": "REELS", "upload_type": "resumable", "caption": texto[:2200]})
+    id_ = campo(contenedor, "id")
+    subir(campo(contenedor, "uri"), video, token, llamar)
+    for _ in range(ESPERAS):
+        estado = llamar(f"{API}/{id_}?fields=status_code,status", token)
+        if estado.get("status_code") == "FINISHED":
+            break
+        if estado.get("status_code") in ("ERROR", "EXPIRED"):
+            raise Fallo(f"Instagram rechazo el video: {str(estado)[:300]}")
+        dormir(PAUSA)
+    else:
+        raise Fallo("Instagram no termino de procesar el video a tiempo")
+
+    def publicar():
+        return campo(llamar(f"{API}/{usuario}/media_publish", token, datos={"creation_id": id_}), "id")
+
+    return publicar
+
+
+def preparar_telegram(video, texto, token, llamar, dormir):
+    """Envia el video al canal con sendVideo. El token va en la URL: nunca se imprime la URL."""
+    bot, chat = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
+    if not bot or not chat:
+        raise Fallo("Faltan TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID")
+
+    def publicar():
+        limite = "----recetasvideo"
+        nl = chr(13) + chr(10)
+        partes = b""
+        for nombre, valor in (("chat_id", chat), ("caption", texto[:1024]), ("supports_streaming", "true"),
+                              ("width", "1080"), ("height", "1920")):
+            partes += (f"--{limite}{nl}Content-Disposition: form-data; name={chr(34)}{nombre}{chr(34)}{nl}{nl}{valor}{nl}").encode()
+        partes += (f"--{limite}{nl}Content-Disposition: form-data; name={chr(34)}video{chr(34)}; filename={chr(34)}video.mp4{chr(34)}{nl}"
+                   f"Content-Type: video/mp4{nl}{nl}").encode() + video + f"{nl}--{limite}--{nl}".encode()
+        peticion_tg = urllib.request.Request(f"https://api.telegram.org/bot{bot}/sendVideo", data=partes,
+                                             headers={"Content-Type": "multipart/form-data; boundary=" + limite})
+        try:
+            with urllib.request.urlopen(peticion_tg, timeout=180) as resp:
+                r = json.loads(resp.read().decode())
+        except urllib.error.HTTPError as e:
+            raise Fallo(f"Telegram devolvio {e.code}: {e.read().decode(errors='replace')[:300]}")
+        except (OSError, ValueError) as e:
+            raise Fallo(f"Sin respuesta valida de Telegram: {type(e).__name__}")
+        return str(campo(r, "result")["message_id"])
+
+    return publicar
+
+
+PREPARAR = {"facebook": preparar_facebook, "instagram": preparar_instagram, "telegram": preparar_telegram}
+
+
+def pendiente(cola, estado, ahora):
+    """Primera entrada cuya hora toca y a la que le falta alguna red."""
+    for e in sorted(cola, key=lambda e: e["desde"]):
+        desde = datetime.strptime(e["desde"], FORMATO)
+        if desde <= ahora <= desde + VIGENCIA and any(e.get(red) and red not in estado.get(e["id"], {}) for red in REDES):
+            return e
+    return None
+
+
+def procesar(entrada, video, token, estado, guardar, llamar=peticion, dormir=time.sleep, tokens=None):
+    """Publica en cada red que falte. Devuelve False si alguna fallo."""
+    bien = True
+    hecho = estado.setdefault(entrada["id"], {})
+    for red in REDES:
+        if not entrada.get(red) or red in hecho:
+            continue
+        try:
+            publicar = PREPARAR[red](video, entrada[red], (tokens or {}).get(red) or token, llamar, dormir)
+            hecho[red] = {"estado": "revisar", "fecha": datetime.utcnow().strftime(FORMATO) + " UTC"}
+            try:
+                guardar(estado)
+            except Exception:
+                del hecho[red]  # sin constancia guardada no se publica
+                raise
+            id_ = publicar()
+            hecho[red].update(estado="publicado", id=id_)
+            guardar(estado)
+            print(f"{red}: publicado {entrada['id']} ({id_})")
+        except (Fallo, OSError, subprocess.SubprocessError) as e:
+            bien = False
+            print(f"{red}: ERROR con {entrada['id']}: {e}")
+    return bien
+
+
+def leer(ruta, defecto):
+    return json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else defecto
+
+
+def escribir(ruta, datos):
+    ruta.parent.mkdir(exist_ok=True)
+    ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def guardar_estado(estado):
+    escribir(AQUI / "reels" / "publicados.json", estado)
+    if not os.environ.get("GUARDAR_GIT"):
+        return
+
+    def git(*args):
+        subprocess.run(["git", *args], cwd=str(AQUI), check=True, timeout=60)
+
+    git("add", "reels/publicados.json")
+    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(AQUI)).returncode:
+        git("commit", "-m", "Reels: estado de publicacion")
+    git("pull", "--rebase")
+    git("push")
+
+
+def seccion(texto, red):
+    """Texto de la seccion «## Red» sin las lineas TITULO: ni ENLACE:."""
+    dentro, lineas = False, []
+    for linea in texto.splitlines():
+        if linea.startswith("## "):
+            dentro = linea[3:].strip().lower() == red
+        elif dentro and not linea.startswith(("TITULO:", "ENLACE:")):
+            lineas.append(linea)
+    return "\n".join(lineas).strip()
+
+
+def anadir(video, textos, desde, raiz=AQUI):
+    video, raiz = Path(video), Path(raiz)
+    datetime.strptime(desde, FORMATO)
+    if video.suffix.lower() != ".mp4" or not video.is_file():
+        raise Fallo(f"No es un video .mp4: {video}")
+    id_ = video.stem[:-len("_musica")] if video.stem.endswith("_musica") else video.stem
+    ruta_cola = raiz / "reels" / "cola.json"
+    cola = leer(ruta_cola, [])
+    if any(e["id"] == id_ for e in cola):
+        raise Fallo(f"«{id_}» ya esta en la cola")
+    texto = Path(textos).read_text(encoding="utf-8")
+    entrada = {"id": id_, "desde": desde, "video": f"reels/{id_}.mp4"}
+    entrada.update({red: seccion(texto, red) for red in REDES})
+    if not any(entrada[red] for red in REDES):
+        raise Fallo("El archivo de textos no tiene secciones «## Facebook» ni «## Instagram»")
+    ruta_cola.parent.mkdir(exist_ok=True)
+    shutil.copyfile(str(video), str(raiz / entrada["video"]))
+    escribir(ruta_cola, cola + [entrada])
+    return entrada
+
+
+def ahora_madrid():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("Europe/Madrid")).replace(tzinfo=None)
+    except ImportError:
+        return datetime.now()
+
+
+def main(args):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    if args[:1] == ["--anadir"]:
+        if len(args) != 4:
+            sys.exit('Uso: --anadir video.mp4 textos.txt "AAAA-MM-DD HH:MM"')
+        print("En la cola:", anadir(*args[1:])["id"])
+        return
+    if args not in ([], ["--prueba"]):
+        sys.exit(f"Opcion desconocida: {' '.join(args)}")  # una errata en --prueba no debe publicar
+    estado = leer(AQUI / "reels" / "publicados.json", {})
+    entrada = pendiente(leer(AQUI / "reels" / "cola.json", []), estado, ahora_madrid())
+    if not entrada:
+        print("No hay ningun Reel que publicar ahora.")
+        return
+    video = (AQUI / entrada["video"]).read_bytes()
+    if args:
+        print(f"Tocaria publicar {entrada['id']} ({len(video)} bytes)")
+        for red in REDES:
+            print(f"--- {red} ---\n{entrada.get(red) or '(sin texto: no se publica)'}")
+        return
+    token = os.environ.get("FB_PAGE_TOKEN", "")
+    if not token:
+        sys.exit("Falta FB_PAGE_TOKEN")
+    if not procesar(entrada, video, token, estado, guardar_estado, tokens={"instagram": os.environ.get("IG_TOKEN")}):
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
