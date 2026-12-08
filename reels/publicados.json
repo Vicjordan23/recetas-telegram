@@ -420,8 +420,9 @@
       "id": "18135877666793793"
     },
     "telegram": {
-      "estado": "revisar",
-      "fecha": "2026-12-08 13:03 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-08 13:03 UTC",
+      "id": "826"
     }
   }
 }
