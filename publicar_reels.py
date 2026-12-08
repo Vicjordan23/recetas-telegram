@@ -83,8 +83,9 @@ def preparar_instagram(video, texto, token, llamar, dormir):
     if not usuario:
         cuenta = llamar(f"{API}/me?fields=instagram_business_account", token)
         usuario = campo(campo(cuenta, "instagram_business_account"), "id")
-    contenedor = llamar(f"{API}/{usuario}/media", token,
-                        datos={"media_type": "REELS", "upload_type": "resumable", "caption": texto[:2200]})
+    # 08/12: los parametros van en la URL, como en la guia de Meta para subidas «resumable»; en el cuerpo Instagram perdia el texto
+    parametros = urllib.parse.urlencode({"media_type": "REELS", "upload_type": "resumable", "caption": texto[:2200]})
+    contenedor = llamar(f"{API}/{usuario}/media?{parametros}", token, datos={})
     id_ = campo(contenedor, "id")
     subir(campo(contenedor, "uri"), video, token, llamar)
     for _ in range(ESPERAS):
@@ -98,7 +99,13 @@ def preparar_instagram(video, texto, token, llamar, dormir):
         raise Fallo("Instagram no termino de procesar el video a tiempo")
 
     def publicar():
-        return campo(llamar(f"{API}/{usuario}/media_publish", token, datos={"creation_id": id_}), "id")
+        media = campo(llamar(f"{API}/{usuario}/media_publish", token, datos={"creation_id": id_}), "id")
+        try:
+            if not llamar(f"{API}/{media}?fields=caption", token).get("caption"):
+                print(f"instagram: AVISO, el reel {media} ha salido sin texto")
+        except Fallo:
+            pass  # la comprobacion no debe deshacer una publicacion hecha
+        return media
 
     return publicar
 
