@@ -14,5 +14,8 @@
   "raf-freidora-medion-p25": {
     "estado": "enviado",
     "id": "6b180014d5fd0a7c529fcd2c"
+  },
+  "raf-freidora-hkoenig-doble": {
+    "estado": "revisar"
   }
 }
