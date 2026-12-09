@@ -46,5 +46,8 @@
   "raf-freidora-philips-2000": {
     "estado": "enviado",
     "id": "6b187086f9df6c0f0aa4cf87"
+  },
+  "raf-bosch-serie4-10l": {
+    "estado": "revisar"
   }
 }
