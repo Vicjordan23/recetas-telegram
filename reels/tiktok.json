@@ -98,5 +98,8 @@
   "raf-bosch-serie6-12l": {
     "estado": "enviado",
     "id": "6b19b40db612582ec31e20bf"
+  },
+  "raf-cecotec-bakefry-3000": {
+    "estado": "revisar"
   }
 }
