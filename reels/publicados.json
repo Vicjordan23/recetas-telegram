@@ -766,8 +766,9 @@
   },
   "raf-bosch-serie6-12l": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-09 20:02 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-09 20:02 UTC",
+      "id": "1455003913337154"
     }
   }
 }
