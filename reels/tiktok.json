@@ -78,5 +78,8 @@
   "raf-black-decker-8l": {
     "estado": "enviado",
     "id": "6b196d7fa925a3fa980fa0f6"
+  },
+  "raf-cecotec-duolevel-12000": {
+    "estado": "revisar"
   }
 }
