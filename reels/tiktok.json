@@ -70,5 +70,8 @@
   "raf-amazon-basics-doble": {
     "estado": "enviado",
     "id": "6b195168a6240bea01536e56"
+  },
+  "raf-cecotec-smokin-prime": {
+    "estado": "revisar"
   }
 }
