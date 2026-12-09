@@ -757,6 +757,10 @@
       "estado": "publicado",
       "fecha": "2026-12-09 19:02 UTC",
       "id": "17967614217249752"
+    },
+    "telegram": {
+      "estado": "revisar",
+      "fecha": "2026-12-09 19:03 UTC"
     }
   }
 }
