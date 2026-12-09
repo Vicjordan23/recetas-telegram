@@ -54,5 +54,8 @@
   "raf-cecotec-duoheat-8000": {
     "estado": "enviado",
     "id": "6b1919499e71314ae5f3bf43"
+  },
+  "raf-breville-steamfry": {
+    "estado": "revisar"
   }
 }
