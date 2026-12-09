@@ -90,5 +90,8 @@
   "raf-cecotec-bombastik-6000": {
     "estado": "enviado",
     "id": "6b1997edc66f35512b157740"
+  },
+  "raf-aeg-aaf5b": {
+    "estado": "revisar"
   }
 }
