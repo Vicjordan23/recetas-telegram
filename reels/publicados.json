@@ -783,8 +783,9 @@
   },
   "raf-cecotec-bakefry-3000": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-09 21:02 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-09 21:02 UTC",
+      "id": "1502008931846600"
     }
   }
 }
