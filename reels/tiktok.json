@@ -74,5 +74,8 @@
   "raf-cecotec-smokin-prime": {
     "estado": "enviado",
     "id": "6b195f72a78ff24845888f1b"
+  },
+  "raf-black-decker-8l": {
+    "estado": "revisar"
   }
 }
