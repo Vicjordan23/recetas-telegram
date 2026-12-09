@@ -94,5 +94,8 @@
   "raf-aeg-aaf5b": {
     "estado": "enviado",
     "id": "6b19a5ef19c1022beba9ed07"
+  },
+  "raf-bosch-serie6-12l": {
+    "estado": "revisar"
   }
 }
