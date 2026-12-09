@@ -732,8 +732,9 @@
   },
   "raf-cecotec-bombastik-6000": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-09 18:02 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-09 18:02 UTC",
+      "id": "1133598352850825"
     }
   }
 }
