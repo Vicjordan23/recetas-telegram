@@ -50,5 +50,8 @@
   "raf-bosch-serie4-10l": {
     "estado": "enviado",
     "id": "6b190b327d652fbdc824632a"
+  },
+  "raf-cecotec-duoheat-8000": {
+    "estado": "revisar"
   }
 }
