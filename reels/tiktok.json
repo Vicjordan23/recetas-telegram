@@ -114,5 +114,8 @@
   "raf-ayf-1": {
     "estado": "enviado",
     "id": "6b1a78e39e60d6d5f696b697"
+  },
+  "raf-ayf-2": {
+    "estado": "revisar"
   }
 }
