@@ -72,6 +72,12 @@ def main(args):
         for org in pedir("{ account { organizations { id } } }")["account"]["organizations"]:
             for c in pedir('{ channels(input: {organizationId: "%s"}) { id name service } }' % org["id"])["channels"]:
                 print(f"::notice::Canal {c['service']}: {c['name']} ({c['id']})")
+        for clave, e in leer(AQUI / "carruseles" / "publicados.json", {}).items():
+            try:
+                p = pedir('{ post(input: {id: "%s"}) { status externalLink error { message } } }' % e.get("id"))["post"]
+                print(f"::notice::{clave}: {p}")
+            except Fallo as error:
+                print(f"::warning::{clave}: {error}")
         canal = canal_tiktok()
         print(f"::notice::Clave correcta. Canal TikTok: {canal['name']}")
         id_ = crear(canal["id"], dict(cola[-1], tiktok=cola[-1].get("tiktok") or "prueba"), borrador=True)
