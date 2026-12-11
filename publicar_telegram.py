@@ -54,6 +54,8 @@ def botones(m):
     asin = asin_de(m.get("base", ""))
     if asin:
         filas.insert(0, [{"text": "🛒 Ver en Amazon.es", "url": f"https://www.amazon.es/dp/{asin}?tag={TAG_TELEGRAM}"}])
+        filas.insert(1, [{"text": "➕ Añadir a la cesta", "url": "https://www.amazon.es/gp/aws/cart/add.html?"
+                          f"AssociateTag={TAG_TELEGRAM}&ASIN.1={asin}&Quantity.1=1"}])
     return filas
 
 

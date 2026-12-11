@@ -61,6 +61,8 @@ def mensaje(p):
         "parse_mode": "HTML",
         "reply_markup": {"inline_keyboard": [
             [{"text": "🛒 Ver en Amazon.es", "url": url}],
+            [{"text": "➕ Añadir a la cesta", "url": "https://www.amazon.es/gp/aws/cart/add.html?"
+              f"AssociateTag={TAG}&ASIN.1={p['a']}&Quantity.1=1"}],
             [{"text": "🔥 Todas las ofertas de hoy",
               "url": "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=social&utm_campaign=ofertas#ofertas"}],
         ]},

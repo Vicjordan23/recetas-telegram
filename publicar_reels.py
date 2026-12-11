@@ -15,6 +15,7 @@ Uso:
   python publicar_reels.py --anadir video.mp4 textos.txt "2026-12-01 19:30"   pone un video en la cola (hora de Madrid)
 """
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -36,6 +37,15 @@ ESPERAS, PAUSA = 30, 10  # Instagram procesa el video: hasta 5 minutos
 
 class Fallo(Exception):
     pass
+
+
+def fila_cesta(url):
+    """Botón «Añadir a la cesta» (formulario de afiliado de Amazon) para un enlace amazon.es/dp con tag; si no, nada."""
+    m = re.search(r"amazon\.es/(?:[^?]*/)?dp/([A-Z0-9]{10})[^#]*?[?&]tag=([\w-]+)", url)
+    if not m:
+        return []
+    return [[{"text": "➕ Añadir a la cesta", "url": "https://www.amazon.es/gp/aws/cart/add.html?"
+              f"AssociateTag={m[2]}&ASIN.1={m[1]}&Quantity.1=1"}]]
 
 
 def peticion(url, token, datos=None, cabeceras=None, cuerpo=None):
@@ -126,7 +136,7 @@ def preparar_telegram(video, texto, token, llamar, dormir):
         campos = [("chat_id", chat), ("caption", texto[:1024]), ("supports_streaming", "true"),
                   ("width", "1080"), ("height", "1920")]
         if botones:
-            teclado = {"inline_keyboard": [[{"text": t, "url": u}] for t, u in botones]}
+            teclado = {"inline_keyboard": [fila for t, u in botones for fila in ([{"text": t, "url": u}], *fila_cesta(u))]}
             campos.append(("reply_markup", json.dumps(teclado)))
         for nombre, valor in campos:
             partes += (f"--{limite}{nl}Content-Disposition: form-data; name={chr(34)}{nombre}{chr(34)}{nl}{nl}{valor}{nl}").encode()
