@@ -69,6 +69,9 @@ def main(args):
         raise Fallo("Falta el secreto BUFFER_API_KEY")
     cola = sorted(leer(AQUI / "reels" / "cola.json", []), key=lambda e: e["desde"])
     if args == ["--probar"]:
+        for org in pedir("{ account { organizations { id } } }")["account"]["organizations"]:
+            for c in pedir('{ channels(input: {organizationId: "%s"}) { id name service } }' % org["id"])["channels"]:
+                print(f"::notice::Canal {c['service']}: {c['name']} ({c['id']})")
         canal = canal_tiktok()
         print(f"::notice::Clave correcta. Canal TikTok: {canal['name']}")
         id_ = crear(canal["id"], dict(cola[-1], tiktok=cola[-1].get("tiktok") or "prueba"), borrador=True)
