@@ -53,3 +53,10 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           GUARDAR_GIT: "1"
         run: python3 publicar_carrusel.py
+      - name: Publicar la oferta del dia que toque (4 al dia)
+        if: ${{ !cancelled() }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GUARDAR_GIT: "1"
+        run: python3 publicar_ofertas.py
