@@ -5,7 +5,7 @@ on:
 
 jobs:
   publicar:
-    if: false  # parado el 07/12/2026 (Vic): solo se publican los videos nuevos
+    # 11/12/2026 (Vic): cada media hora, receta en punto y oferta a y media (paso del job reels).
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:

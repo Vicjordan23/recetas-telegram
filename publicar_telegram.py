@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime
 
-from mensajes import cargar, con_utm, elegir_telegram, etiqueta
+from mensajes import cargar, con_utm, elegir, etiqueta
 
 
 def dentro_de_ventana(texto):
@@ -59,6 +59,36 @@ def botones(m):
     return filas
 
 
+OFERTAS = "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/ofertas_recetas.json"
+
+
+def producto_para(hora):
+    """Un accesorio o freidora del catalogo de Amazon (se turnan cada hora) para acompanar a la receta."""
+    try:
+        with urllib.request.urlopen(OFERTAS, timeout=30) as r:
+            todos = json.load(r)["productos"]
+    except Exception:
+        return None
+    lista = sorted((p for p in todos if p["c"] in ("accesorio", "freidora")), key=lambda p: p["a"])
+    return lista[hora % len(lista)] if lista else None
+
+
+def con_producto(m, p):
+    """Anade al mensaje de receta la web, el producto y sus dos botones de Amazon."""
+    texto = m["texto"]
+    filas = [[{"text": "📖 Ver la receta", "url": m["url"]}]]
+    if p:
+        nombre = p["t"] if len(p["t"]) <= 70 else p["t"][:70].rsplit(" ", 1)[0] + "…"
+        texto += f"\n\n🧰 Para prepararla: {nombre}"
+        filas = [[{"text": "🛒 Ver en Amazon.es", "url": f"https://www.amazon.es/dp/{p['a']}?tag={TAG_TELEGRAM}"}],
+                 [{"text": "➕ Añadir a la cesta", "url": "https://www.amazon.es/gp/aws/cart/add.html?"
+                   f"AssociateTag={TAG_TELEGRAM}&ASIN.1={p['a']}&Quantity.1=1"}]] + filas
+    texto += "\n\n🌐 Más recetas y ofertas: https://recetasdeairfryer.com"
+    if p:
+        texto += f"\n{AVISO_AFILIADO}"
+    return {**m, "texto": texto, "filas": filas}
+
+
 def preparar(m):
     """Añade UTM al enlace y, si el mensaje lleva boton de Amazon, el aviso de afiliado."""
     destino = con_utm(m["url"], "telegram", etiqueta(m))
@@ -73,7 +103,7 @@ def enviar(token, chat, m):
         "chat_id": chat,
         "text": m["texto"],
         "link_preview_options": {"url": m["url"], "prefer_large_media": True, "show_above_text": False},
-        "reply_markup": {"inline_keyboard": botones(m)},
+        "reply_markup": {"inline_keyboard": m.get("filas") or botones(m)},
     }
     req = urllib.request.Request(
         f"https://api.telegram.org/bot{token}/sendMessage",
@@ -91,9 +121,14 @@ def main():
     if "--forzar" not in args and not dentro_de_ventana(os.environ.get("VENTANA", "")):
         print("Fuera de la ventana horaria; no se publica.")
         return
-    m = preparar(elegir_telegram(cargar(), lambda x: x["tipo"].upper().startswith("REVIEW") and bool(asin_de(x["url"]))))
+    import time
+    if "--forzar" not in args and "--prueba" not in args and time.gmtime().tm_min >= 30:
+        print("A y media van las ofertas (publicar_ofertas.py).")
+        return
+    recetas = [x for x in cargar() if x["tipo"].upper().startswith("RECETA")]
+    m = con_producto(preparar(elegir(recetas, 3600)), producto_para(int(time.time() // 3600)))
     if "--prueba" in args:
-        print(f"[#{m['n']} {m['tipo']}]\n{m['texto']}\n\nVISTA PREVIA -> {m['url']}\nBOTONES -> {botones(m)}")
+        print(f"[#{m['n']} {m['tipo']}]\n{m['texto']}\n\nVISTA PREVIA -> {m['url']}\nBOTONES -> {m['filas']}")
         return
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
     if not token or not chat:

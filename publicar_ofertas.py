@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Manda al canal de Telegram de recetas las ofertas del dia: una por franja (4 al dia).
+"""Manda al canal de Telegram de recetas una oferta del dia a y media (de 08:30 a 23:30).
 
 Pedido por Vic el 11/12/2026. Los precios son los de la API oficial de Amazon, que genera cada
 manana el repo tesla-telegram; si no son de hoy, no se publica nada.
@@ -21,29 +21,25 @@ AQUI = Path(__file__).resolve().parent
 DATOS = "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/ofertas_recetas.json"
 ESTADO = AQUI / "ofertas_enviadas.json"
 TAG = "freidorastelegram-21"
-# Hora de la franja -> tipo de producto que toca (si no hay ninguno rebajado, vale cualquiera).
-FRANJAS = {"10:00": "freidora", "13:00": "accesorio", "17:00": "doble", "21:00": "horno"}
-MARGEN = timedelta(hours=2)
-REPETIR_TRAS = 14  # dias
+# Se turnan los tipos de producto (si no hay ninguno rebajado del tipo, vale cualquiera).
+TIPOS = ("freidora", "accesorio", "doble", "horno")
+REPETIR_TRAS = 5  # dias
 
 
 def franja_pendiente(ahora, hechas):
-    """La franja ya empezada (hace menos de MARGEN) que aun no se ha enviado hoy, o None."""
-    for hora in sorted(FRANJAS, reverse=True):
-        h, m = map(int, hora.split(":"))
-        inicio = ahora.replace(hour=h, minute=m, second=0, microsecond=0)
-        if inicio <= ahora < inicio + MARGEN:
-            return None if hora in hechas else hora
-    return None
+    """La franja de y media en la que estamos (08:30 a 23:30) si no se ha enviado ya, o None."""
+    franja = f"{ahora.hour:02d}:30"
+    return franja if ahora.minute >= 30 and 8 <= ahora.hour <= 23 and franja not in hechas else None
 
 
 def elegir(productos, tipo, enviados, hoy):
-    """El producto con mas rebaja del tipo pedido que no haya salido en REPETIR_TRAS dias."""
+    """El mas rebajado del tipo que no haya salido en REPETIR_TRAS dias; si ya salieron todos, el mas antiguo."""
+    validos = [p for p in productos if 10 <= p["d"] <= 70 and p["c"] not in ("otro", "libro")]
     limite = str(hoy - timedelta(days=REPETIR_TRAS))
-    libres = [p for p in productos
-              if 10 <= p["d"] <= 70 and p["c"] not in ("otro", "libro") and enviados.get(p["a"], "") < limite]
-    del_tipo = [p for p in libres if p["c"] == tipo]
-    return max(del_tipo or libres, key=lambda p: p["d"], default=None)
+    libres = [p for p in validos if enviados.get(p["a"], "") < limite]
+    if not libres:
+        return min(validos, key=lambda p: enviados.get(p["a"], ""), default=None)
+    return max([p for p in libres if p["c"] == tipo] or libres, key=lambda p: p["d"])
 
 
 def euros(centimos):
@@ -57,7 +53,7 @@ def mensaje(p):
     return {
         "photo": p["img"],
         "caption": (f"🔥 <b>-{p['d']} % hoy</b>\n{html.escape(titulo)}\n\n<b>{euros(p['p'])}</b>{antes}\n\n"
-                    "Precio de Amazon.es esta mañana; puede cambiar.\nℹ️ El botón es un enlace de afiliado."),
+                    "Precio de Amazon.es esta mañana; puede cambiar.\n🌐 Recetas y más ofertas: https://recetasdeairfryer.com\nℹ️ Los botones son enlaces de afiliado."),
         "parse_mode": "HTML",
         "reply_markup": {"inline_keyboard": [
             [{"text": "🛒 Ver en Amazon.es", "url": url}],
@@ -89,7 +85,7 @@ def main():
     hoy = ahora.date()
     estado = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
     hechas = estado.get("franjas", {}).get(str(hoy), [])
-    franja = franja_pendiente(ahora, hechas) or ("13:00" if prueba else None)
+    franja = franja_pendiente(ahora, hechas) or (f"{ahora.hour:02d}:30" if prueba else None)
     if not franja:
         print("No toca oferta ahora.")
         return
@@ -99,7 +95,7 @@ def main():
         print(f"Los precios son del {datos['f']}, no de hoy: no se publica.")
         return
     enviados = estado.get("enviados", {})
-    p = elegir(datos["productos"], FRANJAS[franja], enviados, hoy)
+    p = elegir(datos["productos"], TIPOS[int(franja[:2]) % len(TIPOS)], enviados, hoy)
     if not p:
         print("No hay ofertas nuevas.")
         return
