@@ -47,3 +47,9 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           GUARDAR_GIT: "1"
         run: python3 publicar_tiktok.py
+      - name: Publicar el carrusel que toque (Buffer)
+        if: ${{ !cancelled() }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GUARDAR_GIT: "1"
+        run: python3 publicar_carrusel.py
