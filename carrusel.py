@@ -91,7 +91,14 @@ _fotos = {}
 def foto(url, lado):
     if url not in _fotos:
         pet = urllib.request.Request(url.replace("_SL500_", "_SL1200_"), headers={"User-Agent": "publicador/1.0"})
-        _fotos[url] = Image.open(io.BytesIO(urllib.request.urlopen(pet, timeout=60).read())).convert("RGB")
+        for intento in range(4):
+            try:
+                datos = urllib.request.urlopen(pet, timeout=60).read()
+                break
+            except OSError:
+                if intento == 3:
+                    raise
+        _fotos[url] = Image.open(io.BytesIO(datos)).convert("RGB")
     im = _fotos[url]
     f = min(lado / im.width, lado / im.height)
     return im.resize((int(im.width * f), int(im.height * f)), Image.LANCZOS)
