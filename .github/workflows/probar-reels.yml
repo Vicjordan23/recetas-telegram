@@ -30,3 +30,4 @@ jobs:
           git add -A
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Prueba de reel"
           git -c http.https://github.com/.extraheader="$AUTH" push -qf "$URL" medios
+# formato real probado 12/12
