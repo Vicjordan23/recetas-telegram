@@ -44,7 +44,8 @@ def canal_tiktok():
 
 
 def crear(canal, entrada, borrador=False):
-    url = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/main/{entrada['video']}"
+    url = entrada["video"] if entrada["video"].startswith("http") else \
+        f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/main/{entrada['video']}"
     datos = {"channelId": canal, "text": entrada["tiktok"], "schedulingType": "automatic", "mode": "shareNow",
              "needsApproval": False, "assets": [{"video": {"url": url}}], "metadata": {"tiktok": {"isAiGenerated": True}}}
     if borrador:
@@ -67,7 +68,7 @@ def guardar(estado):
 def main(args):
     if not os.environ.get("BUFFER_API_KEY"):
         raise Fallo("Falta el secreto BUFFER_API_KEY")
-    cola = sorted(leer(AQUI / "reels" / "cola.json", []), key=lambda e: e["desde"])
+    cola = sorted(leer(AQUI / "reels" / "cola.json", []), key=lambda e: (not e["id"].startswith("dia-"), e["desde"]))
     if args == ["--probar"]:
         for org in pedir("{ account { organizations { id } } }")["account"]["organizations"]:
             for c in pedir('{ channels(input: {organizationId: "%s"}) { id name service } }' % org["id"])["channels"]:
@@ -92,6 +93,8 @@ def main(args):
     ahora = ahora_madrid()
     for e in cola:
         desde = datetime.strptime(e["desde"], FORMATO)
+        if e["id"].startswith("dia-") and desde.date() != ahora.date():
+            continue
         if e.get("tiktok") and e["id"] not in estado and desde <= ahora <= desde + VIGENCIA:
             canal = canal_tiktok()["id"]
             estado[e["id"]] = {"estado": "revisar"}

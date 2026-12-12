@@ -161,8 +161,10 @@ PREPARAR = {"facebook": preparar_facebook, "instagram": preparar_instagram, "tel
 
 def pendiente(cola, estado, ahora):
     """Primera entrada cuya hora toca y a la que le falta alguna red."""
-    for e in sorted(cola, key=lambda e: e["desde"]):
+    for e in sorted(cola, key=lambda e: (not e["id"].startswith("dia-"), bool(estado.get(e["id"])), e["desde"])):
         desde = datetime.strptime(e["desde"], FORMATO)
+        if e["id"].startswith("dia-") and desde.date() != ahora.date():
+            continue
         if desde <= ahora <= desde + VIGENCIA and any(e.get(red) and red not in estado.get(e["id"], {}) for red in REDES):
             return e
     return None
@@ -277,7 +279,11 @@ def main(args):
     if not entrada:
         print("No hay ningun Reel que publicar ahora.")
         return
-    video = (AQUI / entrada["video"]).read_bytes()
+    if entrada["video"].startswith("http"):  # los reels del día viven en la rama «medios»
+        with urllib.request.urlopen(entrada["video"], timeout=180) as resp:
+            video = resp.read()
+    else:
+        video = (AQUI / entrada["video"]).read_bytes()
     if args:
         print(f"Tocaria publicar {entrada['id']} ({len(video)} bytes)")
         for red in REDES:
