@@ -295,7 +295,7 @@ def con_edge(guion, carpeta, solo=None):
         mp3, js = carpeta / ("edge-%s.mp3" % huella), carpeta / ("edge-%s.json" % huella)
         if not (mp3.exists() and js.exists()):
             try:
-                audio, marcas = asyncio.get_event_loop().run_until_complete(_edge(texto, voz, v))
+                audio, marcas = asyncio.run(_edge(texto, voz, v))
             except Exception as e:  # la librería lanza tipos muy distintos (red, servidor, formato)
                 raise ErrorVoz("edge-tts: %s" % e)
             mp3.write_bytes(audio)
