@@ -1,0 +1,32 @@
+name: Probar reels del dia
+
+# No publica nada: genera 1 video y lo deja en la rama «medios». Se lanza a mano o al cambiar este archivo.
+on:
+  workflow_dispatch: {}
+  push:
+    paths: [.github/workflows/probar-reels.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar 1 reel y subirlo a la rama medios
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-montserrat
+          pip install --quiet pillow edge-tts imageio-ffmpeg
+          python3 reels_dia.py --sitio recetas --toca
+          python3 reels_dia.py --sitio recetas --prueba "$RUNNER_TEMP/medios"
+          URL="$(git remote get-url origin)"
+          AUTH="$(git config --get http.https://github.com/.extraheader)"
+          cd "$RUNNER_TEMP/medios"
+          git init -q -b medios
+          git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Prueba de reel"
+          git -c http.https://github.com/.extraheader="$AUTH" push -qf "$URL" medios
