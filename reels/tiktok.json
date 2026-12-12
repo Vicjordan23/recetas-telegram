@@ -194,5 +194,8 @@
   "raf-philips-3000-doble-cesta": {
     "estado": "enviado",
     "id": "6b1d8c286424bceeb22f2107"
+  },
+  "raf-duronic-af24-doble-cesta": {
+    "estado": "revisar"
   }
 }
