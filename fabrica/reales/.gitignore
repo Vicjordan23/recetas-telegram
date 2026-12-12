@@ -1,0 +1,5 @@
+*
+!.gitignore
+!montar.py
+!marca/
+!marca/*

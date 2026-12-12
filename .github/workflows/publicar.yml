@@ -20,7 +20,7 @@ jobs:
   # 07/12/2026: videos de producto (reels/cola.json) a Facebook y Telegram. Como mucho 1 por disparo.
   reels:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     permissions:
       contents: write
     concurrency:
@@ -47,7 +47,7 @@ jobs:
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-montserrat
-          pip install --quiet pillow edge-tts imageio-ffmpeg
+          pip install --quiet pillow numpy edge-tts imageio-ffmpeg
           if [ -n "$YOUTUBE_TOKEN" ]; then
             mkdir -p ~/.chollesla
             printf '%s' "$YOUTUBE_CLIENTE" > ~/.chollesla/youtube_cliente.json
