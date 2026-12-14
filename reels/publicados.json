@@ -1343,8 +1343,9 @@
   },
   "raf-cosori-turbo-tower-pro-108l": {
     "telegram": {
-      "estado": "revisar",
-      "fecha": "2026-12-14 19:01 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-14 19:01 UTC",
+      "id": "972"
     }
   }
 }
