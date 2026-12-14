@@ -68,6 +68,41 @@ jobs:
           git commit -qm "Reels del dia en la cola"
           git pull --rebase -q
           git push -q
+      # 14/12/2026 (Vic): 3 vídeos extra al día (20 € o más, freidoras y hornos) a las 19, 20 y 21 h; se montan desde las 16:00.
+      - name: Toca generar los 3 extra del dia
+        id: extra
+        continue-on-error: true
+        run: python3 reels_dia.py --sitio recetas --tanda extra --toca
+      - name: Generar los 3 extra del dia
+        if: steps.extra.outputs.toca == 'si'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_CLIENTE: ${{ secrets.YOUTUBE_CLIENTE }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-montserrat
+          pip install --quiet pillow numpy edge-tts imageio-ffmpeg
+          if [ -n "$YOUTUBE_TOKEN" ]; then
+            mkdir -p ~/.chollesla
+            printf '%s' "$YOUTUBE_CLIENTE" > ~/.chollesla/youtube_cliente.json
+            printf '%s' "$YOUTUBE_TOKEN" > ~/.chollesla/youtube_token.json
+          fi
+          python3 reels_dia.py --sitio recetas --tanda extra --medios "$RUNNER_TEMP/extra"
+          # se AÑADEN a la rama «medios» (no se reescribe: ahí siguen los 6 de la mañana)
+          URL="$(git remote get-url origin)"
+          AUTH="$(git config --get http.https://github.com/.extraheader)"
+          git -c http.https://github.com/.extraheader="$AUTH" clone -q --depth 1 -b medios "$URL" "$RUNNER_TEMP/m"
+          cp "$RUNNER_TEMP/extra"/*.mp4 "$RUNNER_TEMP/m"/
+          cd "$RUNNER_TEMP/m"
+          git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Reels extra del dia"
+          git -c http.https://github.com/.extraheader="$AUTH" push -q "$URL" medios
+          cd "$GITHUB_WORKSPACE"
+          git add reels/cola.json
+          git commit -qm "Reels extra del dia en la cola"
+          git pull --rebase -q
+          git push -q
       - name: Publicar el video que toque
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}

@@ -161,13 +161,23 @@ PREPARAR = {"facebook": preparar_facebook, "instagram": preparar_instagram, "tel
 
 def pendiente(cola, estado, ahora):
     """Primera entrada cuya hora toca y a la que le falta alguna red."""
+    todas = pendientes(cola, estado, ahora)
+    return todas[0] if todas else None
+
+
+def pendientes(cola, estado, ahora):
+    """Entradas cuya hora toca y a las que les falta alguna red, en orden de prioridad.
+
+    14/12/2026: antes solo se miraba la primera, así que si Facebook fallaba (token caducado) esa entrada se
+    reintentaba siempre y las siguientes no salían ni en Telegram. Ahora se publican todas las que tocan."""
+    lista = []
     for e in sorted(cola, key=lambda e: (not e["id"].startswith("dia-"), bool(estado.get(e["id"])), e["desde"])):
         desde = datetime.strptime(e["desde"], FORMATO)
         if e["id"].startswith("dia-") and desde.date() != ahora.date():
             continue
         if desde <= ahora <= desde + VIGENCIA and any(e.get(red) and red not in estado.get(e["id"], {}) for red in REDES):
-            return e
-    return None
+            lista.append(e)
+    return lista
 
 
 def procesar(entrada, video, token, estado, guardar, llamar=peticion, dormir=time.sleep, tokens=None):
@@ -275,26 +285,34 @@ def main(args):
     if args not in ([], ["--prueba"]):
         sys.exit(f"Opcion desconocida: {' '.join(args)}")  # una errata en --prueba no debe publicar
     estado = leer(AQUI / "reels" / "publicados.json", {})
-    entrada = pendiente(leer(AQUI / "reels" / "cola.json", []), estado, ahora_madrid())
-    if not entrada:
+    entradas = pendientes(leer(AQUI / "reels" / "cola.json", []), estado, ahora_madrid())
+    if not entradas:
         print("No hay ningun Reel que publicar ahora.")
         return
-    if entrada["video"].startswith("http"):  # los reels del día viven en la rama «medios»
-        with urllib.request.urlopen(entrada["video"], timeout=180) as resp:
-            video = resp.read()
-    else:
-        video = (AQUI / entrada["video"]).read_bytes()
-    if args:
-        print(f"Tocaria publicar {entrada['id']} ({len(video)} bytes)")
-        for red in REDES:
-            print(f"--- {red} ---\n{entrada.get(red) or '(sin texto: no se publica)'}")
-        return
     token = os.environ.get("FB_PAGE_TOKEN", "")
-    if not token:
+    if not args and not token:
         sys.exit("Falta FB_PAGE_TOKEN")
-    if not procesar(entrada, video, token, estado, guardar_estado, tokens={"instagram": os.environ.get("IG_TOKEN")}):
+    bien = True
+    for entrada in entradas:
+        try:
+            if entrada["video"].startswith("http"):  # los reels del día viven en la rama «medios»
+                with urllib.request.urlopen(entrada["video"], timeout=180) as resp:
+                    video = resp.read()
+            else:
+                video = (AQUI / entrada["video"]).read_bytes()
+        except OSError as e:
+            print(f"ERROR al bajar el video de {entrada['id']}: {e}")
+            bien = False
+            continue
+        if args:
+            print(f"Tocaria publicar {entrada['id']} ({len(video)} bytes)")
+            for red in REDES:
+                print(f"--- {red} ---\n{entrada.get(red) or '(sin texto: no se publica)'}")
+            continue
+        if not procesar(entrada, video, token, estado, guardar_estado, tokens={"instagram": os.environ.get("IG_TOKEN")}):
+            bien = False
+    if not bien:
         sys.exit(1)
-
 
 if __name__ == "__main__":
     main(sys.argv[1:])

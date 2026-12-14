@@ -21,7 +21,7 @@ import subprocess
 import sys
 import unicodedata
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -30,6 +30,10 @@ RAW = "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/"
 OFICIALES = "https://raw.githubusercontent.com/Vicjordan23/teslachollos/main/apps/web/src/datos/oficiales.json"
 CUANTOS = 6
 PRIMERA_HORA = 10
+# 14/12/2026 (Vic): además, 3 vídeos «extra» al día de productos de 20 € o más (freidoras y hornos primero),
+# a las mejores horas de la tarde (las de 10 a 15 ya son de los 6 automáticos). Se montan a partir de las 16:00.
+EXTRA = {"cuantos": 3, "horas": (19, 20, 21), "desde_hora": 16, "minimo": 2000, "empieza": "2026-12-15",
+         "categorias": ("freidora", "doble", "horno"), "sin_repetir_dias": 14}
 MODELOS_TEXTO = ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest")
 
 SITIOS = {
@@ -363,10 +367,32 @@ def leer_cola():
     return json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else []
 
 
-def toca(sitio):
-    """True si son las 9:20 o más, hoy aún no se han generado y los precios de hoy ya están."""
+def ids_recientes(dias):
+    """ASIN usados en la cola en los últimos `dias` días (para no repetir producto)."""
+    limite = (ahora_madrid() - timedelta(days=dias)).strftime("%Y-%m-%d")
+    return {e["id"].rsplit("-", 1)[-1] for e in leer_cola() if e.get("desde", "") >= limite}
+
+
+def ofertas_extra(sitio, hoy):
+    """Productos de 20 € o más que no han salido en los últimos días: primero freidoras y hornos, luego el resto."""
+    usados = ids_recientes(EXTRA["sin_repetir_dias"])
+    lista = [o for o in ofertas(sitio, hoy) if o["ahora"] >= EXTRA["minimo"] and o["asin"] not in usados]
+    if sitio == "recetas":
+        cat = {p["a"]: p["c"] for p in datos("ofertas_recetas.json")["productos"]}
+        lista.sort(key=lambda o: cat.get(o["asin"]) not in EXTRA["categorias"])  # estable: dentro, por descuento
+    return lista
+
+
+def toca(sitio, tanda="dia"):
+    """True si ya es la hora, hoy aún no se han generado y los precios de hoy ya están."""
     ahora = ahora_madrid()
     hoy = ahora.strftime("%Y-%m-%d")
+    if tanda == "extra":
+        if hoy < EXTRA["empieza"] or not EXTRA["desde_hora"] <= ahora.hour < EXTRA["horas"][0]:
+            return False
+        if any(e["id"].startswith(f"extra-{hoy}") for e in leer_cola()):
+            return False
+        return bool(ofertas_extra(sitio, hoy))
     if hoy < "2026-12-13" or (ahora.hour, ahora.minute) < (9, 20) or ahora.hour >= PRIMERA_HORA + CUANTOS:
         return False
     if any(e["id"].startswith(f"dia-{hoy}") for e in leer_cola()):
@@ -382,10 +408,13 @@ def main():
     p.add_argument("--toca", action="store_true")
     p.add_argument("--medios", help="carpeta donde dejar los vídeos; añade las entradas a la cola")
     p.add_argument("--prueba", help="carpeta para generar un solo vídeo sin tocar la cola")
+    p.add_argument("--tanda", choices=("dia", "extra"), default="dia",
+                   help="dia: 6 mayores descuentos de 10 a 15 h; extra: 3 productos de 20 € o más a las mejores horas")
     a = p.parse_args()
+    extra = a.tanda == "extra"
     cfg = SITIOS[a.sitio]
     if a.toca:
-        si = toca(a.sitio)
+        si = toca(a.sitio, a.tanda)
         print("si" if si else "no")
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
@@ -393,7 +422,7 @@ def main():
         return
     ahora = ahora_madrid()
     hoy = ahora.strftime("%Y-%m-%d")
-    lista = ofertas(a.sitio, hoy)
+    lista = ofertas_extra(a.sitio, hoy) if extra else ofertas(a.sitio, hoy)
     if not lista:
         raise SystemExit("No hay ofertas con fecha de hoy")
     carpeta = Path(a.prueba or a.medios)
@@ -405,21 +434,25 @@ def main():
         if not ruta.exists():
             ruta.parent.mkdir(exist_ok=True)
             ruta.write_text(clave, encoding="utf-8")
-    cupo = 1 if a.prueba else CUANTOS
+    total = EXTRA["cuantos"] if extra else CUANTOS
+    cupo = 1 if a.prueba else total
     nuevas = []
-    for o in lista[:CUANTOS + 4]:  # de reserva, por si algún producto falla
+    for o in lista[:total + 4]:  # de reserva, por si algún producto falla
         if len(nuevas) == cupo:
             break
         i = len(nuevas)
-        id_ = f"dia-{hoy}-{i + 1}-{o['asin']}"
+        id_ = f"{a.tanda}-{hoy}-{i + 1}-{o['asin']}"
         video = carpeta / f"{id_}.mp4"
-        try:
-            red = montar_video(a.sitio, o, i, hoy, fichas.get(o["asin"], {}), web, video)
+        try:  # los extra cambian de gancho, voz y música respecto a los primeros del día
+            red = montar_video(a.sitio, o, i + (3 if extra else 0), hoy, fichas.get(o["asin"], {}), web, video)
         except Exception as e:  # un producto que falle no deja el día sin los demás
             print(f"ERROR con {o['asin']}: {type(e).__name__}: {e}")
             continue
         url = f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', '')}/medios/{video.name}"
-        hora = max(PRIMERA_HORA, ahora.hour + 1 if ahora.hour >= PRIMERA_HORA else PRIMERA_HORA) + i
+        if extra:
+            hora = max(EXTRA["horas"][i], ahora.hour + 1)
+        else:
+            hora = max(PRIMERA_HORA, ahora.hour + 1 if ahora.hour >= PRIMERA_HORA else PRIMERA_HORA) + i
         nuevas.append(dict({"id": id_, "desde": f"{hoy} {hora:02d}:00", "video": url}, **red))
         if a.medios:
             subir_youtube(cfg, o, hoy, video, nuevas[-1]["desde"], red)
