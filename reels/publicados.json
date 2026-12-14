@@ -1350,8 +1350,9 @@
   },
   "raf-ninja-foodi-horno-8en1": {
     "telegram": {
-      "estado": "revisar",
-      "fecha": "2026-12-14 21:01 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-14 21:01 UTC",
+      "id": "978"
     }
   }
 }
