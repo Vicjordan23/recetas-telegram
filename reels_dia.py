@@ -78,7 +78,12 @@ def datos(nombre):
 
 
 def nombre_corto(titulo, tope=42):
-    t = re.split(r"\s[-–|:]\s|,|\(|\[", titulo)[0].strip()
+    # 15/12: títulos como «[2 pzs] GAFAT …» dejaban el nombre vacío y «Pack de 2, …» no decía qué era
+    titulo = re.sub(r"^\s*(?:\[[^\]]*\]|【[^】]*】|\([^)]*\))\s*", "", titulo)
+    partes = [x.strip() for x in re.split(r"\s[-–|:]\s|,|\(|\[", titulo) if x.strip()]
+    t = partes[0] if partes else titulo.strip()
+    if len(partes) > 1 and not [w for w in t.split() if len(w) > 3 and w.lower() not in ("pack", "piezas", "unidades")]:
+        t = f"{t} {partes[1]}"
     palabras, corto = t.split(), ""
     for p in palabras:
         if len(corto) + len(p) + 1 > tope:
@@ -383,6 +388,17 @@ def ofertas_extra(sitio, hoy):
     return lista
 
 
+def recientes(hoy, dias=7):
+    """ASIN que ya salieron en los reels automáticos (dia o extra) de los últimos `dias` días, hoy incluido."""
+    desde = datetime.strptime(hoy, "%Y-%m-%d").toordinal() - dias
+    asins = set()
+    for e in leer_cola():
+        m = re.match(r"(?:dia|extra)-(\d{4}-\d{2}-\d{2})-\d+-(\w+)$", e.get("id", ""))
+        if m and datetime.strptime(m[1], "%Y-%m-%d").toordinal() >= desde:
+            asins.add(m[2])
+    return asins
+
+
 def toca(sitio, tanda="dia"):
     """True si ya es la hora, hoy aún no se han generado y los precios de hoy ya están."""
     ahora = ahora_madrid()
@@ -425,6 +441,8 @@ def main():
     lista = ofertas_extra(a.sitio, hoy) if extra else ofertas(a.sitio, hoy)
     if not lista:
         raise SystemExit("No hay ofertas con fecha de hoy")
+    ya = recientes(hoy)  # 15/12: primero los que no han salido esta semana; los repetidos solo de reserva
+    lista = [o for o in lista if o["asin"] not in ya] + [o for o in lista if o["asin"] in ya]
     carpeta = Path(a.prueba or a.medios)
     carpeta.mkdir(parents=True, exist_ok=True)
     fichas, web = fichas_de_hoy(hoy), web_tesla() if a.sitio == "tesla" else {}
