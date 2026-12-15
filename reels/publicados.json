@@ -1513,8 +1513,9 @@
   },
   "extra-2026-12-15-3-B09ZYLM43B": {
     "telegram": {
-      "estado": "revisar",
-      "fecha": "2026-12-15 20:01 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-15 20:01 UTC",
+      "id": "1014"
     }
   }
 }
