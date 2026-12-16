@@ -13,7 +13,8 @@ una vez al día y escribe como mucho UNA entrada:
 - Redacta Gemini (GEMINI_API_KEY, gratis, la misma clave de los vídeos); Claude solo si existe ANTHROPIC_API_KEY. Publica por la API de WordPress con
   una contraseña de aplicación (WP_USUARIO y WP_CLAVE_APP). ESTADO=draft deja la entrada en borrador.
 
-Uso: python3 articulos_auto.py [--prueba]   (--prueba: no publica, guarda el HTML en /tmp/articulo.html)
+Uso: python3 articulos_auto.py [--prueba | --comprobar]   (--prueba: no publica, guarda el HTML en /tmp/articulo.html;
+--comprobar: solo prueba las claves de WordPress y Gemini)
 """
 import base64
 import html
@@ -375,7 +376,32 @@ def html_articulo(a, productos, tipo, fotos, relacionados):
     )
 
 
+def comprobar_claves():
+    """--comprobar: que la clave de WordPress y las de Gemini funcionan (no escribe nada)."""
+    ok = True
+    try:
+        yo = json_de(f"{WEB}/wp-json/wp/v2/users/me?context=edit&_fields=id,capabilities", cabeceras=auth())
+        puede = yo.get("capabilities", {}).get("publish_posts")
+        print(f"WordPress: acceso OK (usuario {yo['id']}, {'puede' if puede else 'NO puede'} publicar)")
+        ok &= bool(puede)
+    except urllib.error.HTTPError as e:
+        print(f"::error::WordPress rechaza la contraseña de aplicación: HTTP {e.code}")
+        ok = False
+    for n, clave in enumerate(os.environ.get("GEMINI_API_KEY", "").split(), 1):
+        try:
+            json_de(f"https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", cabeceras={"x-goog-api-key": clave})
+            print(f"Gemini: clave {n} OK")
+        except urllib.error.HTTPError as e:
+            print(f"::warning::Gemini: clave {n} rechazada (HTTP {e.code})")
+    if not os.environ.get("GEMINI_API_KEY") and not os.environ.get("ANTHROPIC_API_KEY"):
+        print("::error::Falta GEMINI_API_KEY")
+        ok = False
+    sys.exit(0 if ok else 1)
+
+
 def main():
+    if "--comprobar" in sys.argv:
+        comprobar_claves()
     estado = json.loads(ESTADO_ARCHIVO.read_text(encoding="utf-8")) if ESTADO_ARCHIVO.exists() else {"hechas": {}, "descartadas": {}}
     cola = json_de(f"{WEB}/wp-json/raf2/v1/cola")
     print(f"Propuestas en «Qué crear ahora»: {len(cola)}")

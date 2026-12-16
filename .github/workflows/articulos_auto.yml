@@ -15,6 +15,10 @@ on:
         description: "Solo enseñar el artículo en el registro, sin publicar"
         type: boolean
         default: false
+      comprobar:
+        description: "Solo comprobar que las claves de WordPress y Gemini funcionan"
+        type: boolean
+        default: false
   schedule:
     - cron: "41 9 * * *"
 
@@ -41,9 +45,9 @@ jobs:
           WP_USUARIO: ${{ secrets.WP_USUARIO }}
           WP_CLAVE_APP: ${{ secrets.WP_CLAVE_APP }}
           ESTADO: ${{ vars.ESTADO }}
-        run: python3 articulos_auto.py ${{ inputs.prueba && '--prueba' || '' }}
+        run: python3 articulos_auto.py ${{ inputs.comprobar && '--comprobar' || (inputs.prueba && '--prueba' || '') }}
       - name: Guardar lo hecho y lo descartado
-        if: always() && !inputs.prueba
+        if: always() && !inputs.prueba && !inputs.comprobar
         run: |
           git diff --quiet -- articulos_auto.json && exit 0
           git config user.name "github-actions"
