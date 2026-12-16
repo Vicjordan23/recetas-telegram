@@ -1602,8 +1602,9 @@
   },
   "extra-2026-12-16-1-B0D31K278D": {
     "telegram": {
-      "estado": "revisar",
-      "fecha": "2026-12-16 18:01 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-16 18:01 UTC",
+      "id": "1045"
     }
   }
 }
