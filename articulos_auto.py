@@ -210,17 +210,20 @@ def con_claude(texto):
 
 
 def con_gemini(texto):
-    clave = os.environ["GEMINI_API_KEY"].split()[0]
+    """Prueba cada clave de GEMINI_API_KEY (una por línea) y cada modelo hasta que uno responda (cuota agotada = siguiente)."""
+    claves = [c.strip() for c in os.environ["GEMINI_API_KEY"].split() if c.strip()]
     cuerpo = json.dumps({"contents": [{"parts": [{"text": texto + "\n\nDevuelve solo JSON con las claves: " + ", ".join(ESQUEMA["required"])}]}],
                          "generationConfig": {"responseMimeType": "application/json"}}).encode()
-    for modelo in ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest"):
-        try:
-            r = json_de(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
-                        cabeceras={"Content-Type": "application/json", "x-goog-api-key": clave}, datos=cuerpo)
-            return json.loads(r["candidates"][0]["content"]["parts"][0]["text"])
-        except Exception as e:
-            print(f"Gemini {modelo}: {type(e).__name__} {getattr(e, 'code', '')}")
-    raise RuntimeError("Gemini no ha respondido")
+    for n, clave in enumerate(claves, 1):
+        for modelo in ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest"):
+            try:
+                r = json_de(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+                            cabeceras={"Content-Type": "application/json", "x-goog-api-key": clave}, datos=cuerpo)
+                print(f"Gemini: clave {n}, {modelo}")
+                return json.loads(r["candidates"][0]["content"]["parts"][0]["text"])
+            except Exception as e:
+                print(f"Gemini clave {n} {modelo}: {type(e).__name__} {getattr(e, 'code', '')}")
+    raise RuntimeError("Ninguna clave de Gemini ha respondido (¿cuota agotada en todas?)")
 
 
 def redactar(texto):
