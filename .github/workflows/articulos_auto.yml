@@ -5,7 +5,8 @@ name: Artículos automáticos
 # articulos_auto.py: datos de las fichas oficiales de Amazon, solo productos del mismo tipo, sin precios ni números
 # inventados, sin repetir lo que ya tiene artículo; plantilla de las comparativas del blog y etiqueta freidoras002-21.
 #
-# Secretos: WP_USUARIO + WP_CLAVE_APP (contraseña de aplicación de WordPress) y ANTHROPIC_API_KEY (o GEMINI_API_KEY).
+# Secretos: WP_USUARIO + WP_CLAVE_APP (contraseña de aplicación «github-articulos», creada el 16/12) y GEMINI_API_KEY
+# (gratis, la de los vídeos). Si algún día se añade ANTHROPIC_API_KEY, redacta Claude.
 # Variable opcional ESTADO=draft para dejar las entradas en borrador en vez de publicarlas.
 on:
   workflow_dispatch:

@@ -10,7 +10,7 @@ una vez al día y escribe como mucho UNA entrada:
   en la web) y ofertas_recetas.json. Nada más: sin precios, sin números que no salgan de la ficha, sin «lo hemos probado».
 - Solo compara productos del mismo tipo (freidoras con freidoras, moldes con moldes...). Lo que no tiene sentido,
   o ya tiene artículo, se apunta en articulos_auto.json y no se vuelve a intentar.
-- Redacta Claude (ANTHROPIC_API_KEY) o, si no está, Gemini (GEMINI_API_KEY). Publica por la API de WordPress con
+- Redacta Gemini (GEMINI_API_KEY, gratis, la misma clave de los vídeos); Claude solo si existe ANTHROPIC_API_KEY. Publica por la API de WordPress con
   una contraseña de aplicación (WP_USUARIO y WP_CLAVE_APP). ESTADO=draft deja la entrada en borrador.
 
 Uso: python3 articulos_auto.py [--prueba]   (--prueba: no publica, guarda el HTML en /tmp/articulo.html)
@@ -224,11 +224,20 @@ def con_gemini(texto):
 
 
 def redactar(texto):
+    """Gemini (gratis, la clave que ya usan los vídeos) por defecto; Claude solo si existe ANTHROPIC_API_KEY."""
     if os.environ.get("ANTHROPIC_API_KEY"):
-        return con_claude(texto)
-    if os.environ.get("GEMINI_API_KEY"):
-        return con_gemini(texto)
-    sys.exit("Falta el secreto ANTHROPIC_API_KEY (o GEMINI_API_KEY).")
+        a = con_claude(texto)
+    elif os.environ.get("GEMINI_API_KEY"):
+        a = con_gemini(texto)
+    else:
+        sys.exit("Falta el secreto GEMINI_API_KEY.")
+    # Gemini no garantiza el esquema: lo que falte, vacío (y validar() lo rechaza si hace falta)
+    vacio = {"boolean": False, "string": "", "array": []}
+    a = {k: a.get(k, vacio[ESQUEMA["properties"][k]["type"]]) for k in ESQUEMA["required"]}
+    a["productos"] = [{k: p.get(k, [] if k.startswith("a_") else "") for k in ("asin", "nombre", "para_quien", "a_favor", "a_tener_en_cuenta")}
+                      for p in a["productos"] if isinstance(p, dict)]
+    a["faq"] = [q for q in a["faq"] if isinstance(q, dict) and q.get("pregunta") and q.get("respuesta")]
+    return a
 
 
 NUMERO = re.compile(r"\d+(?:[.,]\d+)?")
