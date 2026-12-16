@@ -1571,8 +1571,9 @@
   },
   "dia-2026-12-16-4-B0FS2771DS": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-16 12:01 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-16 12:01 UTC",
+      "id": "1238480942084034"
     }
   }
 }
