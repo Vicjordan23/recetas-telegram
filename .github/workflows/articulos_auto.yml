@@ -1,0 +1,53 @@
+name: Artículos automáticos
+
+# 16/12/2026 (Vic): las propuestas de «Qué crear ahora» del panel de recetasdeairfryer.com (wp-json/raf2/v1/cola)
+# se convierten solas en una comparativa o un análisis, sin tareas en el PC. Una al día como mucho.
+# articulos_auto.py: datos de las fichas oficiales de Amazon, solo productos del mismo tipo, sin precios ni números
+# inventados, sin repetir lo que ya tiene artículo; plantilla de las comparativas del blog y etiqueta freidoras002-21.
+#
+# Secretos: WP_USUARIO + WP_CLAVE_APP (contraseña de aplicación de WordPress) y ANTHROPIC_API_KEY (o GEMINI_API_KEY).
+# Variable opcional ESTADO=draft para dejar las entradas en borrador en vez de publicarlas.
+on:
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Solo enseñar el artículo en el registro, sin publicar"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "41 9 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: articulos-auto
+  cancel-in-progress: false
+
+jobs:
+  escribir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install --quiet anthropic
+      - name: Redactar y publicar la propuesta del día
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WP_USUARIO: ${{ secrets.WP_USUARIO }}
+          WP_CLAVE_APP: ${{ secrets.WP_CLAVE_APP }}
+          ESTADO: ${{ vars.ESTADO }}
+        run: python3 articulos_auto.py ${{ inputs.prueba && '--prueba' || '' }}
+      - name: Guardar lo hecho y lo descartado
+        if: always() && !inputs.prueba
+        run: |
+          git diff --quiet -- articulos_auto.json && exit 0
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add articulos_auto.json
+          git commit -qm "Artículos automáticos: estado"
+          git pull --rebase -q
+          git push -q
