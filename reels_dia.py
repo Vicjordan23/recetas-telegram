@@ -30,6 +30,10 @@ RAW = "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/"
 OFICIALES = "https://raw.githubusercontent.com/Vicjordan23/teslachollos/main/apps/web/src/datos/oficiales.json"
 CUANTOS = 6
 PRIMERA_HORA = 10
+# 17/12/2026 (Vic): 3 reels al día por marca y red, como Chollesla y Chollo Voltio. Desde el 18/12 solo quedan los
+# 3 «extra» (19, 20 y 21 h, las horas que más vistas dan); la tanda «dia» de 10 a 15 h deja de generarse.
+DIA_HASTA = "2026-12-17"
+POR_DIA = 3
 # 14/12/2026 (Vic): además, 3 vídeos «extra» al día de productos de 20 € o más (freidoras y hornos primero),
 # a las mejores horas de la tarde (las de 10 a 15 ya son de los 6 automáticos). Se montan a partir de las 16:00.
 EXTRA = {"cuantos": 3, "horas": (19, 20, 21), "desde_hora": 16, "minimo": 2000, "empieza": "2026-12-15",
@@ -420,10 +424,13 @@ def toca(sitio, tanda="dia"):
     if tanda == "extra":
         if hoy < EXTRA["empieza"] or not EXTRA["desde_hora"] <= ahora.hour < EXTRA["horas"][0]:
             return False
-        if any(e["id"].startswith(f"extra-{hoy}") for e in leer_cola()):
+        cola = leer_cola()
+        if any(e["id"].startswith(f"extra-{hoy}") for e in cola):
             return False
+        if sum(e["id"].startswith((f"dia-{hoy}", f"extra-{hoy}")) for e in cola) >= POR_DIA:
+            return False  # 17/12: el día ya tiene sus 3 reels
         return bool(ofertas_extra(sitio, hoy))
-    if hoy < "2026-12-13" or (ahora.hour, ahora.minute) < (9, 20) or ahora.hour >= PRIMERA_HORA + CUANTOS:
+    if hoy < "2026-12-13" or hoy > DIA_HASTA or (ahora.hour, ahora.minute) < (9, 20) or ahora.hour >= PRIMERA_HORA + CUANTOS:
         return False
     if any(e["id"].startswith(f"dia-{hoy}") for e in leer_cola()):
         return False
@@ -439,7 +446,7 @@ def main():
     p.add_argument("--medios", help="carpeta donde dejar los vídeos; añade las entradas a la cola")
     p.add_argument("--prueba", help="carpeta para generar un solo vídeo sin tocar la cola")
     p.add_argument("--tanda", choices=("dia", "extra"), default="dia",
-                   help="dia: 6 mayores descuentos de 10 a 15 h; extra: 3 productos de 20 € o más a las mejores horas")
+                   help="dia: (hasta el 17/12) 6 mayores descuentos de 10 a 15 h; extra: los 3 del día, 20 € o más, a las 19, 20 y 21 h")
     a = p.parse_args()
     extra = a.tanda == "extra"
     cfg = SITIOS[a.sitio]
