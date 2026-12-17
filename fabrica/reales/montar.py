@@ -91,6 +91,48 @@ def rotulo_sprite(r):
         im = caja_redonda((w, h), h // 2, color)
         ImageDraw.Draw(im).text((w // 2, h // 2 + 2), txt, font=f, fill="white", anchor="mm")
         return con_sombra(im)
+    if estilo == "gancho":  # 17/12 formato «flash»: la frase del gancho en grande, legible sin sonido, con el chip del descuento
+        f = fuente("Montserrat-Black.ttf", 84)
+        lineas = txt.split("\n")
+        while f.size > 56 and max(f.getbbox(l)[2] - f.getbbox(l)[0] for l in lineas) > W - 2 * MARGEN - 100:
+            f = fuente("Montserrat-Black.ttf", f.size - 4)
+        alto_l = int(f.size * 1.18)
+        chip = r.get("chip")
+        fc = fuente("Montserrat-Black.ttf", 58)
+        ch = 96 if chip else 0
+        w = max(f.getbbox(l)[2] - f.getbbox(l)[0] for l in lineas) + 100
+        if chip:
+            w = max(w, fc.getbbox(chip)[2] + 140)
+        h = alto_l * len(lineas) + 56 + ch
+        im = caja_redonda((w, h), 34, (14, 15, 18, 236))
+        d = ImageDraw.Draw(im)
+        for k, l in enumerate(lineas):
+            d.text((w // 2, 28 + alto_l * k + alto_l // 2), l, font=f, fill=AMARILLO if k == len(lineas) - 1 else "white", anchor="mm")
+        if chip:
+            cw = fc.getbbox(chip)[2] + 64
+            y = h - ch - 6
+            d.rounded_rectangle([(w - cw) // 2, y, (w + cw) // 2, y + 84], 42, fill=(227, 25, 55, 255))
+            d.text((w // 2, y + 44), chip, font=fc, fill="white", anchor="mm")
+        return con_sombra(im)
+    if estilo == "rebaja":  # precio de antes tachado, descuento y precio de hoy
+        grande, media, peq = fuente("Montserrat-Black.ttf", 168), fuente("Montserrat-Bold.ttf", 64), fuente("Montserrat-SemiBold.ttf", 36)
+        chip = fuente("Montserrat-Black.ttf", 52)
+        antes, pct = r["antes"], r["pct"]
+        w = max(grande.getbbox(txt)[2] + 120, 800)
+        h = 470
+        im = caja_redonda((w, h), 40, (14, 15, 18, 236))
+        d = ImageDraw.Draw(im)
+        ta = "Antes " + antes
+        aw = media.getbbox(ta)[2]
+        pw = chip.getbbox(pct)[2] + 48
+        x = (w - aw - 28 - pw) // 2
+        d.text((x, 80), ta, font=media, fill=(190, 192, 198), anchor="lm")
+        d.line([(x + media.getbbox("Antes ")[2] - 6, 84), (x + aw + 6, 84)], fill=(227, 25, 55), width=9)
+        d.rounded_rectangle([x + aw + 28, 46, x + aw + 28 + pw, 116], 35, fill=(227, 25, 55, 255))
+        d.text((x + aw + 28 + pw // 2, 82), pct, font=chip, fill="white", anchor="mm")
+        d.text((w // 2, 250), txt, font=grande, fill=AMARILLO, anchor="mm")
+        d.text((w // 2, 400), r.get("nota", "en Amazon · precio del %s" % r["_fecha"]), font=peq, fill=(200, 202, 208), anchor="mm")
+        return con_sombra(im)
     if estilo == "precio":
         grande, peq, chip = fuente("Montserrat-Black.ttf", 176), fuente("Montserrat-SemiBold.ttf", 36), fuente("Montserrat-ExtraBold.ttf", 44)
         bb = grande.getbbox(txt)
@@ -106,6 +148,8 @@ def rotulo_sprite(r):
         return con_sombra(im)
     f = fuente("Montserrat-Black.ttf", 76)
     lineas = txt.split("\n")
+    while f.size > 48 and max(f.getbbox(l)[2] - f.getbbox(l)[0] for l in lineas) > W - 2 * MARGEN - 140:  # 17/12: que no se salga
+        f = fuente("Montserrat-Black.ttf", f.size - 4)
     anchos = [f.getbbox(l)[2] - f.getbbox(l)[0] for l in lineas]
     alto_l = 92
     w, h = max(anchos) + 112, alto_l * len(lineas) + 58
@@ -121,7 +165,24 @@ def rotulo_sprite(r):
 MARCA = "tesla"
 
 
+def panel_cierre_voltio(p):
+    w, h = W - 2 * MARGEN, 450
+    im = caja_redonda((w, h), 40, (11, 23, 48, 240))
+    d = ImageDraw.Draw(im)
+    d.text((w // 2, 70), p.get("cierre_titulo", "Más chollos en"), font=fuente("Montserrat-SemiBold.ttf", 46), fill=(205, 207, 213), anchor="mm")
+    d.text((w // 2, 160), "Chollo Voltio", font=fuente("Montserrat-Black.ttf", 92), fill="white", anchor="mm")
+    d.rounded_rectangle([w // 2 - 380, 232, w // 2 + 380, 304], 36, fill=(255, 196, 0, 255))
+    d.text((w // 2, 268), "chollovoltio.es", font=fuente("Montserrat-Black.ttf", 42), fill=(11, 23, 48), anchor="mm")
+    d.text((w // 2, 346), "Telegram: t.me/CholloVoltio", font=fuente("Montserrat-SemiBold.ttf", 36), fill=(205, 207, 213), anchor="mm")
+    if p.get("precio"):
+        d.text((w // 2, 404), "%s en Amazon el %s" % (p["precio"], p["fecha_precio"][:5]),
+               font=fuente("Montserrat-Medium.ttf", 30), fill=(170, 172, 180), anchor="mm")
+    return con_sombra(im)
+
+
 def panel_cierre(p):
+    if MARCA == "voltio":
+        return panel_cierre_voltio(p)
     f1, f2, f3, f4 = (fuente("Montserrat-SemiBold.ttf", 46), fuente("Montserrat-Black.ttf", 104),
                       fuente("Montserrat-Bold.ttf", 44), fuente("Montserrat-Medium.ttf", 30))
     w, h = W - 2 * MARGEN, 400
@@ -159,7 +220,22 @@ class Logo:
         d.text((8, 98), "Airfryer", font=fuente("Montserrat-Black.ttf", 66), fill=(181, 69, 27), anchor="lm")
         return ico, texto
 
+    def _piezas_voltio(self):
+        d2 = self.ALTO * 2
+        ico = Image.open(str(AQUI / "marca" / "logo_voltio.png")).convert("RGBA").resize((d2, d2), Image.LANCZOS)
+        mascara = Image.new("L", ico.size, 0)
+        ImageDraw.Draw(mascara).ellipse([4, 4, d2 - 5, d2 - 5], fill=255)
+        ico.putalpha(mascara)
+        texto = Image.new("RGB", (330, self.ALTO), (255, 255, 255))
+        d = ImageDraw.Draw(texto)
+        d.text((8, 42), "Chollo", font=fuente("Montserrat-Black.ttf", 66), fill=(11, 23, 48), anchor="lm")
+        d.text((8, 102), "Voltio", font=fuente("Montserrat-Black.ttf", 66), fill=(226, 154, 0), anchor="lm")
+        return ico, texto
+
     def __init__(self):
+        if MARCA == "voltio":
+            self.sello, self.texto = self._piezas_voltio()
+            return self._montar()
         if MARCA == "recetas":
             self.sello, self.texto = self._piezas_recetas()
             return self._montar()
@@ -269,7 +345,7 @@ class Plano:
         if r:
             r = dict(r, _fecha=extra["fecha_precio"][:5])
             spr = rotulo_sprite(r)
-            ry = r.get("y", 0.22) if r.get("estilo") == "precio" else ROTULO_Y
+            ry = r.get("y", 0.22 if r.get("estilo") in ("precio", "rebaja") else ROTULO_Y)
             self.rotulo = (spr, r, int(H * ry - spr.height / 2))
         self.cierre = panel_cierre(extra) if self.modo == "cierre" else None
 
@@ -581,8 +657,25 @@ def textos_recetas(g, p):
     return chr(10).join(bloques + fuentes + [""])
 
 
+def textos_voltio(g, p):
+    """Sin enlace de Amazon: los vídeos llevan a la ficha de chollovoltio.es y al Telegram (16/12: web en el texto;
+    Instagram y TikTok no tienen enlace pulsable en la descripción: «enlace en la bio»; Facebook lo pone en el primer comentario)."""
+    web = lambda red: "%s?utm_source=%s&utm_medium=social&utm_campaign=%s" % (p["ficha_web"], red, p["campana"])
+    salida = []
+    for red in ("Facebook", "Instagram", "TikTok"):
+        enlace = web(red.lower())
+        linea_web = "🌐 Ficha con fotos y precio: " + enlace if red == "Facebook" else "🌐 Ficha y más chollos: chollovoltio.es (enlace en la bio)"
+        base = ["⚡ %s" % (g.get("resumen") or p["corto"]), "💶 %s en Amazon (precio del %s)" % (p["precio"], p["fecha_precio"][:5]), "",
+                linea_web, "📢 Telegram: t.me/CholloVoltio", "",
+                "#CocheElectrico #Chollos #AccesoriosCoche %s" % p.get("etiqueta_extra", "")]
+        salida.append("\n".join(["## " + red, "TITULO: " + g["titulo"]] + base + [""]))
+    return "\n".join(salida)
+
+
 def textos(g, nombre):
     p = g["producto"]
+    if g.get("marca") == "voltio":
+        return textos_voltio(g, p)
     if g.get("marca") == "recetas":
         return textos_recetas(g, p)
     if p.get("promo"):
@@ -625,14 +718,17 @@ def main():
     if not g:
         sys.exit("No existe %s" % (carpeta / "guion.json"))
     final = "real-" + nombre
-    if g.get("marca") != "recetas":  # Vic 07/12: el cierre de Chollesla recomienda siempre la web y el canal de Telegram
+    if g.get("marca") != "recetas" and not g.get("sin_telegram"):  # Vic 07/12: el cierre de Chollesla recomienda siempre la web y el canal de Telegram
         for l in g["lineas"]:
             if any(p.get("modo") == "cierre" for p in l.get("planos", [])) and "telegram" not in l["texto"].lower():
                 l["texto"] = l["texto"].rstrip(" .") + ". Y más chollos en nuestro canal de Telegram."
+    global MARCA, ROJO
     if g.get("marca") == "recetas":
-        global MARCA, ROJO
         MARCA, ROJO = "recetas", (181, 69, 27)
         final = "raf-" + nombre
+    if g.get("marca") == "voltio":
+        MARCA, ROJO = "voltio", (20, 96, 200)
+        final = "voltio-" + nombre
     if (fabrica.PUBLICAR / (final + ".mp4")).exists():
         sys.exit("Este vídeo ya está terminado y no se rehace (norma de Vic).")
     build = fabrica.BASE / final
