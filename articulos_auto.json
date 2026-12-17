@@ -1,1 +1,9 @@
-{"hechas": {}, "descartadas": {}}
+{
+ "hechas": {},
+ "descartadas": {
+  "B0C4Z2H3M8|B0CZY23DYB|B0DM94G3P2|B0H1WNK57C": {
+   "fecha": "2026-12-17",
+   "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
+  }
+ }
+}
