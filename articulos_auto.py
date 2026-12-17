@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convierte la primera propuesta de «Qué crear ahora» del panel de recetasdeairfryer.com en una entrada.
+"""Convierte las propuestas de «Qué crear ahora» del panel de recetasdeairfryer.com en entradas (hasta 5 al día).
 
 16/12/2026 (Vic): todo automático por GitHub, sin tareas en el PC. Lo lanza el workflow «Artículos automáticos»
 una vez al día y escribe como mucho UNA entrada:
@@ -10,6 +10,10 @@ una vez al día y escribe como mucho UNA entrada:
   en la web) y ofertas_recetas.json. Nada más: sin precios, sin números que no salgan de la ficha, sin «lo hemos probado».
 - Solo compara productos del mismo tipo (freidoras con freidoras, moldes con moldes...). Lo que no tiene sentido,
   o ya tiene artículo, se apunta en articulos_auto.json y no se vuelve a intentar.
+- 17/12 (Vic: «los que sean necesarios, máximo 5»): hasta MAXIMO (5) por ejecución. Cuando la cola de clics se acaba,
+  propuestas propias con los productos de ofertas_recetas.json: comparativas de dos modelos de la misma marca, tipo y
+  capacidad parecida que ninguna entrada compara, y análisis de freidoras y hornos sin análisis. Solo si hay ficha
+  completa; las que faltan se piden en fichas_quiero.txt (las baja fichas_video.py de tesla-telegram al día siguiente).
 - Redacta Gemini (GEMINI_API_KEY, gratis, la misma clave de los vídeos); Claude solo si existe ANTHROPIC_API_KEY. Publica por la API de WordPress con
   una contraseña de aplicación (WP_USUARIO y WP_CLAVE_APP). ESTADO=draft deja la entrada en borrador.
 
@@ -36,6 +40,9 @@ ESTADO_ARCHIVO = AQUI / "articulos_auto.json"
 TAG = "freidoras002-21"  # etiqueta de la web (la de Telegram es otra)
 CAT_GUIAS, CAT_REVIEWS = 31, 40
 PRUEBA = "--prueba" in sys.argv
+MAXIMO = 1 if PRUEBA else int(os.environ.get("MAXIMO") or 5)
+QUIERO = AQUI / "fichas_quiero.txt"
+CATS_PROPIAS = ("freidora", "doble", "horno")  # categorías de ofertas_recetas.json con temas propios
 HOY = datetime.now(ZoneInfo("Europe/Madrid")).strftime("%Y-%m-%d")
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 
@@ -100,12 +107,12 @@ def posts_con(asin, categoria=None):
         return []
 
 
-def elegir(cola, fichas, ofertas, estado):
+def elegir(cola, fichas, ofertas, estado, saltar=()):
     """(propuesta, tipo, productos) de la primera que se puede escribir; las absurdas se apuntan como descartadas."""
     for p in cola:
         asins = [a for a in p.get("asin", "").split(",") if re.fullmatch(r"[A-Z0-9]{10}", a)]
         clave = "|".join(sorted(asins))
-        if not asins or clave in estado["descartadas"] or clave in estado["hechas"]:
+        if not asins or clave in estado["descartadas"] or clave in estado["hechas"] or clave in saltar:
             continue
         productos = []
         for a in asins:
@@ -141,6 +148,91 @@ def elegir(cola, fichas, ofertas, estado):
             continue
         return p, clave, "comparativa", grupo
     return None, None, None, None
+
+
+def marca(t):
+    w = re.sub(r"[^\w\s-]", " ", t).lower().split()
+    return w[1] if len(w) > 1 and w[0] in ("m", "freidora", "horno", "air", "de") else (w[0] if w else "")
+
+
+def litros(t):
+    m = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:l\b|litros)", t, re.I)
+    return float(m.group(1).replace(",", ".")) if m else None
+
+
+def clon(a, b):
+    """Mismo producto en otro color o versión (títulos casi iguales)."""
+    ca, cb = codigo_modelo(a), codigo_modelo(b)
+    if ca and cb and ca[:6] == cb[:6]:  # MAF671B0 y MAF671C0: el mismo modelo en otro color
+        return True
+    x, y = ({w for w in re.sub(r"[^\w]", " ", t[:80].lower()).split() if len(w) > 2} for t in (a, b))
+    return len(x & y) / (len(x | y) or 1) >= 0.6
+
+
+def codigo_modelo(t):
+    """Referencia del modelo en el título (JEFR1229, NV7B5750TDK...), para encontrar análisis con otro ASIN."""
+    m = re.search(r"\b(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9-]{5,}\b", t)
+    return m.group(0) if m else None
+
+
+def revisar(productos, estado, limite=60):
+    """Qué entradas mencionan cada producto y si ya tiene análisis (se guarda 30 días en el estado)."""
+    rev, hechas = estado.setdefault("revisados", {}), 0
+    for p in productos:
+        r = rev.get(p["a"])
+        if r and (datetime.fromisoformat(HOY) - datetime.fromisoformat(r["fecha"])).days < 30:
+            continue
+        if hechas >= limite:
+            break
+        posts = posts_con(p["a"])
+        review = any(CAT_REVIEWS in x["categories"] for x in posts)
+        cod, l = codigo_modelo(p["t"]), litros(p["t"])
+        if not review and cod:
+            review = bool(posts_con(cod, CAT_REVIEWS))
+        if not review and l:  # análisis del mismo modelo con otro ASIN: «Cosori ... 5,7 L»
+            num = f"{l:g}".replace(".", ",")
+            review = any(marca(p["t"]) in x["title"]["rendered"].lower() and re.search(rf"\b{re.escape(num)}\s*l", x["title"]["rendered"].lower().replace(".", ","))
+                         for x in posts_con(f"{marca(p['t'])} {num}", CAT_REVIEWS))
+        rev[p["a"]] = {"fecha": HOY, "review": review, "posts": [x["id"] for x in posts]}
+        hechas += 1
+
+
+def propuestas_propias(ofertas, fichas, estado):
+    """(propuestas, quiero): temas propios cuando la cola se acaba, y productos de los que falta la ficha completa."""
+    # solo freidoras de aire y hornos con air fry (ofertas_recetas.json mete también freidoras de aceite, cazos...)
+    productos = sorted((p for p in ofertas.values() if p.get("c") in CATS_PROPIAS and re.search(r"\baire\b|air ?fry", p["t"], re.I)
+                        and not re.search(r"freidora (de aceite|el[eé]ctrica, \d)|zona fr[ií]a", p["t"], re.I)), key=lambda p: -p.get("p", 0))
+    revisar(productos, estado)
+    rev = estado["revisados"]
+    frecuencia = {}
+    for r in rev.values():
+        for i in r["posts"]:
+            frecuencia[i] = frecuencia.get(i, 0) + 1
+    completa = lambda a: len((fichas.get(a) or {}).get("puntos") or []) >= 5
+    comparativas, analisis, usados = [], [], set()
+    grupos = {}
+    for p in productos:
+        grupos.setdefault((p["c"], marca(p["t"])), []).append(p)
+    for lista in grupos.values():
+        for i, a in enumerate(lista):
+            for b in lista[i + 1:]:
+                if a["a"] in usados or b["a"] in usados or a["a"] not in rev or b["a"] not in rev or clon(a["t"], b["t"]):
+                    continue
+                la, lb = litros(a["t"]), litros(b["t"])
+                if la is None or lb is None or abs(la - lb) > 1.5 or max(a["p"], b["p"]) > 1.8 * min(a["p"], b["p"]):
+                    continue
+                # ya hay una entrada (que no sea un listado grande) que habla de los dos
+                if {x for x in set(rev[a["a"]]["posts"]) & set(rev[b["a"]]["posts"]) if frecuencia[x] <= 6}:
+                    continue
+                usados |= {a["a"], b["a"]}
+                comparativas.append({"que": "Comparativa", "asin": f"{a['a']},{b['a']}", "nombre": f"{a['t'][:70]} · {b['t'][:70]}", "propia": True})
+    for p in productos:
+        if p["a"] in rev and not rev[p["a"]]["review"] and p["a"] not in usados:
+            analisis.append({"que": "Análisis", "asin": p["a"], "nombre": p["t"][:140], "propia": True})
+    todas = comparativas + analisis
+    listas = [x for x in todas if all(completa(a) for a in x["asin"].split(","))]
+    quiero = list(dict.fromkeys(a for x in todas for a in x["asin"].split(",") if not completa(a)))[:20]
+    return listas, quiero
 
 
 ESQUEMA = {
@@ -212,10 +304,13 @@ def con_claude(texto):
 
 def con_gemini(texto):
     """Prueba cada clave de GEMINI_API_KEY (una por línea) y cada modelo hasta que uno responda (cuota agotada = siguiente)."""
-    claves = [c.strip() for c in os.environ["GEMINI_API_KEY"].split() if c.strip()]
+    # 17/12: los vídeos van primero. Los artículos empiezan por la última clave y no tocan la primera si hay más de una.
+    todas = [c.strip() for c in os.environ["GEMINI_API_KEY"].split() if c.strip()]
+    claves = (todas[1:] if len(todas) > 1 else todas)[::-1]
     cuerpo = json.dumps({"contents": [{"parts": [{"text": texto + "\n\nDevuelve solo JSON con las claves: " + ", ".join(ESQUEMA["required"])}]}],
                          "generationConfig": {"responseMimeType": "application/json"}}).encode()
-    for n, clave in enumerate(claves, 1):
+    for clave in claves:
+        n = todas.index(clave) + 1
         for modelo in ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest"):
             try:
                 r = json_de(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
@@ -224,7 +319,11 @@ def con_gemini(texto):
                 return json.loads(r["candidates"][0]["content"]["parts"][0]["text"])
             except Exception as e:
                 print(f"Gemini clave {n} {modelo}: {type(e).__name__} {getattr(e, 'code', '')}")
-    raise RuntimeError("Ninguna clave de Gemini ha respondido (¿cuota agotada en todas?)")
+    raise SinCuota("Ninguna clave de Gemini ha respondido (¿cuota agotada en todas?)")
+
+
+class SinCuota(RuntimeError):
+    pass
 
 
 def redactar(texto):
@@ -399,30 +498,16 @@ def comprobar_claves():
     sys.exit(0 if ok else 1)
 
 
-def main():
-    if "--comprobar" in sys.argv:
-        comprobar_claves()
-    estado = json.loads(ESTADO_ARCHIVO.read_text(encoding="utf-8")) if ESTADO_ARCHIVO.exists() else {"hechas": {}, "descartadas": {}}
-    cola = json_de(f"{WEB}/wp-json/raf2/v1/cola")
-    print(f"Propuestas en «Qué crear ahora»: {len(cola)}")
-    fichas = json_de(RAW + "fichas_video.json")["fichas"]
-    ofertas = {p["a"]: p for p in json_de(RAW + "ofertas_recetas.json")["productos"]}
-    propuesta, clave, tipo, productos = elegir(cola, fichas, ofertas, estado)
-    guardar = lambda: PRUEBA or ESTADO_ARCHIVO.write_text(json.dumps(estado, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    if not propuesta:
-        guardar()
-        print("Nada que escribir hoy.")
-        return
-    print(f"Toca {tipo}: {propuesta['nombre'][:150]}")
+def escribir(tipo, productos, estado, clave):
+    """Redacta, comprueba y publica una propuesta. Devuelve la URL, o None si no se publica."""
     fuente = fuente_de(productos)
     texto = pedido(tipo, fuente)
     for intento in (1, 2):
         a = redactar(texto)
         if not a["publicar"]:
             estado["descartadas"][clave] = {"fecha": HOY, "motivo": a["motivo"] or "El redactor no lo ve útil."}
-            guardar()
             print("El redactor no la escribe:", a["motivo"])
-            return
+            return None
         usados = {p["slug"] for p in json_de(f"{WEB}/wp-json/wp/v2/posts?slug={a['slug']}&_fields=slug&status=publish")} if a.get("slug") else set()
         errores = validar(a, productos, fuente, usados)
         if not errores:
@@ -430,8 +515,8 @@ def main():
         print(f"Intento {intento} no pasa las comprobaciones:\n- " + "\n- ".join(errores))
         texto = pedido(tipo, fuente) + "\n\nTu versión anterior tenía estos fallos; corrígelos todos:\n- " + "\n- ".join(errores) + "\n\nVersión anterior:\n" + json.dumps(a, ensure_ascii=False)
     else:
-        guardar()
-        sys.exit("El artículo no pasa las comprobaciones; no se publica nada (se reintenta mañana).")
+        print("El artículo no pasa las comprobaciones; no se publica.")
+        return False
 
     cabeceras = {} if PRUEBA else auth()
     elegidos = [next(p for p in productos if p["asin"] == x) for x in a["asins"]]
@@ -444,7 +529,7 @@ def main():
     if PRUEBA:
         Path("/tmp/articulo.html").write_text(contenido, encoding="utf-8")
         print(json.dumps(a, ensure_ascii=False, indent=1))
-        return
+        return "prueba"
     entrada = {"title": a["titulo"], "slug": a["slug"], "status": os.environ.get("ESTADO") or "publish", "content": contenido,
                "excerpt": a["extracto"], "categories": [CAT_GUIAS if tipo == "comparativa" else CAT_REVIEWS]}
     if ids.get(a["asins"][0]):
@@ -452,10 +537,50 @@ def main():
     r = json_de(f"{WEB}/wp-json/wp/v2/posts", metodo="POST", cabeceras={**cabeceras, "Content-Type": "application/json"},
                 datos=json.dumps(entrada).encode())
     estado["hechas"][clave] = {"fecha": HOY, "id": r["id"], "url": r["link"], "estado": r["status"]}
-    guardar()
+    for x in a["asins"]:  # que no se vuelva a proponer
+        estado.setdefault("revisados", {}).setdefault(x, {"fecha": HOY, "review": False, "posts": []})["posts"].append(r["id"])
+        if tipo == "analisis":
+            estado["revisados"][x]["review"] = True
     print(f"::notice::{'Publicada' if r['status'] == 'publish' else 'Borrador'}: {r['link']}")
+    return r["link"]
+
+
+def main():
+    if "--comprobar" in sys.argv:
+        comprobar_claves()
+    estado = json.loads(ESTADO_ARCHIVO.read_text(encoding="utf-8")) if ESTADO_ARCHIVO.exists() else {"hechas": {}, "descartadas": {}}
+    cola = json_de(f"{WEB}/wp-json/raf2/v1/cola")
+    print(f"Propuestas en «Qué crear ahora»: {len(cola)}")
+    fichas = json_de(RAW + "fichas_video.json")["fichas"]
+    ofertas = {p["a"]: p for p in json_de(RAW + "ofertas_recetas.json")["productos"]}
+    propias, quiero = propuestas_propias(ofertas, fichas, estado)
+    print(f"Propuestas propias con ficha completa: {len(propias)}; fichas pedidas: {len(quiero)}")
+    guardar = lambda: PRUEBA or ESTADO_ARCHIVO.write_text(json.dumps(estado, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if not PRUEBA:
+        QUIERO.write_text("".join(f"{a}\n" for a in quiero), encoding="utf-8")
+    publicadas, saltar = [], set()
+    while len(publicadas) < MAXIMO:
+        propuesta, clave, tipo, productos = elegir(cola + propias, fichas, ofertas, estado, saltar)
+        if not propuesta:
+            break
+        saltar.add(clave)
+        print(f"\nToca {tipo}{' (propuesta propia)' if propuesta.get('propia') else ''}: {propuesta['nombre'][:150]}")
+        try:
+            url = escribir(tipo, productos, estado, clave)
+        except SinCuota as err:
+            print(f"::warning::{err} Se para aquí con {len(publicadas)} publicadas.")
+            break
+        if url is False and propuesta.get("propia"):  # las propias que no pasan no se vuelven a intentar
+            estado["descartadas"][clave] = {"fecha": HOY, "motivo": "No pasó las comprobaciones de datos."}
+        guardar()
+        if url:
+            publicadas.append(url)
+            if PRUEBA:
+                return
+    guardar()
+    print(f"Publicadas hoy: {len(publicadas)} de {MAXIMO} como máximo." if publicadas else "Nada que escribir hoy.")
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a", encoding="utf-8") as f:
-        f.write(f"url={r['link']}\n")
+        f.write(f"n={len(publicadas)}\n")
 
 
 if __name__ == "__main__":
