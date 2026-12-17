@@ -315,6 +315,8 @@ def montar_video(sitio, o, i, hoy, ficha, web, destino):
     # sin «Mira: MARCA», 2 frases, precio de antes tachado y cierre que pide compartir. 15-20 s. Mismo gasto de Gemini.
     ojos = [f for f in frases if f["texto"].startswith("Ojo")][:1]
     frases = [dict(f, texto=recortar(f["texto"], 12)) for f in frases if not f["texto"].startswith("Ojo")][:2] + ojos
+    if not [f for f in frases if not f["texto"].startswith("Ojo")]:  # vídeo demasiado corto: ni se intenta (ahorra voz)
+        raise RuntimeError("la ficha no tiene características para el guion")
     pct = int(round(o["pct"] or 0))
     chip = f"-{pct} % HOY" if pct >= 5 else "CHOLLO HOY"
     pantalla = en_dos_lineas(gancho.upper())
