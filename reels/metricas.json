@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17T11:36:10Z",
+ "generado": "2026-12-17T11:39:17Z",
  "dias": 7,
  "facebook": {
   "pagina": "Recetas de airfryer",
@@ -17,5 +17,9 @@
   "reels_leidos": 0,
   "vistas": 0
  },
- "error": null
+ "error": null,
+ "avisos": {
+  "facebook": "Meta 200: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+  "instagram": "Meta 10: (#10) Application does not have permission for this action"
+ }
 }
