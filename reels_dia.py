@@ -209,7 +209,8 @@ def guion_por_reglas(puntos):
 
 def guion_con_ia(nombre, puntos, sitio):
     """Frases escritas por Gemini SOLO con datos de la ficha. None si no hay clave o no cumple las comprobaciones."""
-    clave = os.environ.get("GEMINI_API_KEY", "").strip()
+    # 17/12: el secreto puede traer varias claves (comas o saltos de línea): el guion usa la primera
+    clave = (re.split(r"[\s,]+", os.environ.get("GEMINI_API_KEY", "").strip()) or [""])[0]
     if not clave or not puntos:
         return None
     fuente = nombre + "\n" + "\n".join(puntos)
@@ -313,7 +314,7 @@ def montar_video(sitio, o, i, hoy, ficha, web, destino):
     # 17/12 (vic): formato «flash» en todas las marcas: gancho grande legible sin sonido con el chip de la rebaja,
     # sin «Mira: MARCA», 2 frases, precio de antes tachado y cierre que pide compartir. 15-20 s. Mismo gasto de Gemini.
     ojos = [f for f in frases if f["texto"].startswith("Ojo")][:1]
-    frases = [f for f in frases if not f["texto"].startswith("Ojo")][:2] + ojos
+    frases = [dict(f, texto=recortar(f["texto"], 12)) for f in frases if not f["texto"].startswith("Ojo")][:2] + ojos
     pct = int(round(o["pct"] or 0))
     chip = f"-{pct} % HOY" if pct >= 5 else "CHOLLO HOY"
     pantalla = en_dos_lineas(gancho.upper())
