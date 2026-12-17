@@ -1,0 +1,25 @@
+name: Comprobar YouTube
+
+# No publica nada: renueva el acceso con YOUTUBE_CLIENTE/YOUTUBE_TOKEN y dice a qué canal sube.
+on:
+  workflow_dispatch: {}
+  push:
+    paths: [.github/workflows/comprobar-youtube.yml]
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Canal de YouTube autorizado
+        env:
+          YOUTUBE_CLIENTE: ${{ secrets.YOUTUBE_CLIENTE }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+        run: |
+          [ -n "$YOUTUBE_TOKEN" ] || { echo "::error::Falta el secreto YOUTUBE_TOKEN"; exit 1; }
+          [ -n "$YOUTUBE_CLIENTE" ] || { echo "::error::Falta el secreto YOUTUBE_CLIENTE"; exit 1; }
+          mkdir -p ~/.chollesla
+          printf '%s' "$YOUTUBE_CLIENTE" > ~/.chollesla/youtube_cliente.json
+          printf '%s' "$YOUTUBE_TOKEN" > ~/.chollesla/youtube_token.json
+          python3 -c "import youtube_api as y; print('Canal autorizado:', y.canal(y.token_acceso()))"
