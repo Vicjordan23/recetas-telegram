@@ -30,10 +30,15 @@ RAW = "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/"
 OFICIALES = "https://raw.githubusercontent.com/Vicjordan23/teslachollos/main/apps/web/src/datos/oficiales.json"
 CUANTOS = 6
 PRIMERA_HORA = 10
+# 17/12/2026 (Vic): 3 reels al día por marca y red, como Chollesla y Chollo Voltio. Desde el 18/12 solo quedan los
+# 3 «extra» (19, 20 y 21 h, las horas que más vistas dan); la tanda «dia» de 10 a 15 h deja de generarse.
+DIA_HASTA = "2026-12-17"
+POR_DIA = 3
 # 14/12/2026 (Vic): además, 3 vídeos «extra» al día de productos de 20 € o más (freidoras y hornos primero),
 # a las mejores horas de la tarde (las de 10 a 15 ya son de los 6 automáticos). Se montan a partir de las 16:00.
 EXTRA = {"cuantos": 3, "horas": (19, 20, 21), "desde_hora": 16, "minimo": 2000, "empieza": "2026-12-15",
          "categorias": ("freidora", "doble", "horno"), "sin_repetir_dias": 14}
+GANCHO_EJEMPLO = {"tesla": "Tu Tesla es un horno al sol", "recetas": "Se te pega todo en la cesta", "voltio": "Siempre buscando el cable de carga"}
 MODELOS_TEXTO = ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest")
 
 SITIOS = {
@@ -186,7 +191,7 @@ def guion_por_reglas(puntos):
         texto = recortar(cuerpo)
         if len(texto.split()) >= 4:
             frases.append({"texto": texto, "rotulo": limpiar(rotulo)})
-        if len(frases) == 3:
+        if len(frases) == 2:  # 17/12: vídeos más cortos
             break
     return frases
 
@@ -197,10 +202,14 @@ def guion_con_ia(nombre, puntos, sitio):
     if not clave or not puntos:
         return None
     fuente = nombre + "\n" + "\n".join(puntos)
-    pedido = ("Escribe en español de España el cuerpo de un vídeo corto de 20 segundos sobre este producto. Usa SOLO datos "
+    # 17/12 (métricas de TikTok 3-16/12): los vídeos que abren con el PROBLEMA concreto que resuelve el producto
+    # («¿Tu Tesla es un horno al sol?») y duran poco tienen 2-3 veces más vistas que los de gancho genérico y 25 s.
+    pedido = ("Escribe en español de España un vídeo corto de 12 segundos sobre este producto. Usa SOLO datos "
               "de la ficha: no inventes nada, no digas que lo has probado, sin precios ni ofertas. Devuelve JSON: "
-              '{"frases":[{"texto":"frase hablada de 8 a 14 palabras, como a un amigo","rotulo":"2 o 3 palabras"}]} '
-              "con 3 frases (qué es, cómo se usa, qué ventaja tiene); si hay un aviso de compatibilidad, añade una cuarta "
+              '{"gancho":"pregunta de 4 a 9 palabras sobre el problema concreto que resuelve, hablando al que lo ve '
+              f'(«¿{GANCHO_EJEMPLO[sitio]}?»)","rotulo_gancho":"2 o 3 palabras en mayúsculas",'
+              '"frases":[{"texto":"frase hablada de 7 a 12 palabras, como a un amigo","rotulo":"2 o 3 palabras"}]} '
+              "con 2 frases (qué es y qué ventaja tiene); si hay un aviso de compatibilidad, añade una tercera "
               'que empiece por "Ojo".\n\nFICHA:\n' + fuente)
     cuerpo = json.dumps({"contents": [{"parts": [{"text": pedido}]}],
                          "generationConfig": {"responseMimeType": "application/json"}}).encode()
@@ -210,10 +219,14 @@ def guion_con_ia(nombre, puntos, sitio):
                                          cuerpo, {"Content-Type": "application/json", "x-goog-api-key": clave})
             with urllib.request.urlopen(req, timeout=90) as r:
                 d = json.loads(json.loads(r.read())["candidates"][0]["content"]["parts"][0]["text"])
-            frases = [{"texto": recortar(f["texto"]), "rotulo": limpiar(f.get("rotulo", ""))[:24]} for f in d["frases"][:4]]
+            frases = [{"texto": recortar(f["texto"]), "rotulo": limpiar(f.get("rotulo", ""))[:24]} for f in d["frases"][:3]]
+            gancho = limpiar(d.get("gancho", "")).strip(" ¿?")
+            gancho = f"¿{gancho[:1].upper()}{gancho[1:]}?" if 3 <= len(gancho.split()) <= 10 else ""
+            if gancho:  # el gancho va delante de todo: sin cifras que no estén en la ficha
+                frases.insert(0, {"gancho": gancho, "texto": gancho, "rotulo": limpiar(d.get("rotulo_gancho", "")).upper()[:20]})
             numeros = set(re.findall(r"\d+", fuente))
-            if len(frases) >= 3 and all(set(re.findall(r"\d+", f["texto"] + f["rotulo"])) <= numeros for f in frases):
-                print("guion: Gemini", modelo)
+            if len(frases) >= 2 and all(set(re.findall(r"\d+", f["texto"] + f["rotulo"])) <= numeros for f in frases):
+                print("guion: Gemini", modelo, "· gancho:", gancho or "(el genérico)")
                 return frases
             print(f"guion: {modelo} no pasa la comprobación de datos")
         except Exception as e:
@@ -283,6 +296,9 @@ def montar_video(sitio, o, i, hoy, ficha, web, destino):
     if not raf and propia.get("modelos") and not any(f["texto"].startswith("Ojo") for f in frases):
         frases = frases[:3] + [{"texto": f"Ojo: vale para {limpiar(propia['modelos'])}.", "rotulo": "OJO: TU MODELO"}]
     gancho, rotulo_gancho = cfg["ganchos"][i % len(cfg["ganchos"])]
+    if frases and frases[0].get("gancho"):  # 17/12: gancho del problema concreto (el genérico solo de reserva)
+        propio = frases.pop(0)
+        gancho, rotulo_gancho = propio["gancho"], propio["rotulo"] or rotulo_gancho
     movs = ["acerca", "izq", "der", "acerca", "sube", "aleja"]
     primero = plano(carpeta, 1, "acerca", rotulo={"txt": rotulo_gancho, "estilo": "beneficio", "fijo": True})
     lineas = [{"id": "gancho", "voz": "narra", "pausa": 0.15, "texto": gancho,
@@ -300,13 +316,15 @@ def montar_video(sitio, o, i, hoy, ficha, web, destino):
     precio = precio_texto(o["ahora"])
     lineas.append({"id": "precio", "voz": "narra", "texto": "Hoy cuesta {%s|%s}… en Amazon." % (precio, precio_dicho(o["ahora"])),
                    "planos": [plano(carpeta, 1, "aleja", rotulo={"txt": precio, "estilo": "precio", "y": 0.22}, sonido="caja_registradora")]})
-    cierre = ("Tienes el enlace en la descripción, y más recetas en {recetasdeairfryer.com|recetas de airfryer punto com}. Y en nuestro Telegram."
-              if raf else "Tienes el enlace en {chollesla.es|chollesla punto es}. Y más chollos en nuestro canal de Telegram.")
+    # 17/12: el cierre pide seguir la cuenta (seguidores) y sigue nombrando la web y Telegram
+    cierre = ("Enlace en la descripción y más recetas en {recetasdeairfryer.com|recetas de airfryer punto com}. Síguenos para el chollo de mañana."
+              if raf else "Enlace en {chollesla.es|chollesla punto es} y más chollos en Telegram. Síguenos para el de mañana.")
     lineas.append({"id": "cierre", "voz": "narra", "texto": cierre, "planos": [plano(carpeta, foto(1), "aleja", modo="cierre")]})
 
     ficha_web = f"{cfg['url']}/chollo/{propia['slug']}" if propia.get("slug") else (
         f"{cfg['url']}/producto/{o['asin'].lower()}/" if raf else cfg["url"] + "/")
     resumen = f"{o['nombre']}, rebajado hoy un {o['pct']} %." if o["pct"] else o["nombre"]
+    resumen = f"{gancho} {resumen}"  # 17/12: el gancho delante, que es lo que se ve sin desplegar
     fecha = f"{hoy[8:10]}/{hoy[5:7]}/{hoy[:4]}"
     g = {"titulo": f"{o['nombre']} | {precio}", "estilo": "viral", "marca": cfg["marca"], "fecha": hoy,
          "producto": {"asin": o["asin"], "nombre": o["nombre"], "corto": o["nombre"], "precio": precio, "fecha_precio": fecha,
@@ -406,10 +424,13 @@ def toca(sitio, tanda="dia"):
     if tanda == "extra":
         if hoy < EXTRA["empieza"] or not EXTRA["desde_hora"] <= ahora.hour < EXTRA["horas"][0]:
             return False
-        if any(e["id"].startswith(f"extra-{hoy}") for e in leer_cola()):
+        cola = leer_cola()
+        if any(e["id"].startswith(f"extra-{hoy}") for e in cola):
             return False
+        if sum(e["id"].startswith((f"dia-{hoy}", f"extra-{hoy}")) for e in cola) >= POR_DIA:
+            return False  # 17/12: el día ya tiene sus 3 reels
         return bool(ofertas_extra(sitio, hoy))
-    if hoy < "2026-12-13" or (ahora.hour, ahora.minute) < (9, 20) or ahora.hour >= PRIMERA_HORA + CUANTOS:
+    if hoy < "2026-12-13" or hoy > DIA_HASTA or (ahora.hour, ahora.minute) < (9, 20) or ahora.hour >= PRIMERA_HORA + CUANTOS:
         return False
     if any(e["id"].startswith(f"dia-{hoy}") for e in leer_cola()):
         return False
@@ -425,7 +446,7 @@ def main():
     p.add_argument("--medios", help="carpeta donde dejar los vídeos; añade las entradas a la cola")
     p.add_argument("--prueba", help="carpeta para generar un solo vídeo sin tocar la cola")
     p.add_argument("--tanda", choices=("dia", "extra"), default="dia",
-                   help="dia: 6 mayores descuentos de 10 a 15 h; extra: 3 productos de 20 € o más a las mejores horas")
+                   help="dia: (hasta el 17/12) 6 mayores descuentos de 10 a 15 h; extra: los 3 del día, 20 € o más, a las 19, 20 y 21 h")
     a = p.parse_args()
     extra = a.tanda == "extra"
     cfg = SITIOS[a.sitio]
