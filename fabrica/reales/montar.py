@@ -148,6 +148,8 @@ def rotulo_sprite(r):
         return con_sombra(im)
     f = fuente("Montserrat-Black.ttf", 76)
     lineas = txt.split("\n")
+    while f.size > 48 and max(f.getbbox(l)[2] - f.getbbox(l)[0] for l in lineas) > W - 2 * MARGEN - 140:  # 17/12: que no se salga
+        f = fuente("Montserrat-Black.ttf", f.size - 4)
     anchos = [f.getbbox(l)[2] - f.getbbox(l)[0] for l in lineas]
     alto_l = 92
     w, h = max(anchos) + 112, alto_l * len(lineas) + 58
