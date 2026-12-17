@@ -182,6 +182,17 @@ def recortar(s, palabras=18):
     return s.strip(" .,;:") + "."
 
 
+def en_dos_lineas(txt, tope=18):
+    """Parte un texto en 2 líneas parecidas (rótulo del gancho del formato flash)."""
+    if "\n" in txt or len(txt) <= tope:
+        return txt
+    pal = txt.split()
+    if len(pal) < 2:
+        return txt
+    mejor = min(range(1, len(pal)), key=lambda k: abs(len(" ".join(pal[:k])) - len(" ".join(pal[k:]))))
+    return " ".join(pal[:mejor]) + "\n" + " ".join(pal[mejor:])
+
+
 def guion_por_reglas(puntos):
     """Sin IA: cada característica se convierte en una frase; si trae encabezado («Título: texto»), es el rótulo."""
     frases = []
@@ -299,34 +310,46 @@ def montar_video(sitio, o, i, hoy, ficha, web, destino):
     if frases and frases[0].get("gancho"):  # 17/12: gancho del problema concreto (el genérico solo de reserva)
         propio = frases.pop(0)
         gancho, rotulo_gancho = propio["gancho"], propio["rotulo"] or rotulo_gancho
-    movs = ["acerca", "izq", "der", "acerca", "sube", "aleja"]
-    primero = plano(carpeta, 1, "acerca", rotulo={"txt": rotulo_gancho, "estilo": "beneficio", "fijo": True})
-    lineas = [{"id": "gancho", "voz": "narra", "pausa": 0.15, "texto": gancho,
-               "planos": [primero]},
-              {"id": "que", "voz": "narra", "texto": f"Mira: {o['nombre']}.", "planos": [plano(carpeta, foto(1), "izq", efecto="destello", sonido="golpe")]}]
+    # 17/12 (vic): formato «flash» en todas las marcas: gancho grande legible sin sonido con el chip de la rebaja,
+    # sin «Mira: MARCA», 2 frases, precio de antes tachado y cierre que pide compartir. 15-20 s. Mismo gasto de Gemini.
+    ojos = [f for f in frases if f["texto"].startswith("Ojo")][:1]
+    frases = [f for f in frases if not f["texto"].startswith("Ojo")][:2] + ojos
+    pct = int(round(o["pct"] or 0))
+    chip = f"-{pct} % HOY" if pct >= 5 else "CHOLLO HOY"
+    pantalla = en_dos_lineas(gancho.upper())
+    movs = ["izq", "der", "sube", "acerca"]
+    lineas = [{"id": "gancho", "voz": "narra", "pausa": 0.1, "texto": gancho,
+               "planos": [plano(carpeta, 1, "acerca", rotulo={"txt": pantalla, "estilo": "gancho", "chip": chip,
+                                                              "fijo": True, "y": 0.235})]}]
     for j, f in enumerate(frases):
         ojo = f["texto"].startswith("Ojo")
-        uno = plano(carpeta, foto(j + 2), movs[j % 6])
+        uno = plano(carpeta, foto(j + 1), movs[j % 4], **({"efecto": "destello", "sonido": "golpe"} if j == 0 else {}))
         if f["rotulo"]:
             uno["rotulo"] = {"txt": f["rotulo"][:1].upper() + f["rotulo"][1:], "estilo": "etiqueta" if ojo else "beneficio"}
             if ojo:
                 uno["rotulo"]["color"] = cfg["color"]
         lineas.append({"id": f"l{j}", "voz": "narra", "texto": f["texto"],
-                       "planos": [uno] + segundo_plano(f["texto"], carpeta, foto(j + 3), movs[(j + 3) % 6])})
+                       "planos": [uno] + segundo_plano(f["texto"], carpeta, foto(j + 3), movs[(j + 1) % 4])})
     precio = precio_texto(o["ahora"])
-    lineas.append({"id": "precio", "voz": "narra", "texto": "Hoy cuesta {%s|%s}… en Amazon." % (precio, precio_dicho(o["ahora"])),
-                   "planos": [plano(carpeta, 1, "aleja", rotulo={"txt": precio, "estilo": "precio", "y": 0.22}, sonido="caja_registradora")]})
-    # 17/12: el cierre pide seguir la cuenta (seguidores) y sigue nombrando la web y Telegram
-    cierre = ("Enlace en la descripción y más recetas en {recetasdeairfryer.com|recetas de airfryer punto com}. Síguenos para el chollo de mañana."
-              if raf else "Enlace en {chollesla.es|chollesla punto es} y más chollos en Telegram. Síguenos para el de mañana.")
-    lineas.append({"id": "cierre", "voz": "narra", "texto": cierre, "planos": [plano(carpeta, foto(1), "aleja", modo="cierre")]})
+    if pct >= 5 and o.get("antes"):
+        dicho = "Hoy, un {%d %%|%s por ciento} más barato: {%s|%s}." % (pct, letras(pct), precio, precio_dicho(o["ahora"]))
+        rot = {"txt": precio, "estilo": "rebaja", "antes": precio_texto(o["antes"]), "pct": f"-{pct} %", "y": 0.24}
+        planos_precio = [plano(carpeta, 1, "aleja", rotulo=rot, sonido="caja_registradora"),
+                         plano(carpeta, foto(1), "acerca", rotulo=dict(rot, fijo=True), desde="barato#1")]
+    else:
+        dicho = "Hoy cuesta {%s|%s}… en Amazon." % (precio, precio_dicho(o["ahora"]))
+        planos_precio = [plano(carpeta, 1, "aleja", rotulo={"txt": precio, "estilo": "precio", "y": 0.22}, sonido="caja_registradora")]
+    lineas.append({"id": "precio", "voz": "narra", "texto": dicho, "planos": planos_precio})
+    cierre = ("Enlace en la descripción. Mándaselo a quien tenga freidora de aire." if raf
+              else "Enlace en la bio. Mándaselo a quien tenga un Tesla.")
+    lineas.append({"id": "cierre", "voz": "narra", "texto": cierre, "planos": [plano(carpeta, 1, "acerca", modo="cierre")]})
 
     ficha_web = f"{cfg['url']}/chollo/{propia['slug']}" if propia.get("slug") else (
         f"{cfg['url']}/producto/{o['asin'].lower()}/" if raf else cfg["url"] + "/")
     resumen = f"{o['nombre']}, rebajado hoy un {o['pct']} %." if o["pct"] else o["nombre"]
     resumen = f"{gancho} {resumen}"  # 17/12: el gancho delante, que es lo que se ve sin desplegar
     fecha = f"{hoy[8:10]}/{hoy[5:7]}/{hoy[:4]}"
-    g = {"titulo": f"{o['nombre']} | {precio}", "estilo": "viral", "marca": cfg["marca"], "fecha": hoy,
+    g = {"titulo": f"{o['nombre']} | {precio}", "estilo": "viral", "marca": cfg["marca"], "fecha": hoy, "sin_telegram": True,
          "producto": {"asin": o["asin"], "nombre": o["nombre"], "corto": o["nombre"], "precio": precio, "fecha_precio": fecha,
                       "ficha_web": ficha_web, "campana": cfg["campana"] + nombre,
                       "etiqueta_extra": "#Airfryer" if raf else "#Model3", "frase": resumen},
