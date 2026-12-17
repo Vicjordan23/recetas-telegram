@@ -67,12 +67,19 @@ def valor(insights: dict, *nombres: str):
     return None
 
 
+AVISOS: dict[str, str] = {}
+
+
 def vistas_facebook(ids: list[str], token: str) -> tuple[int, int]:
     total, leidos = 0, 0
     for i in ids:
         try:
-            n = valor(llamar(f"{i}/video_insights", token, metric="fb_reels_total_plays,total_video_views"), "fb_reels_total_plays", "total_video_views")
-        except RuntimeError:
+            r = llamar(f"{i}/video_insights", token, metric="fb_reels_total_plays,total_video_views")
+            n = valor(r, "fb_reels_total_plays", "total_video_views")
+            if n is None:
+                AVISOS.setdefault("facebook", "sin dato: " + json.dumps(r)[:200])
+        except RuntimeError as e:
+            AVISOS.setdefault("facebook", str(e))
             n = None
         if n is not None:
             total, leidos = total + n, leidos + 1
@@ -85,9 +92,13 @@ def vistas_instagram(ids: list[str], token: str) -> tuple[int, int]:
         n = None
         for metrica in ("views", "plays"):
             try:
-                n = valor(llamar(f"{i}/insights", token, metric=metrica), metrica)
+                r = llamar(f"{i}/insights", token, metric=metrica)
+                n = valor(r, metrica)
+                if n is None:
+                    AVISOS.setdefault("instagram", "sin dato: " + json.dumps(r)[:200])
                 break
-            except RuntimeError:
+            except RuntimeError as e:
+                AVISOS.setdefault("instagram", str(e))
                 continue
         if n is not None:
             total, leidos = total + n, leidos + 1
@@ -109,6 +120,7 @@ def medir(token: str, publicados: dict, ahora: datetime) -> dict:
         ids_ig = recientes(publicados, "instagram", ahora)
         vistas, leidos = vistas_instagram(ids_ig, token)
         datos["instagram"] = {"usuario": ig.get("username"), "seguidores": ig.get("followers_count"), "publicaciones": ig.get("media_count"), "reels": len(ids_ig), "reels_leidos": leidos, "vistas": vistas}
+    datos["avisos"] = AVISOS or None
     return datos
 
 
