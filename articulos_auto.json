@@ -17,6 +17,24 @@
    "id": 14451,
    "url": "https://recetasdeairfryer.com/philips-na540-00-o-hd9285-90-cual-elegir/",
    "estado": "publish"
+  },
+  "B0DYK9SXY5|B0FWKGDJLD": {
+   "fecha": "2026-12-18",
+   "id": 14510,
+   "url": "https://recetasdeairfryer.com/bosch-serie-6-o-serie-4-cual-elegir/",
+   "estado": "publish"
+  },
+  "B0CG6CK5FZ|B0F6Y4SQX6": {
+   "fecha": "2026-12-18",
+   "id": 14514,
+   "url": "https://recetasdeairfryer.com/moulinex-flex-9l-o-dual-8-3l-cual-elegir/",
+   "estado": "publish"
+  },
+  "B0HJ58DJ4R": {
+   "fecha": "2026-12-18",
+   "id": 14517,
+   "url": "https://recetasdeairfryer.com/infiniton-mw-af23c80-review/",
+   "estado": "publish"
   }
  },
  "descartadas": {
@@ -30,6 +48,18 @@
   },
   "B0D672KJSC|B0GYYQNZWH": {
    "fecha": "2026-12-17",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0749KYFXX|B0C4Z2H3M8|B0CZY23DYB|B0H1WNK57C": {
+   "fecha": "2026-12-18",
+   "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
+  },
+  "B0FXFWQ78D|B0HRV7727C": {
+   "fecha": "2026-12-18",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0CQMPH7BJ|B0FNYCH1VL": {
+   "fecha": "2026-12-18",
    "motivo": "Ya hay una entrada que los compara."
   }
  },
@@ -563,7 +593,8 @@
     12821,
     9659,
     8803,
-    8463
+    8463,
+    14514
    ]
   },
   "B0DVZKNN27": {
@@ -682,9 +713,10 @@
   },
   "B0HJ58DJ4R": {
    "fecha": "2026-12-17",
-   "review": false,
+   "review": true,
    "posts": [
-    13690
+    13690,
+    14517
    ]
   },
   "B0F4KKZ7HH": {
@@ -926,7 +958,8 @@
    "fecha": "2026-12-17",
    "review": true,
    "posts": [
-    5088
+    5088,
+    14510
    ]
   },
   "B0855WTMW4": {
@@ -1081,7 +1114,8 @@
    "fecha": "2026-12-17",
    "review": false,
    "posts": [
-    11150
+    11150,
+    14514
    ]
   },
   "B0DHCP99TH": {
@@ -1130,7 +1164,8 @@
    "posts": [
     9659,
     8814,
-    7656
+    7656,
+    14510
    ]
   },
   "B0BHLDZY47": {
@@ -1218,6 +1253,605 @@
    "review": false,
    "posts": [
     11107
+   ]
+  },
+  "B0FNNB7M5P": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    9912,
+    9659,
+    9326
+   ]
+  },
+  "B0CDG566DR": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12513,
+    9659
+   ]
+  },
+  "B0FFN7G8SZ": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12992,
+    12990,
+    12938,
+    12841,
+    12267,
+    12083,
+    10785,
+    9659
+   ]
+  },
+  "B0HGXVL9NQ": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    10734,
+    9659,
+    8103
+   ]
+  },
+  "B0C4V2TTW4": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    9659,
+    8886,
+    8831,
+    8718
+   ]
+  },
+  "B0HGVBCRZP": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    11161,
+    11127,
+    10972,
+    9659
+   ]
+  },
+  "B0BMGDZ3N1": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12083,
+    10789,
+    9659
+   ]
+  },
+  "B0D9WCTBKK": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    9659,
+    7674,
+    5088
+   ]
+  },
+  "B0FKSY8RC2": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    13696,
+    12821,
+    12819,
+    9659,
+    8939,
+    7020,
+    7015,
+    6340,
+    6305,
+    6062,
+    5333
+   ]
+  },
+  "B0DKKH9H5V": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12267,
+    9659,
+    7472,
+    7419,
+    6305,
+    6117,
+    5848,
+    5354
+   ]
+  },
+  "B0G931B3RP": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    10793,
+    9659,
+    5347
+   ]
+  },
+  "B0CG6DL1RL": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    14049,
+    9659,
+    8942,
+    8803,
+    7638,
+    5088
+   ]
+  },
+  "B08WX7JSSW": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    13253,
+    9659
+   ]
+  },
+  "B0D92GSW4P": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12817,
+    9659,
+    6355,
+    6340,
+    5373
+   ]
+  },
+  "B0DKJZX92Z": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    13281,
+    9659
+   ]
+  },
+  "B0G49BFB2Y": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    9659,
+    9356
+   ]
+  },
+  "B08SR2VJG1": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12742,
+    10872,
+    10757,
+    9659,
+    5099
+   ]
+  },
+  "B0FMRYV9BS": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12890,
+    12341,
+    9659
+   ]
+  },
+  "B09833F2TW": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    9659,
+    8929,
+    8341,
+    7790,
+    3932
+   ]
+  },
+  "B09FQBKFQ6": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12817,
+    9659,
+    8942,
+    8803,
+    8573
+   ]
+  },
+  "B0FX4YYNK6": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12890,
+    12736,
+    12693,
+    9659
+   ]
+  },
+  "B0CK8KMP1Q": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12374,
+    9659
+   ]
+  },
+  "B0DJM86H8J": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12734,
+    12728,
+    9659,
+    7936,
+    5092
+   ]
+  },
+  "B0GQ5KP1RW": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    13929
+   ]
+  },
+  "B0FT1M1N65": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    13475
+   ]
+  },
+  "B0832WLDLC": {
+   "fecha": "2026-12-18",
+   "review": false,
+   "posts": [
+    12988,
+    12944,
+    12942,
+    12940,
+    12936
+   ]
+  },
+  "B0G4N1ZMSN": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    13154,
+    13026,
+    13024,
+    12992,
+    12988,
+    12946,
+    12732,
+    9659,
+    9396
+   ]
+  },
+  "B0CKFKTBZH": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    13761,
+    12730,
+    11784,
+    9659,
+    9640,
+    3864,
+    1586,
+    1165
+   ]
+  },
+  "B0CK286MDZ": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    9659,
+    3881,
+    1843
+   ]
+  },
+  "B0DM9M928L": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12871,
+    9659
+   ]
+  },
+  "B0CD7K185V": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12557,
+    9659
+   ]
+  },
+  "B09C7MWH4G": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12442,
+    9659
+   ]
+  },
+  "B0CG6C26QW": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    13152,
+    13148,
+    13026,
+    13022,
+    12936,
+    12918,
+    12821,
+    9659,
+    8803,
+    8342,
+    7629,
+    5378
+   ]
+  },
+  "B07Q7LJX9X": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    13284,
+    9659
+   ]
+  },
+  "B0HHN6GWLV": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    10970,
+    9659,
+    8103
+   ]
+  },
+  "B0C9QDTF8C": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    13256,
+    9659
+   ]
+  },
+  "B0HHMZJ3D2": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    13928
+   ]
+  },
+  "B0G64B2NNT": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12795,
+    12339,
+    9659
+   ]
+  },
+  "B0C6FLLW17": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12734,
+    9659,
+    7933
+   ]
+  },
+  "B0C69PGPGJ": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12368,
+    9659
+   ]
+  },
+  "B07N8N6C85": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    14049,
+    13761,
+    9659,
+    9099,
+    8789,
+    8342,
+    8156,
+    7809
+   ]
+  },
+  "B0B5RCRRD4": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12740,
+    12343,
+    9659
+   ]
+  },
+  "B0GWQVVTTM": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12819,
+    9659,
+    9592,
+    8822,
+    7927
+   ]
+  },
+  "B0FS5JHH27": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    10991,
+    9659
+   ]
+  },
+  "B0HHN8SJPF": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12111,
+    9659
+   ]
+  },
+  "B0CL6GP7HF": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12797,
+    9659,
+    8498
+   ]
+  },
+  "B0H7SNQTGM": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    13154,
+    13152,
+    13150,
+    12994,
+    12942,
+    12857,
+    12849,
+    9659,
+    8814,
+    8342,
+    8206
+   ]
+  },
+  "B098R5V1G1": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12370,
+    9659
+   ]
+  },
+  "B0B93LYDTR": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    13486
+   ]
+  },
+  "B0G7HYYBTB": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    11127,
+    9659,
+    7856
+   ]
+  },
+  "B0CWP7M17B": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12267,
+    11161,
+    11127,
+    11098,
+    9659,
+    7720,
+    7529,
+    6305,
+    6299,
+    6117,
+    5354
+   ]
+  },
+  "B0DS2GNRZQ": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    13022,
+    13020,
+    12994,
+    12990,
+    12944,
+    12898,
+    12742,
+    12642
+   ]
+  },
+  "B0DGLBKDDG": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12849,
+    12301,
+    9659
+   ]
+  },
+  "B0GXJ7G8QJ": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12740,
+    12675,
+    9659
+   ]
+  },
+  "B0BPZQXYRN": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    9659,
+    6340,
+    6062,
+    5333,
+    837
+   ]
+  },
+  "B0DPZWDTGB": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    9659,
+    8610
+   ]
+  },
+  "B0G49H564C": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12305,
+    9659
+   ]
+  },
+  "B0FCSQCRMJ": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    12734,
+    9659,
+    8464
+   ]
+  },
+  "B0HMZRFYKG": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    10451,
+    9659
+   ]
+  },
+  "B0D9VZKKP4": {
+   "fecha": "2026-12-18",
+   "review": true,
+   "posts": [
+    13926
    ]
   }
  }
