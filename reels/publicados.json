@@ -1721,8 +1721,9 @@
   },
   "extra-2026-12-18-1-B0D31YC68D": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-18 18:01 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-18 18:01 UTC",
+      "id": "1669079098029418"
     }
   }
 }
