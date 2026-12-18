@@ -173,7 +173,9 @@ def pendientes(cola, estado, ahora):
     lista = []
     for e in sorted(cola, key=lambda e: (not e["id"].startswith("dia-"), bool(estado.get(e["id"])), e["desde"])):
         desde = datetime.strptime(e["desde"], FORMATO)
-        if e["id"].startswith("dia-") and desde.date() != ahora.date():
+        if desde.date() != ahora.date():  # 18/12: un reel solo sale el día en que se creó (su precio es de ese día); nada de reintentos al día siguiente
+            continue
+        if (m := __import__("re").search(r"\d{4}-\d{2}-\d{2}", e["id"])) and m.group(0) != e["desde"][:10]:  # su fecha no es la de salida: el vídeo lleva el precio de otro día
             continue
         if desde <= ahora <= desde + VIGENCIA and any(e.get(red) and red not in estado.get(e["id"], {}) for red in REDES):
             lista.append(e)
