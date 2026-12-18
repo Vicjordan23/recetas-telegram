@@ -1763,6 +1763,10 @@
       "estado": "publicado",
       "fecha": "2026-12-18 20:31 UTC",
       "id": "17920895439516444"
+    },
+    "telegram": {
+      "estado": "revisar",
+      "fecha": "2026-12-18 20:32 UTC"
     }
   }
 }
