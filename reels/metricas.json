@@ -1,25 +1,22 @@
 {
- "generado": "2026-12-17T21:29:43Z",
+ "generado": "2026-12-18T11:02:56Z",
  "dias": 7,
  "facebook": {
   "pagina": "Recetas de airfryer",
   "seguidores": 8,
   "me_gusta": 8,
-  "reels": 37,
-  "reels_leidos": 0,
-  "vistas": 0
+  "reels": 36,
+  "reels_leidos": 36,
+  "vistas": 426
  },
  "instagram": {
   "usuario": "recetasdeairfryer_es",
   "seguidores": 0,
-  "publicaciones": 131,
-  "reels": 37,
-  "reels_leidos": 0,
-  "vistas": 0
+  "publicaciones": 132,
+  "reels": 36,
+  "reels_leidos": 36,
+  "vistas": 56
  },
  "error": null,
- "avisos": {
-  "facebook": "Meta 200: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-  "instagram": "Meta 10: (#10) Application does not have permission for this action"
- }
+ "avisos": null
 }
