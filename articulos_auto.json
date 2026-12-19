@@ -35,6 +35,12 @@
    "id": 14517,
    "url": "https://recetasdeairfryer.com/infiniton-mw-af23c80-review/",
    "estado": "publish"
+  },
+  "B0DPPWN31X|B0DTTTWYQT": {
+   "fecha": "2026-12-19",
+   "id": 15098,
+   "url": "https://recetasdeairfryer.com/cosori-turbo-tower-pro-o-twinfry-cual-elegir/",
+   "estado": "publish"
   }
  },
  "descartadas": {
@@ -60,6 +66,10 @@
   },
   "B0CQMPH7BJ|B0FNYCH1VL": {
    "fecha": "2026-12-18",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0GBXY2YKK|B0HRVHMTVB": {
+   "fecha": "2026-12-19",
    "motivo": "Ya hay una entrada que los compara."
   }
  },
@@ -340,7 +350,8 @@
    "posts": [
     8939,
     8150,
-    107
+    107,
+    15098
    ]
   },
   "B0GZVKXK66": {
@@ -417,7 +428,8 @@
     5090,
     3890,
     3881,
-    3864
+    3864,
+    15098
    ]
   },
   "B0FNYCH1VL": {
@@ -2211,6 +2223,73 @@
    "fecha": "2026-12-18",
    "review": false,
    "posts": []
+  },
+  "B0F1YY24M5": {
+   "fecha": "2026-12-19",
+   "review": true,
+   "posts": [
+    13483
+   ]
+  },
+  "B0DNFDBXJN": {
+   "fecha": "2026-12-19",
+   "review": true,
+   "posts": [
+    12243
+   ]
+  },
+  "B0HLZPKTKW": {
+   "fecha": "2026-12-19",
+   "review": true,
+   "posts": [
+    12890,
+    10724,
+    9659,
+    8103
+   ]
+  },
+  "B0CY2WGWC6": {
+   "fecha": "2026-12-19",
+   "review": true,
+   "posts": [
+    13473
+   ]
+  },
+  "B0B5V2C1GS": {
+   "fecha": "2026-12-19",
+   "review": true,
+   "posts": [
+    9659,
+    8853,
+    8523
+   ]
+  },
+  "B0CF9RZ5NV": {
+   "fecha": "2026-12-19",
+   "review": true,
+   "posts": [
+    11784,
+    9659,
+    8341,
+    7736,
+    7548,
+    6340,
+    6329,
+    6319,
+    6299,
+    5373,
+    3932
+   ]
+  },
+  "B0DNKBC4H6": {
+   "fecha": "2026-12-19",
+   "review": true,
+   "posts": [
+    13761,
+    12730,
+    9659,
+    8674
+   ]
   }
  }
 }
