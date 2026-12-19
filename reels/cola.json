@@ -2575,5 +2575,30 @@
         ]
       ]
     }
+  },
+  {
+    "id": "extra-2026-12-19-1-B0F6YV2C32",
+    "desde": "2026-12-19 19:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2026-12-19-1-B0F6YV2C32.mp4",
+    "facebook": "🔥 Ninja MAX\n\n💶 PRECIO: 159,99 € (el 19/12)\n\n¿Te cuesta cocinar dos recetas al mismo tiempo? Ninja MAX, rebajado hoy un 30 %.\n\n🛒 Comprar: https://www.amazon.es/dp/B0F6YV2C32?tag=freidorasfacebook-21\n🌐 Recetas: https://recetasdeairfryer.com/producto/b0f6yv2c32/?utm_source=facebook&utm_medium=social&utm_campaign=video-ninja-max\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "instagram": "🔥 Ninja MAX\n\n💶 PRECIO: 159,99 € (el 19/12)\n\n¿Te cuesta cocinar dos recetas al mismo tiempo? Ninja MAX, rebajado hoy un 30 %.\n\nEnlaces en la bio.\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "tiktok": "🔥 Ninja MAX\n\n💶 PRECIO: 159,99 € (el 19/12)\n\n¿Te cuesta cocinar dos recetas al mismo tiempo? Ninja MAX, rebajado hoy un 30 %.\n\nEnlaces en la bio.\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "telegram": {
+      "texto": "🔥 Ninja MAX\n\n💶 PRECIO: 159,99 € (el 19/12)\n\n¿Te cuesta cocinar dos recetas al mismo tiempo? Ninja MAX, rebajado hoy un 30 %.\n\nEnlace de afiliado de Amazon. Voz creada con IA.",
+      "botones": [
+        [
+          "🛒 Comprar en Amazon",
+          "https://www.amazon.es/dp/B0F6YV2C32?tag=freidorastelegram-21"
+        ],
+        [
+          "🔥 Más en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/producto/b0f6yv2c32/?utm_source=telegram&utm_medium=social&utm_campaign=video-ninja-max"
+        ],
+        [
+          "📘 Síguenos en Facebook",
+          "https://www.facebook.com/1144067245466140"
+        ]
+      ]
+    }
   }
 ]
