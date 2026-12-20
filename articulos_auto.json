@@ -79,6 +79,54 @@
   "B09T7517NG|B0C4Z2H3M8|B0CZY23DYB|B0DSG1R8B7": {
    "fecha": "2026-12-19",
    "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
+  },
+  "B0DJBPL5C8|B0FLYNKQKH|B0GL912DD1|B0GT69QK86": {
+   "fecha": "2026-12-20",
+   "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
+  },
+  "B0BPYX2TGJ|B0HHN8SJPF": {
+   "fecha": "2026-12-20",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0BQ1VZ1WP|B0G7HSS6JP": {
+   "fecha": "2026-12-20",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0CLRWNB7H|B0FBM7X8BY": {
+   "fecha": "2026-12-20",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0BPZSVH6S|B0DGL96JJZ": {
+   "fecha": "2026-12-20",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0H7JWL21W|B0H7K2NZJ5": {
+   "fecha": "2026-12-20",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0DJFDTRYZ|B0GC69WYZ3": {
+   "fecha": "2026-12-20",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0G2LL1NNC|B0GZVKXK66": {
+   "fecha": "2026-12-20",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0CG6C26QW|B0CG6DL1RL": {
+   "fecha": "2026-12-20",
+   "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
+  },
+  "B0DKKL9152|B0FFN7G8SZ": {
+   "fecha": "2026-12-20",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0CP1887MD": {
+   "fecha": "2026-12-20",
+   "motivo": "Ya tiene análisis publicado."
+  },
+  "B09ZF2X1HP": {
+   "fecha": "2026-12-20",
+   "motivo": "Ya tiene análisis publicado."
   }
  },
  "revisados": {
@@ -2297,6 +2345,21 @@
     12730,
     9659,
     8674
+   ]
+  },
+  "B0GXKZT1Z4": {
+   "fecha": "2026-12-20",
+   "review": true,
+   "posts": [
+    9659,
+    9558,
+    6340,
+    6305,
+    6062,
+    5843,
+    5333,
+    3864,
+    877
    ]
   }
  }
