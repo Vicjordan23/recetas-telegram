@@ -47,6 +47,12 @@
    "id": 15474,
    "url": "https://recetasdeairfryer.com/philips-5000-o-3000-cual-elegir/",
    "estado": "publish"
+  },
+  "B0832WLDLC|B0DJFDTRYZ": {
+   "fecha": "2026-12-21",
+   "id": 15512,
+   "url": "https://recetasdeairfryer.com/cosori-6-2l-o-5-7l-cual-elegir/",
+   "estado": "publish"
   }
  },
  "descartadas": {
@@ -159,6 +165,10 @@
    "motivo": "Ya hay una entrada que los compara."
   },
   "B0BPZQXYRN|B0HHN6GWLV": {
+   "fecha": "2026-12-21",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0FY1MKW36|B0GC69WYZ3": {
    "fecha": "2026-12-21",
    "motivo": "Ya hay una entrada que los compara."
   }
@@ -1211,7 +1221,8 @@
    "posts": [
     9659,
     8789,
-    7819
+    7819,
+    15512
    ]
   },
   "B0CG6CK5FZ": {
@@ -1617,7 +1628,8 @@
     12944,
     12942,
     12940,
-    12936
+    12936,
+    15512
    ]
   },
   "B0G4N1ZMSN": {
