@@ -41,6 +41,12 @@
    "id": 15098,
    "url": "https://recetasdeairfryer.com/cosori-turbo-tower-pro-o-twinfry-cual-elegir/",
    "estado": "publish"
+  },
+  "B0D9S94PWM|B0FWKR2KGV": {
+   "fecha": "2026-12-21",
+   "id": 15474,
+   "url": "https://recetasdeairfryer.com/philips-5000-o-3000-cual-elegir/",
+   "estado": "publish"
   }
  },
  "descartadas": {
@@ -127,6 +133,34 @@
   "B09ZF2X1HP": {
    "fecha": "2026-12-20",
    "motivo": "Ya tiene análisis publicado."
+  },
+  "B0DJBPL5C8|B0DYP7FWS2|B0GL912DD1|B0GT69QK86": {
+   "fecha": "2026-12-21",
+   "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
+  },
+  "B01LXI5HYH|B09T7517NG|B0D25YFS8F|B0DSG1R8B7": {
+   "fecha": "2026-12-21",
+   "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
+  },
+  "B0BW4FMR47|B0D9S9Y16Y": {
+   "fecha": "2026-12-21",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0CJVNGMFL|B0F6YV2C32": {
+   "fecha": "2026-12-21",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0FKSY8RC2|B0G49BFB2Y": {
+   "fecha": "2026-12-21",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0G49H564C|B0GLYRYKXJ": {
+   "fecha": "2026-12-21",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0BPZQXYRN|B0HHN6GWLV": {
+   "fecha": "2026-12-21",
+   "motivo": "Ya hay una entrada que los compara."
   }
  },
  "revisados": {
@@ -532,7 +566,8 @@
    "review": true,
    "posts": [
     13462,
-    14451
+    14451,
+    15474
    ]
   },
   "B0DQV59YSH": {
@@ -880,7 +915,8 @@
    "review": true,
    "posts": [
     9659,
-    1825
+    1825,
+    15474
    ]
   },
   "B0FV88H1RK": {
@@ -2360,6 +2396,56 @@
     5333,
     3864,
     877
+   ]
+  },
+  "B0FX4JJC92": {
+   "fecha": "2026-12-21",
+   "review": true,
+   "posts": [
+    13175,
+    9659
+   ]
+  },
+  "B08KXXSJDF": {
+   "fecha": "2026-12-21",
+   "review": true,
+   "posts": [
+    13222,
+    9659
+   ]
+  },
+  "B0F9PJG7SH": {
+   "fecha": "2026-12-21",
+   "review": true,
+   "posts": [
+    11784,
+    11482,
+    9912,
+    9659,
+    9650,
+    9406,
+    9256,
+    9218,
+    9212,
+    8393,
+    8391,
+    8389,
+    8378,
+    8377,
+    8376,
+    6130,
+    5357,
+    5347,
+    3961
+   ]
+  },
+  "B08KDTDBN2": {
+   "fecha": "2026-12-21",
+   "review": true,
+   "posts": [
+    9659,
+    8341,
+    8210
    ]
   }
  }
