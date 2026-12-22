@@ -22,3 +22,6 @@ Los mensajes de tipo REVIEW llevan un segundo botón que abre el producto en Ama
 
 ## Alternancia reseñas / resto (desde 30/11/2026, solo Telegram)
 En punto sale una reseña con botón «Ver en Amazon.es» (arriba) y aviso de enlace de afiliado; a y media, recetas, guías, comparativas, etc. (`elegir_telegram` en `mensajes.py`). Facebook sigue eligiendo al azar entre todo.
+
+## Mejoras en entradas ya publicadas (desde 22/12/2026)
+`mejoras_recetas.py` y el flujo «Mejoras en entradas publicadas» (solo a mano): apartado de opiniones con fuentes en los análisis (`mejoras/opiniones/`), bloque «Lo que necesitas» en las recetas (`mejoras/accesorios.json`) y cambio del papel sin existencias. Repetirlo no duplica nada. Cada ejecución guarda un respaldo de 90 días; para deshacerla, modo `restaurar` con su número.

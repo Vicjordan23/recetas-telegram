@@ -1,0 +1,69 @@
+name: Mejoras en entradas publicadas
+
+# 22/12/2026 (Vic): mete los apartados de opiniones y el bloque «Lo que necesitas» en entradas que ya existen
+# (mejoras_recetas.py). Solo se lanza a mano. Cada ejecución guarda cómo estaban las entradas en el artefacto
+# «respaldo» (90 días); para deshacerla, lanzar con modo = restaurar y el número de esa ejecución.
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        type: choice
+        options: [opiniones, accesorios, papel, restaurar]
+        default: opiniones
+      prueba:
+        description: "Solo comprobar, sin guardar nada"
+        type: boolean
+        default: true
+      maximo:
+        description: "Cuántas entradas como mucho (0 = todas)"
+        default: "0"
+      solo:
+        description: "Solo estos slugs, separados por comas"
+        default: ""
+      ejecucion:
+        description: "Para restaurar: número de la ejecución que se deshace"
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: articulos-auto
+  cancel-in-progress: false
+
+jobs:
+  mejorar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      WP_USUARIO: ${{ secrets.WP_USUARIO }}
+      WP_CLAVE_APP: ${{ secrets.WP_CLAVE_APP }}
+      MODO: ${{ inputs.modo }}
+      MAXIMO: ${{ inputs.maximo }}
+      SOLO: ${{ inputs.solo }}
+      PRUEBA: ${{ inputs.prueba && '--prueba' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar el respaldo
+        if: inputs.modo == 'restaurar'
+        uses: actions/download-artifact@v4
+        with:
+          name: respaldo
+          path: respaldo
+          run-id: ${{ inputs.ejecucion }}
+          github-token: ${{ github.token }}
+      - name: Restaurar
+        if: inputs.modo == 'restaurar'
+        run: python3 -u mejoras_recetas.py --restaurar $PRUEBA
+      - name: Mejorar
+        if: inputs.modo != 'restaurar'
+        run: python3 -u mejoras_recetas.py "$MODO" $PRUEBA --maximo "$MAXIMO" --solo "$SOLO"
+      - name: Guardar el respaldo
+        if: always() && inputs.modo != 'restaurar'
+        uses: actions/upload-artifact@v4
+        with:
+          name: respaldo
+          path: respaldo
+          retention-days: 90
+          if-no-files-found: ignore
