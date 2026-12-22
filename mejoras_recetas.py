@@ -88,7 +88,11 @@ def poner_opiniones(slug, html):
 
 
 def cambiar_papel(html):
-    return html if "Stone TH" in html else html.replace(PAPEL_VIEJO, PAPEL)
+    if "Stone TH" in html or PAPEL_VIEJO not in html:
+        return html
+    # la ficha no dice que esté perforado: el botón tampoco debe decirlo
+    return html.replace(PAPEL_VIEJO, PAPEL).replace("Ver papel perforado en Amazon", "Ver papel para freidora en Amazon").replace(
+        "Papel perforado para freidora de aire: consulta", "Papel para freidora de aire: consulta")
 
 
 def poner_accesorios(codigos, html):
@@ -134,7 +138,7 @@ def revisar(antes, despues, modo):
             return f"etiquetas <{etiqueta}> descuadradas"
     viejas = set(re.findall(r"<a [^>]*amazon\.es[^>]*>", antes))
     for a in re.findall(r"<a [^>]*amazon\.es[^>]*>", despues):
-        if a not in viejas and (f"tag={TAG}" not in a or "sponsored" not in a):
+        if a not in viejas and (not re.search(rf"tag=({TAG}|freidorasguia-21)\b", a) or "sponsored" not in a):
             return f"enlace de Amazon sin etiqueta: {a[:120]}"
     # solo «opiniones» puede cambiar textos que también están en los datos estructurados
     if modo != "opiniones" and re.findall(r"<script.*?</script>", antes, re.S) != re.findall(r"<script.*?</script>", despues, re.S):
@@ -204,12 +208,14 @@ def main():
         plan = {f.stem: None for f in (DATOS / "opiniones").glob("*.json")}
     else:
         plan = None
+    solo = set(filter(None, o.solo.split(",")))
+    if o.modo == "papel" and solo:
+        plan = dict.fromkeys(solo)  # con --solo también vale para guías, no solo recetas
     if plan is not None:
         nombres = sorted(plan)
         consultas = ["slug=" + ",".join(nombres[i:i + 20]) for i in range(0, len(nombres), 20)]
     else:
         consultas = [f"categories={RECETAS}&orderby=id"]
-    solo = set(filter(None, o.solo.split(",")))
     hechas = fallos = iguales = 0
     # se lee todo antes de escribir, para que guardar no cambie las páginas de la lista
     for pid, slug, antes, enlace in [e for c in consultas for e in entradas(c, o.prueba, cab)]:
