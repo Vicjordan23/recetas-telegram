@@ -251,8 +251,15 @@ def guardar_estado(estado):
     git("add", "reels/publicados.json")
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(AQUI)).returncode:
         git("commit", "-m", "Reels: estado de publicacion")
-    git("pull", "--rebase")
-    git("push")
+    # 22/12: otro trabajo puede subir a main en el mismo instante; sin reintentar, el reel se quedaba sin su comentario con enlace
+    for intento in range(4):
+        git("pull", "--rebase")
+        try:
+            return git("push")
+        except subprocess.CalledProcessError:
+            if intento == 3:
+                raise
+            time.sleep(3 * (intento + 1))
 
 
 def seccion(texto, red):
