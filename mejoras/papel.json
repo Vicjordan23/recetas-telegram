@@ -139,8 +139,12 @@
    "<p>100 hojas cuadradas, sin BPA y para freidoras de 5 a 8 L, según el título de su ficha. La ficha no dice si está perforado: no tapes toda la base, para que circule el aire.</p>"
   ],
   [
-   "<li>Hasta 220 °C</li>\n<li>100 piezas</li>",
-   "<li>100 hojas por paquete</li>\n<li>Antiadherente, según la ficha</li>"
+   "<li>Hasta 220 °C</li>",
+   "<li>100 hojas por paquete</li>"
+  ],
+  [
+   "<li>100 piezas</li>",
+   "<li>Antiadherente, según la ficha</li>"
   ],
   [
    "<li>No sirve para freidoras pequeñas de 2-3,5 L</li>",
@@ -191,8 +195,20 @@
    "<div><small>Calor</small><strong>Según la ficha</strong></div>"
   ],
   [
-   "<td>Papel desechable Stone TH</td>\n<td>Cestas de 4,5 a 8 L</td>\n<td>20-24 cm; 4,5 cm de altura</td>\n<td>Resiste hasta 220 °C</td>",
-   "<td>Papel desechable edihome</td>\n<td>Freidoras de 5 a 8 L</td>\n<td>20-24 cm, cuadrado</td>\n<td>Sin BPA; no consta la temperatura máxima</td>"
+   "<td>Papel desechable Stone TH</td>",
+   "<td>Papel desechable edihome</td>"
+  ],
+  [
+   "<td>Cestas de 4,5 a 8 L</td>",
+   "<td>Freidoras de 5 a 8 L</td>"
+  ],
+  [
+   "<td>20-24 cm; 4,5 cm de altura</td>",
+   "<td>20-24 cm, cuadrado</td>"
+  ],
+  [
+   "<td>Resiste hasta 220 °C</td>",
+   "<td>Sin BPA; no consta la temperatura máxima</td>"
   ],
   [
    "Es el rango que cubren el papel de 20-24 cm, el molde de silicona de 19-23 cm y,",
@@ -219,8 +235,12 @@
    "<p>Papel desechable cuadrado para freidoras de 5 a 8 L, en paquete de 100 hojas. Según la ficha es de pulpa natural con un revestimiento apto para alimentos, antiadherente y sin BPA. No consta la temperatura máxima ni la altura del borde.</p>"
   ],
   [
-   "<li>Cubre un rango amplio de litros (4,5-8 L)</li>\n<li>Impermeable y antiadherente, según la ficha</li>",
-   "<li>Cubre un rango amplio de litros (5-8 L)</li>\n<li>Antiadherente, según la ficha</li>"
+   "<li>Cubre un rango amplio de litros (4,5-8 L)</li>",
+   "<li>Cubre un rango amplio de litros (5-8 L)</li>"
+  ],
+  [
+   "<li>Impermeable y antiadherente, según la ficha</li>",
+   "<li>Antiadherente, según la ficha</li>"
   ],
   [
    "<li>Para cestas de menos de 4,5 L no es la medida</li>",
