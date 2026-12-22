@@ -139,7 +139,7 @@ def elegir(cola, fichas, ofertas, estado, saltar=()):
                 continue
             o = ofertas.get(a, {})
             productos.append({"asin": a, "titulo": f["titulo"] or o.get("t", ""), "puntos": f["puntos"],
-                              "foto": (f.get("fotos") or [o.get("img")])[0], "tipo": tipo_de(f["titulo"] or o.get("t", ""))})
+                              "tipo": tipo_de(f["titulo"] or o.get("t", ""))})
         if p["que"] != "Comparativa":
             if not productos:
                 continue
@@ -407,23 +407,23 @@ def e(t):
     return html.escape(t, quote=True)
 
 
-def foto_subida(p, cabeceras):
-    """URL de la foto del producto en la biblioteca de medios (producto-<asin>.jpg); la sube si no está."""
-    nombre = f"producto-{p['asin'].lower()}"
-    try:
-        for m in json_de(f"{WEB}/wp-json/wp/v2/media?search={nombre}&_fields=id,source_url"):
-            if nombre in m["source_url"]:
-                return m["id"], m["source_url"]
-    except Exception:
-        pass
-    if PRUEBA or not p.get("foto"):
-        return None, p.get("foto", "")
-    m = json_de(f"{WEB}/wp-json/wp/v2/media", datos=bajar(p["foto"]), metodo="POST",
-                cabeceras={**cabeceras, "Content-Type": "image/jpeg", "Content-Disposition": f'attachment; filename="{nombre}.jpg"'})
-    json_de(f"{WEB}/wp-json/wp/v2/media/{m['id']}", metodo="POST",
-            cabeceras={**cabeceras, "Content-Type": "application/json"},
-            datos=json.dumps({"alt_text": f"{p['nombre']}, según su ficha de Amazon.es"}).encode())
-    return m["id"], m["source_url"]
+# Las normas de Amazon no dejan guardar sus fotos: los artículos llevan fotos propias (id en la biblioteca, archivo) y
+# data-raf-foto="ASIN", con el que el plugin RAF Fotos pone al mostrar la página la foto del día de la API.
+FOTO_IA = "2026/12/media-generation-foto-hiperrealista-para-la-ima-0-"
+PROPIAS = {"una": (15032, FOTO_IA + "488b5d68-9e52-4045-9425-741bd40549dc-1024x768.webp"),
+           "doble": (15029, FOTO_IA + "74dc0199-f753-468d-92f6-94770f6302f8-1024x576.webp"),
+           "horno": (15047, FOTO_IA + "18d96bbd-9974-4e49-887e-bc43ae224141-1024x768.webp"),
+           "accesorio": (15081, FOTO_IA + "1801c25e-e752-496b-b6d8-e584c4dfebf6-1024x683.webp")}
+
+
+def foto_propia(p):
+    """(id, URL) de la foto propia que mejor representa al producto."""
+    t = p["titulo"].lower()
+    if p["tipo"] == "freidoras":
+        cual = "doble" if re.search(r"doble (cesta|caj)|dos (cestas|cajones)|2 (cestas|cajones)|\bdual\b", t) else "una"
+    else:
+        cual = "horno" if re.search(r"\bhorno\b|microondas", t) else "accesorio"
+    return PROPIAS[cual][0], f"{WEB}/wp-content/uploads/{PROPIAS[cual][1]}"
 
 
 def enlaces_relacionados(productos):
@@ -446,7 +446,7 @@ def html_articulo(a, productos, tipo, fotos, relacionados):
         foto = fotos.get(p["asin"], "")
         bloques.append(
             f'<article class="raf-product"><div class="raf-product-head"><span class="raf-product-num">{i}</span><h3>{e(p["nombre"])}</h3></div>'
-            + (f'<figure class="raf-product-photo"><img src="{e(foto)}" alt="{e(p["nombre"])}" loading="lazy"><figcaption>Imagen del producto según su ficha en Amazon.es</figcaption></figure>' if foto else "")
+            + (f'<figure class="raf-product-photo"><img src="{e(foto)}" alt="{e(p["nombre"])}" data-raf-foto="{p["asin"]}" loading="lazy"><figcaption>Imagen ilustrativa: no es el modelo exacto</figcaption></figure>' if foto else "")
             + f'<p>Para quién: {e(p["para_quien"])}</p><div class="raf-proscons"><div class="raf-pros"><h4>👍 A favor</h4><ul>'
             + "".join(f"<li>{e(x)}</li>" for x in p["a_favor"]) + '</ul></div><div class="raf-cons"><h4>👎 A tener en cuenta</h4><ul>'
             + "".join(f"<li>{e(x)}</li>" for x in p["a_tener_en_cuenta"]) + "</ul></div></div>"
@@ -457,8 +457,8 @@ def html_articulo(a, productos, tipo, fotos, relacionados):
     pills = "".join(f"<span>✔️ {e(x)}</span>" for x in a["destacados"][:4])
     faq = "".join(f'<details class="af-faq-item"><summary>{e(q["pregunta"])}</summary><p>{e(q["respuesta"])}</p></details>' for q in a["faq"])
     return (
-        '<!-- wp:html -->\n<article class="af-recipe raf-modern-recipe"><section class="raf-hero-modern"><div class="raf-hero-image raf-hero-real">'
-        + (f'<img src="{e(portada)}" alt="{e(a["productos"][0]["nombre"])}, según su ficha de Amazon.es">' if portada else "")
+        '<!-- wp:html -->\n<article class="af-recipe raf-modern-recipe"><section class="raf-hero-modern"><div class="raf-hero-image">'
+        + (f'<img src="{e(portada)}" alt="Imagen ilustrativa: {e(a["productos"][0]["nombre"])}">' if portada else "")
         + f'<div class="raf-hero-overlay"></div><div class="raf-hero-content"><span class="raf-verified">{etiqueta} {HOY[:4]}</span>'
         f'<h1 class="af-hero-title">{e(a["titulo"])}</h1><p class="raf-hero-subtitle">{e(a["subtitulo"])}</p></div></div>'
         '<div class="raf-hero-info"><div class="raf-info-item"><span class="raf-info-icon">📊</span><div><small>Productos</small>'
@@ -528,13 +528,12 @@ def escribir(tipo, productos, estado, clave, guardar_en=None, slugs_reserva=()):
         print("El artículo no pasa las comprobaciones; no se publica.")
         return False
 
-    cabeceras = {} if PRUEBA else auth()
     elegidos = [next(p for p in productos if p["asin"] == x) for x in a["asins"]]
     for p, r in zip(elegidos, a["productos"]):
         p["nombre"] = r["nombre"]
     ids, fotos = {}, {}
     for p in elegidos:
-        ids[p["asin"]], fotos[p["asin"]] = foto_subida(p, cabeceras)
+        ids[p["asin"]], fotos[p["asin"]] = foto_propia(p)
     contenido = html_articulo(a, elegidos, tipo, fotos, enlaces_relacionados(elegidos))
     if PRUEBA:
         Path("/tmp/articulo.html").write_text(contenido, encoding="utf-8")
