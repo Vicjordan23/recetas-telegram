@@ -39,7 +39,15 @@ jobs:
         with:
           ref: main
       - run: pip install --quiet anthropic
+      # 22/12/2026: los escritos a mano (articulos_manual/) salen el día de su campo «publicar»
+      - name: Publicar los artículos escritos a mano
+        if: ${{ !inputs.comprobar }}
+        env:
+          WP_USUARIO: ${{ secrets.WP_USUARIO }}
+          WP_CLAVE_APP: ${{ secrets.WP_CLAVE_APP }}
+        run: python3 articulos_manual.py ${{ inputs.prueba && '--prueba' || '' }}
       - name: Redactar y publicar los artículos del día (hasta 5)
+        if: ${{ !cancelled() }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
