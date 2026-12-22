@@ -29,6 +29,7 @@ AQUI = Path(__file__).resolve().parent
 DATOS, RESPALDO = AQUI / "mejoras", AQUI / "respaldo"
 RECETAS = "220,221,222,223,224,225,226"  # categorías de recetas (no guías ni reviews)
 PAPEL_VIEJO, PAPEL = "B0BV6TJG7J", "B0D3VCV459"
+AEROSOL = "B0F8BDDSHD"  # otro pulverizador de aceite, ya enlazado en algunas recetas
 PRODUCTOS = {"T": ("B01LXI5HYH", "Termómetro de cocina"), "M": ("B0DYDG6KPH", "Molde de silicona de 19-23 cm"),
              "P": (PAPEL, "Papel para freidora de aire"), "A": ("B0D25YFS8F", "Aceitera de espray recargable"),
              "Z": ("B07MQ2CT98", "Pinzas de cocina"), "F": ("B01FGIMMWO", "Flaneras individuales de acero"),
@@ -97,13 +98,18 @@ def cambiar_papel(html):
 
 def poner_accesorios(codigos, html):
     if "lo que necesitas" in html.lower():
+        # dos pulverizadores de aceite en la misma lista: sobra el que añadimos nosotros
+        for lista in re.findall(r"Lo que necesitas\s*</h2>\s*<ul[^>]*>.*?</ul>", html, re.S):
+            if AEROSOL in lista:
+                sin = re.sub(rf"<li>(?:(?!</li>).)*{PRODUCTOS['A'][0]}(?:(?!</li>).)*</li>\n?", "", lista, flags=re.S)
+                return html.replace(lista, sin, 1)
         return None
     html = cambiar_papel(html)
     # «Herramientas útiles»: es el mismo bloque con otro nombre; se le pone el título y se añade lo que falte
     m = re.search(r"<h2[^>]*>[^<]*Herramientas útiles\s*</h2>\s*<ul[^>]*>.*?</ul>", html, re.S)
     if m:
         ya = asins(m[0])
-        faltan = [item(c) for c in codigos if PRODUCTOS[c[0]][0] not in ya]
+        faltan = [item(c) for c in codigos if PRODUCTOS[c[0]][0] not in ya and not (c[0] == "A" and AEROSOL in ya)]
         nuevo = re.sub(r"<h2[^>]*>.*?</h2>", "<h2>🛒 Lo que necesitas</h2>", m[0], count=1, flags=re.S)
         nuevo = nuevo[:-len("</ul>")] + "".join(x + "\n" for x in faltan) + "</ul>"
         return html.replace(m[0], nuevo, 1)
