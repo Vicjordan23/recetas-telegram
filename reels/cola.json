@@ -2650,5 +2650,22 @@
         ]
       ]
     }
+  },
+  {
+    "id": "espacio-2026-12-22",
+    "desde": "2026-12-22 10:55",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/espacio-2026-12-22.mp4",
+    "facebook": "🚀 6 segundos\nDel espacio a la Plaza Mayor en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=social&utm_campaign=espacio-mayor\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "instagram": "🚀 6 segundos\nDel espacio a la Plaza Mayor en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "tiktok": "🚀 6 segundos\nDel espacio a la Plaza Mayor en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "telegram": {
+      "texto": "🚀 6 segundos\nDel espacio a la Plaza Mayor en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.",
+      "botones": [
+        [
+          "🌐 Entrar en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=social&utm_campaign=espacio-mayor"
+        ]
+      ]
+    }
   }
 ]

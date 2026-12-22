@@ -13,7 +13,7 @@ GAGS = ("astronauta", "oso", "salchichas", "platillo", "abuela", "globos", "pati
 
 def del_dia(clave, marca, fecha):
     """-> guion (rótulo, viaje, tienda y cierre) y escena para esa marca y esa fecha."""
-    n, k = fecha.toordinal(), MARCAS.index(clave)
+    n, k = fecha.toordinal() + 1, MARCAS.index(clave)
     navidad = (fecha.month, fecha.day) >= (12, 1) or (fecha.month, fecha.day) <= (1, 6)
     invierno = navidad or fecha.month in (1, 2)
     toca = lambda lista, salto: lista[(n + k * salto) % len(lista)]
