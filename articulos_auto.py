@@ -26,6 +26,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -81,8 +82,18 @@ def bajar(url, cabeceras=None, datos=None, metodo=None):
     req = urllib.request.Request(url, data=datos, method=metodo,
                                  headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0",
                                           **(cabeceras or {})})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        return r.read()
+    for intento in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return r.read()
+        except urllib.error.HTTPError:
+            raise
+        except OSError as err:  # 22/12: un corte de red de unos segundos dejaba el día sin artículos
+            # solo se repite lo que no escribe nada: repetir un POST podría publicar dos veces
+            if intento == 3 or datos is not None:
+                raise
+            print(f"Sin red ({err}); se reintenta")
+            time.sleep(10 * (intento + 1))
 
 
 def json_de(url, **kw):
