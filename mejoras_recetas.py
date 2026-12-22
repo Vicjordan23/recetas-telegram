@@ -3,6 +3,8 @@
 
 - opiniones: mete en cada análisis el apartado de mejoras/opiniones/<slug>.html justo antes del <h2> «antes_de» de
   <slug>.json y cambia los textos de «reemplazos».
+- juntar: igual que opiniones, con mejoras/juntar/: pasa a un análisis lo útil de otro casi idéntico, que el plugin
+  raf-juntar redirige.
 - accesorios: bloque «Lo que necesitas» después de los ingredientes en las recetas de mejoras/accesorios.json. Si la receta
   ya tenía «Utensilio útil» o «Herramientas útiles», el bloque ocupa el lugar de ese apartado para no repetirlo.
 - papel: en las recetas, cambia el papel que Amazon da sin precio por otro igual (100 hojas de 20-24 cm) que sí se vende.
@@ -11,7 +13,7 @@ Antes de tocar una entrada guarda su contenido en respaldo/<id>.json (el workflo
 hace nada: lo ya cambiado se salta. --restaurar deja las entradas de respaldo/ como estaban, salvo las que se hayan
 editado después.
 
-Uso: python3 mejoras_recetas.py opiniones|accesorios|papel|--restaurar [--prueba] [--maximo N] [--solo slug,slug]
+Uso: python3 mejoras_recetas.py opiniones|juntar|accesorios|papel|--restaurar [--prueba] [--maximo N] [--solo slug,slug]
   --prueba lee la web pública y no necesita claves.
 """
 import argparse
@@ -70,9 +72,9 @@ def asins(texto):
     return re.findall(r"amazon\.es/dp/(\w{10})", texto)
 
 
-def poner_opiniones(slug, html):
-    ficha = json.loads((DATOS / "opiniones" / f"{slug}.json").read_text(encoding="utf-8"))
-    trozo = (DATOS / "opiniones" / f"{slug}.html").read_text(encoding="utf-8").strip()
+def poner_opiniones(slug, html, carpeta="opiniones"):
+    ficha = json.loads((DATOS / carpeta / f"{slug}.json").read_text(encoding="utf-8"))
+    trozo = (DATOS / carpeta / f"{slug}.html").read_text(encoding="utf-8").strip()
     titulo = re.search(r"<h2>.*?</h2>", trozo).group(0)
     if titulo in html:
         return None
@@ -196,7 +198,7 @@ def restaurar(cab, prueba):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("modo", nargs="?", choices=["opiniones", "accesorios", "papel"])
+    ap.add_argument("modo", nargs="?", choices=["opiniones", "juntar", "accesorios", "papel"])
     ap.add_argument("--restaurar", action="store_true")
     ap.add_argument("--prueba", action="store_true")
     ap.add_argument("--maximo", type=int, default=0)
@@ -210,8 +212,8 @@ def main():
     RESPALDO.mkdir(exist_ok=True)
     if o.modo == "accesorios":
         plan = json.loads((DATOS / "accesorios.json").read_text(encoding="utf-8"))
-    elif o.modo == "opiniones":
-        plan = {f.stem: None for f in (DATOS / "opiniones").glob("*.json")}
+    elif o.modo in ("opiniones", "juntar"):
+        plan = {f.stem: None for f in (DATOS / o.modo).glob("*.json")}
     else:
         plan = None
     solo = set(filter(None, o.solo.split(",")))
@@ -229,6 +231,7 @@ def main():
             continue
         try:
             despues = {"opiniones": lambda: poner_opiniones(slug, antes),
+                       "juntar": lambda: poner_opiniones(slug, antes, "juntar"),
                        "accesorios": lambda: poner_accesorios(plan[slug], antes),
                        "papel": lambda: cambiar_papel(antes)}[o.modo]()
             if despues is None or despues == antes:
