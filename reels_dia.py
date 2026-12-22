@@ -343,8 +343,9 @@ def montar_video(sitio, o, i, hoy, ficha, web, destino):
         dicho = "Hoy cuesta {%s|%s}… en Amazon." % (precio, precio_dicho(o["ahora"]))
         planos_precio = [plano(carpeta, 1, "aleja", rotulo={"txt": precio, "estilo": "precio", "y": 0.22}, sonido="caja_registradora")]
     lineas.append({"id": "precio", "voz": "narra", "texto": dicho, "planos": planos_precio})
-    cierre = ("Enlace en la descripción. Mándaselo a quien tenga freidora de aire." if raf
-              else "Enlace en la bio. Mándaselo a quien tenga un Tesla.")
+    # 22/12 (Vic): el cierre dice la web en voz alta; en Facebook y YouTube no hay «enlace en la bio»
+    cierre = ("Lo tienes en {recetasdeairfryer.com|recetas de airfryer punto com}. Mándaselo a quien tenga freidora de aire." if raf
+              else "Lo tienes en {chollesla.es|chollesla punto es}. Mándaselo a quien tenga un Tesla.")
     lineas.append({"id": "cierre", "voz": "narra", "texto": cierre, "planos": [plano(carpeta, 1, "acerca", modo="cierre")]})
 
     ficha_web = f"{cfg['url']}/chollo/{propia['slug']}" if propia.get("slug") else (
@@ -402,8 +403,12 @@ def subir_youtube(cfg, o, hoy, video, desde, red, titulo=None):
     except ImportError:
         cuando = local.astimezone().isoformat()
     desc = video.with_suffix(".txt")
-    desc.write_text(red["facebook"] if titulo else  # el de la web no lleva producto
-                    red["tiktok"] + f"\nhttps://www.amazon.es/dp/{o['asin']}?tag={cfg['tag_telegram']}\n", encoding="utf-8")
+    # 22/12: enlace a la web con utm_source=youtube, para contar en el panel las visitas que llegan de los Shorts
+    web = re.search(r"https://\S+utm_source=facebook\S*", red["facebook"])
+    web = web[0].replace("utm_source=facebook", "utm_source=youtube") if web else cfg["url"]
+    desc.write_text(red["facebook"].replace("utm_source=facebook", "utm_source=youtube") if titulo else  # el de la web no lleva producto
+                    f"👉 Ficha con fotos y precio: {web}\n\n" + red["tiktok"].replace(" (enlace en la bio)", "")
+                    + f"\nhttps://www.amazon.es/dp/{o['asin']}?tag={cfg['tag_telegram']}\n", encoding="utf-8")
     titulo = (titulo or f"{o['nombre']} a {euros(o['ahora'])} solo hoy {hoy[8:10]}/{hoy[5:7]} #Shorts")[:99]
     r = subprocess.run([sys.executable, str(AQUI / "youtube_api.py"), "subir", str(video), "--titulo", titulo,
                         "--descripcion", str(desc), "--publicar-en", cuando, "--promocion", "--ia"])
