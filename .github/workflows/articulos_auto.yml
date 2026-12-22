@@ -37,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - run: pip install --quiet anthropic
       # 22/12/2026: los escritos a mano (articulos_manual/) salen el día de su campo «publicar»
       - name: Publicar los artículos escritos a mano
