@@ -486,6 +486,29 @@ def html_articulo(a, productos, tipo, fotos, relacionados):
     )
 
 
+def diagnostico(n, clave):
+    modelos = [m["name"].split("/")[-1] for m in json_de("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", cabeceras={"x-goog-api-key": clave})["models"]
+               if "generateContent" in m.get("supportedGenerationMethods", [])]
+    if n == 1:
+        print("modelos:", " ".join(modelos))
+    cuerpo = json.dumps({"contents": [{"parts": [{"text": "Devuelve el JSON {\"ok\": true}"}]}], "generationConfig": {"responseMimeType": "application/json"}}).encode()
+    for modelo in ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-helium", "gemini-4-hydrogen", "gemini-3-flash-preview",
+                   "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemma-4-31b-it"):
+        t = time.time()
+        req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent", cuerpo,
+                                     {"Content-Type": "application/json", "x-goog-api-key": clave})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                d = json.loads(r.read())
+            print(f"DIAG clave {n} {modelo}: OK {time.time() - t:.1f}s versión {d.get('modelVersion')}")
+        except urllib.error.HTTPError as e:
+            c = json.loads(e.read() or b"{}").get("error", {})
+            cuotas = [(v.get("quotaId"), v.get("quotaValue")) for x in c.get("details", []) for v in x.get("violations", [])]
+            print(f"DIAG clave {n} {modelo}: {e.code} {c.get('message', '')[:90]!r} {cuotas}")
+        except Exception as e:
+            print(f"DIAG clave {n} {modelo}: {type(e).__name__}")
+
+
 def comprobar_claves():
     """--comprobar: que la clave de WordPress y las de Gemini funcionan (no escribe nada)."""
     ok = True
@@ -501,6 +524,7 @@ def comprobar_claves():
         try:
             json_de(f"https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", cabeceras={"x-goog-api-key": clave})
             print(f"Gemini: clave {n} OK")
+            diagnostico(n, clave)
         except urllib.error.HTTPError as e:
             print(f"::warning::Gemini: clave {n} rechazada (HTTP {e.code})")
     if not os.environ.get("GEMINI_API_KEY") and not os.environ.get("ANTHROPIC_API_KEY"):
