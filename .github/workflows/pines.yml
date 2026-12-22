@@ -1,0 +1,50 @@
+name: Pins de Pinterest
+
+# Cada mañana prepara 6 recetas para Pinterest (pines.py) y las sube a la rama «pines». Pinterest las recoge solo de los
+# canales https://recetasdeairfryer.com/?feed=pinterest-<tablero> (plugin wordpress/raf-pinterest).
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pines
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install --quiet pillow
+      - name: Preparar los pins de hoy
+        run: |
+          URL="$(git remote get-url origin)"
+          AUTH="$(git config --get http.https://github.com/.extraheader)"
+          P="$RUNNER_TEMP/pines"
+          if git ls-remote --exit-code origin refs/heads/pines >/dev/null; then
+            git -c http.https://github.com/.extraheader="$AUTH" clone -q --depth 1 -b pines "$URL" "$P"
+            rm -rf "$P/.git"
+          fi
+          python3 pines.py "$P"
+          # sin historial: la rama solo guarda lo que está en los canales
+          cd "$P"
+          git init -q -b pines
+          git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Pins de Pinterest"
+          git -c http.https://github.com/.extraheader="$AUTH" push -qf "$URL" pines
+      - name: Guardar qué recetas tienen ya pin
+        run: |
+          git add pines.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git commit -qm "Pins de Pinterest: estado"
+          git pull --rebase -q
+          git push -q
