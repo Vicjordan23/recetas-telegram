@@ -1,0 +1,13 @@
+{
+ "antes_de": "🏗️ Diseño y construcción",
+ "reemplazos": [
+  [
+   "No constan temperaturas ni ruido</li>",
+   "La ficha no da temperaturas ni ruido (sí las pruebas de la versión de EE. UU.)</li>"
+  ],
+  [
+   "No consta el rango de temperatura ni los tiempos máximos.",
+   "La ficha no da el rango de temperatura; en la versión de Estados Unidos va de unos 27 a 232 °C, con temporizador de hasta una hora."
+  ]
+ ]
+}
