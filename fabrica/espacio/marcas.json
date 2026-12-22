@@ -1,0 +1,214 @@
+{
+ "chollesla": {
+  "letrero": "CHOLLESLA",
+  "web": "chollesla.es",
+  "telegram": "t.me/teslaaccesorios",
+  "pueblo": "cadaques",
+  "neon": "#ff2d4a",
+  "neon2": "#ffd23f",
+  "pared": "#fff1d6",
+  "toldo": "#e3263a",
+  "puerta": "#1f7fa6",
+  "coche": "#e3263a",
+  "escaparate": [
+   "alfombrilla",
+   "movil",
+   "rueda",
+   "consola"
+  ],
+  "vehiculo": "electrico",
+  "voz": {
+   "gemini": "Fenrir",
+   "edge": "es-ES-AlvaroNeural",
+   "estilo": "Locutor de tráiler con chispa y sentido del humor: empieza con intriga y acaba con mucha alegría."
+  },
+  "guiones": [
+   {
+    "rotulo": [
+     "¿ADÓNDE VAMOS?",
+     "NO PARPADEES"
+    ],
+    "viaje": "¡No parpadees! Desde aquí vamos a caer… en la tienda que todo dueño de un Tesla querría en su calle.",
+    "tienda": "¡Chollesla! Accesorios para tu Tesla, con los chollos de Amazon revisados cada día.",
+    "cierre": "Entra en {chollesla.es|chollesla punto es}, o en nuestro Telegram, ¡y deja de pagar de más!"
+   },
+   {
+    "rotulo": [
+     "¿DÓNDE CAEREMOS?",
+     "MIRA HASTA EL FINAL"
+    ],
+    "viaje": "¿Tienes un Tesla? Pues no apartes la vista: este zoom acaba en un sitio que le va a encantar a tu cartera.",
+    "tienda": "¡Chollesla! Accesorios para tu Tesla, a precio de chollo.",
+    "cierre": "Todo en {chollesla.es|chollesla punto es} y en nuestro Telegram. ¡Te esperamos!"
+   },
+   {
+    "rotulo": [
+     "TRES, DOS, UNO…",
+     "¡AGÁRRATE!"
+    ],
+    "viaje": "Tres, dos, uno… ¡agárrate! Te llevo desde el espacio hasta el secreto mejor guardado de los dueños de un Tesla.",
+    "tienda": "¡Chollesla! Cientos de accesorios para tu Tesla, con su precio de Amazon al día.",
+    "cierre": "Pásate por {chollesla.es|chollesla punto es}, o por nuestro Telegram, ¡que los chollos vuelan!"
+   }
+  ]
+ },
+ "recetas": {
+  "letrero": "RECETAS DE|AIRFRYER",
+  "web": "recetasdeairfryer.com",
+  "telegram": "t.me/recetasdeairfryer_es",
+  "pueblo": "cadaques",
+  "neon": "#ff8a1f",
+  "neon2": "#7dff6b",
+  "pared": "#ffe3c2",
+  "toldo": "#e8641b",
+  "puerta": "#3c8c4a",
+  "coche": "#ffb52e",
+  "escaparate": [
+   "airfryer",
+   "pollo",
+   "patatas",
+   "libro"
+  ],
+  "vehiculo": "moto",
+  "voz": {
+   "gemini": "Aoede",
+   "edge": "es-ES-ElviraNeural",
+   "estilo": "Presentadora alegre y cercana: empieza con intriga y acaba con mucha alegría."
+  },
+  "guiones": [
+   {
+    "rotulo": [
+     "¿ADÓNDE VAMOS?",
+     "NO PARPADEES"
+    ],
+    "viaje": "¡No parpadees! Desde el espacio huele a algo riquísimo… y vamos directos a averiguar de dónde sale.",
+    "tienda": "¡Recetas de Airfryer! Recetas fáciles y freidoras comparadas.",
+    "cierre": "Entra en {recetasdeairfryer.com|recetas de airfryer punto com}, o en nuestro Telegram."
+   },
+   {
+    "rotulo": [
+     "¿DÓNDE CAEREMOS?",
+     "MIRA HASTA EL FINAL"
+    ],
+    "viaje": "¿Qué cenamos hoy? Mira dónde acaba este zoom, porque ahí está la respuesta. ¡Y no te mancha la cocina!",
+    "tienda": "¡Recetas de Airfryer! Platos crujientes y tiempos exactos.",
+    "cierre": "Gratis en {recetasdeairfryer.com|recetas de airfryer punto com} y en Telegram."
+   },
+   {
+    "rotulo": [
+     "TRES, DOS, UNO…",
+     "¡AGÁRRATE!"
+    ],
+    "viaje": "Tres, dos, uno… ¡agárrate! Caemos desde el espacio hasta la cocina que va a cambiar tus cenas.",
+    "tienda": "¡Recetas de Airfryer! Ideas fáciles para cada día.",
+    "cierre": "Entra en {recetasdeairfryer.com|recetas de airfryer punto com}, o en nuestro Telegram."
+   }
+  ]
+ },
+ "voltio": {
+  "letrero": "CHOLLO|VOLTIO",
+  "web": "chollovoltio.es",
+  "telegram": "t.me/CholloVoltio",
+  "pueblo": "cadaques",
+  "neon": "#29b6ff",
+  "neon2": "#c6ff3d",
+  "pared": "#e2f1ff",
+  "toldo": "#1460c8",
+  "puerta": "#e0a21b",
+  "coche": "#29b6ff",
+  "escaparate": [
+   "cargador",
+   "cable",
+   "alfombrilla",
+   "movil"
+  ],
+  "vehiculo": "electrico",
+  "voz": {
+   "gemini": "Puck",
+   "edge": "es-ES-AlvaroNeural",
+   "estilo": "Locutor joven y con mucha energía: empieza con intriga y acaba con mucha alegría."
+  },
+  "guiones": [
+   {
+    "rotulo": [
+     "¿ADÓNDE VAMOS?",
+     "NO PARPADEES"
+    ],
+    "viaje": "¡No parpadees! Bajamos del espacio a toda velocidad… y sin gastar ni una gota de gasolina.",
+    "tienda": "¡Chollo Voltio! Cargadores, cables y accesorios para tu coche eléctrico.",
+    "cierre": "Entra en {chollovoltio.es|chollo voltio punto es}, o en nuestro Telegram, ¡y enchúfate al ahorro!"
+   },
+   {
+    "rotulo": [
+     "¿DÓNDE CAEREMOS?",
+     "MIRA HASTA EL FINAL"
+    ],
+    "viaje": "¿Conduces un eléctrico? No apartes la vista: este zoom acaba justo donde se carga tu cartera.",
+    "tienda": "¡Chollo Voltio! Accesorios para tu eléctrico, por marca y modelo.",
+    "cierre": "Busca el tuyo en {chollovoltio.es|chollo voltio punto es} y en Telegram. ¡Te esperamos!"
+   },
+   {
+    "rotulo": [
+     "TRES, DOS, UNO…",
+     "¡AGÁRRATE!"
+    ],
+    "viaje": "Tres, dos, uno… ¡agárrate! Del espacio a la tienda favorita de los coches eléctricos, en seis segundos.",
+    "tienda": "¡Chollo Voltio! Los chollos de Amazon para tu eléctrico, revisados cada día.",
+    "cierre": "Entra en {chollovoltio.es|chollo voltio punto es}, o en nuestro Telegram, ¡que vuelan!"
+   }
+  ]
+ },
+ "brico": {
+  "letrero": "CHOLLOBRICO",
+  "web": "chollobrico.es",
+  "telegram": "t.me/chollobrico_es",
+  "pueblo": "cadaques",
+  "neon": "#ffc81f",
+  "neon2": "#ff5a36",
+  "pared": "#ffeec4",
+  "toldo": "#f2a900",
+  "puerta": "#5a4a9c",
+  "coche": "#f2a900",
+  "escaparate": [
+   "taladro",
+   "martillo",
+   "caja",
+   "sierra"
+  ],
+  "vehiculo": "furgoneta",
+  "voz": {
+   "gemini": "Charon",
+   "edge": "es-ES-AlvaroNeural",
+   "estilo": "Locutor simpático y campechano: empieza con intriga y acaba con mucha alegría."
+  },
+  "guiones": [
+   {
+    "rotulo": [
+     "¿ADÓNDE VAMOS?",
+     "NO PARPADEES"
+    ],
+    "viaje": "¡No parpadees! Desde aquí arriba ya se oye un taladro… y vamos directos a ver de dónde sale.",
+    "tienda": "¡Chollobrico! Herramientas y bricolaje de las mejores marcas, con los chollos de Amazon.",
+    "cierre": "Entra en {chollobrico.es|chollobrico punto es}, o en nuestro Telegram, ¡y manos a la obra!"
+   },
+   {
+    "rotulo": [
+     "¿DÓNDE CAEREMOS?",
+     "MIRA HASTA EL FINAL"
+    ],
+    "viaje": "¿Te gusta arreglarlo todo tú? Pues mira dónde acaba este zoom: es el paraíso de los manitas.",
+    "tienda": "¡Chollobrico! Taladros, sierras, baterías… a precio de chollo.",
+    "cierre": "Todo en {chollobrico.es|chollobrico punto es} y en nuestro Telegram. ¡Te esperamos!"
+   },
+   {
+    "rotulo": [
+     "TRES, DOS, UNO…",
+     "¡AGÁRRATE!"
+    ],
+    "viaje": "Tres, dos, uno… ¡agárrate! Caemos desde el espacio hasta la tienda soñada de cualquier manitas.",
+    "tienda": "¡Chollobrico! Todo para el bricolaje, con su precio de Amazon al día.",
+    "cierre": "Entra en {chollobrico.es|chollobrico punto es}, o en nuestro Telegram, ¡y a trabajar!"
+   }
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+name: Probar reel del espacio
+
+# No publica nada: hace un reel «del espacio a la tienda» y lo deja como archivo descargable de la ejecución.
+on:
+  workflow_dispatch:
+    inputs:
+      marca: {description: "chollesla, recetas, voltio o brico", default: chollesla}
+      guion: {description: "número de guion", default: "0"}
+  push:
+    paths: [.github/workflows/probar-espacio.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fabrica
+      - name: Preparar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --quiet numpy scipy edge-tts imageio-ffmpeg
+          mkdir -p "$RUNNER_TEMP/node" && cd "$RUNNER_TEMP/node" && npm init -y > /dev/null && npm i --silent playwright && npx playwright install --with-deps chromium > /dev/null
+      - name: Hacer el reel
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MARCA: ${{ inputs.marca || 'chollesla' }}
+          GUION: ${{ inputs.guion || '0' }}
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/node/node_modules"
+          mkdir -p ~/.fabrica && printf '%s' "$GEMINI_API_KEY" | tr ', ' '\n\n' > ~/.fabrica/gemini.txt
+          python3 fabrica/espacio/crear.py "$MARCA" --guion "$GUION" --salida "$RUNNER_TEMP/espacio-$MARCA-$GUION.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          path: ${{ runner.temp }}/espacio-*.mp4
