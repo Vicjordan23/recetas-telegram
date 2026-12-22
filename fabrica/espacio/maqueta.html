@@ -1,0 +1,164 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<script type="module">
+// Maqueta 3D del pueblo: terreno y tejados con la ortofoto, casas con la planta del Catastro y la altura medida por láser.
+import * as THREE from 'three'
+const P = new URLSearchParams(location.search), base = '/datos/' + P.get('pueblo') + '/', W = +P.get('w') || 1080, H = +P.get('h') || 1920
+const D = await (await fetch(base + 'maqueta.json')).json()
+const r = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true})
+r.setSize(W, H); document.body.append(r.domElement)
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false
+r.toneMapping = THREE.NoToneMapping
+const escena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, W / H, 1, 6000)
+const cargar = async u => { const t = await new THREE.TextureLoader().loadAsync(u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
+const [foto, lejos, mar, marL] = await Promise.all(['suelo-400.jpg', 'suelo-1600.jpg', 'mar-400.png', 'mar-1600.png'].map(f => cargar(base + f)))
+if (D.pueblo.saturacion) for (const t of [foto, lejos]) { const c = document.createElement('canvas'), k = D.pueblo.saturacion; c.width = t.image.width; c.height = t.image.height; const q = c.getContext('2d'); q.filter = `saturate(${k}) sepia(${(k - 1) * .5})`; q.drawImage(t.image, 0, 0); t.image = c; t.needsUpdate = true }
+mar.colorSpace = marL.colorSpace = THREE.NoColorSpace
+let semilla = 7; const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647
+
+// ---- luz y cielo
+const az = (P.get('sol') || '150,48').split(',').map(v => v * Math.PI / 180)
+const haciaSol = new THREE.Vector3(Math.sin(az[0]) * Math.cos(az[1]), Math.cos(az[0]) * Math.cos(az[1]), Math.sin(az[1]))
+const sol = new THREE.DirectionalLight(0xffeed2, 2.9); const [fx, fy] = D.pueblo.fachada
+sol.position.set(fx, fy, 0).addScaledVector(haciaSol, 900); sol.target.position.set(fx * .6, fy * .6, 0)
+sol.castShadow = true; sol.shadow.mapSize.set(4096, 4096); sol.shadow.radius = 3; sol.shadow.bias = -.0006; sol.shadow.normalBias = .25
+Object.assign(sol.shadow.camera, {left: -330, right: 330, top: 330, bottom: -330, near: 100, far: 1700})
+escena.add(sol, sol.target, new THREE.HemisphereLight(0xc4dcff, 0xe6dccd, 1.35))
+const HORIZONTE = new THREE.Color(0xc9dcec); escena.fog = new THREE.Fog(HORIZONTE, 500, 3600)
+escena.add(new THREE.Mesh(new THREE.SphereGeometry(4500, 32, 24), new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false,
+  vertexShader: `varying vec3 v; void main(){v=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader: `varying vec3 v;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);} float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+  float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*n(p);p=p*2.03+7.;a*=.5;}return s;}
+  void main(){vec3 d=normalize(v);float e=max(d.z,0.);vec3 c=mix(vec3(.79,.87,.93),vec3(.22,.47,.80),pow(e,.55));
+  vec2 q=d.xy/(e+.12)*1.4;float k=smoothstep(.50,.78,fb(q+3.))*smoothstep(.02,.18,e);c=mix(c,vec3(.98,.98,.97),k*.9);
+  gl_FragColor=vec4(c,1.);}`})))
+
+// ---- terreno
+const n = D.n, m = D.medio, paso = 2 * m / (n - 1)
+const cota = (x, y) => { const a = Math.min(n - 1.001, Math.max(0, (x + m) / paso)), b = Math.min(n - 1.001, Math.max(0, (y + m) / paso)), i = a | 0, j = b | 0, u = a - i, v = b - j
+  const z = (i, j) => D.terreno[j * n + i]; return (z(i, j) * (1 - u) + z(i + 1, j) * u) * (1 - v) + (z(i, j + 1) * (1 - u) + z(i + 1, j + 1) * u) * v }
+function suelo(medio, seg, tex, masc, baja) {
+  const g = new THREE.PlaneGeometry(2 * medio, 2 * medio, seg, seg), q = g.attributes.position
+  for (let i = 0; i < q.count; i++) q.setZ(i, cota(q.getX(i), q.getY(i)) - baja)
+  g.computeVertexNormals()
+  const mat = new THREE.MeshLambertMaterial({map: tex})
+  mat.onBeforeCompile = s => { s.uniforms.masc = {value: masc}; s.uniforms.reloj = RELOJ; s.uniforms.haciaSol = {value: haciaSol}
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vMundo;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvMundo=(modelMatrix*vec4(position,1.)).xyz;')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+      varying vec3 vMundo; uniform sampler2D masc; uniform float reloj; uniform vec3 haciaSol;
+      float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);} float nn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+1.),f.x),f.y);}
+      float ola(vec2 p){return nn(p*.16+reloj*.5)*1.3+nn(p*.43-reloj*.8)*.7+nn(p*1.3+reloj)*.28+nn(p*3.1-reloj*1.7)*.10;}`)
+    .replace('#include <map_fragment>', `#include <map_fragment>
+      { float px=max(fwidth(vMundo.x),fwidth(vMundo.y)); float k=(1.-smoothstep(.05,.35,px))*(1.-texture2D(masc,vMapUv).r); vec2 p=vMundo.xy;
+        float g=nn(p*3.1)*.5+nn(p*9.)*.3+nn(p*27.)*.2; vec2 b=p*mat2(.96,.28,-.28,.96)/vec2(.62,.34); b.x+=.5*floor(b.y); vec2 fb=abs(fract(b)-.5); float junta=smoothstep(.5,.44,max(fb.x,fb.y));
+        diffuseColor.rgb*=mix(1.,(.62+.76*g)*mix(.80,1.,junta)*(.92+.16*hh(floor(b))),k); }`)
+    .replace('#include <opaque_fragment>', `float a=texture2D(masc,vMapUv).r; vec3 V=normalize(cameraPosition-vMundo); float dist=length(cameraPosition-vMundo);
+      if(a>.01){ vec2 p=vMundo.xy; float e=.35+dist*.002; vec2 gr=vec2(ola(p+vec2(e,0))-ola(p-vec2(e,0)),ola(p+vec2(0,e))-ola(p-vec2(0,e)))/(2.*e);
+        vec3 N=normalize(vec3(-gr*.55/(1.+dist*.006),1.)); float F=.03+.97*pow(1.-max(dot(N,V),0.),5.); vec3 Rr=reflect(-V,N); Rr.z=abs(Rr.z);
+        vec3 cielo=mix(vec3(.62,.75,.86),vec3(.13,.32,.66),pow(Rr.z,.5)); float br=pow(max(dot(Rr,haciaSol),0.),220.);
+        vec3 agua=mix(outgoingLight,vec3(.012,.075,.115)+.10*vec3(.02,.35,.38)*ola(p),.72*smoothstep(600.,120.,dist));
+        outgoingLight=mix(outgoingLight,agua*(1.-F)+cielo*F*.85+vec3(1.,.93,.8)*br*1.6,a*smoothstep(900.,350.,dist)); }
+      #include <opaque_fragment>`) }
+  const me = new THREE.Mesh(g, mat); me.receiveShadow = true; escena.add(me)
+}
+const RELOJ = {value: 0}
+suelo(400, 160, foto, mar, 0); suelo(1600, 200, lejos, marL, 1.2)
+
+// ---- fachadas: láminas de un módulo (3,2 m por planta) dibujadas a mano y repartidas al azar
+const MOD = 256, NX = 8, lam = document.createElement('canvas'); lam.width = MOD * NX; lam.height = MOD * 3
+const c = lam.getContext('2d')
+const MADRID = D.pueblo.fachadas === 'madrid', SAT = D.pueblo.saturacion || 1
+const contras = MADRID ? ['#efe9dc', '#5b3d2a', '#efe9dc', '#3c4b3f', '#6b4a33', '#efe9dc', '#5b3d2a', '#efe9dc'] : ['#2f6f9f', '#39789b', '#2e6b58', '#7a4a2a', '#3f7fae', '#55606a', '#2f6f9f', '#6b8f86']
+for (let f = 0; f < 3; f++) for (let k = 0; k < NX; k++) {
+  c.save(); c.translate(k * MOD, f * MOD); c.beginPath(); c.rect(0, 0, MOD, MOD); c.clip()
+  c.fillStyle = '#fbf9f4'; c.fillRect(0, 0, MOD, MOD)
+  for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(${azar() < .5 ? '165,155,140' : '255,255,255'},${azar() * .06})`; const s = 4 + azar() * 34; c.fillRect(azar() * MOD - 10, azar() * MOD - 10, s, s * .6) }
+  for (let i = 0; i < 7; i++) { const x = azar() * MOD, gr = c.createLinearGradient(0, 0, 0, 150); gr.addColorStop(0, 'rgba(120,105,85,.13)'); gr.addColorStop(1, 'rgba(120,105,85,0)'); c.fillStyle = gr; c.fillRect(x, 0, 3 + azar() * 9, 150) }
+  const col = contras[k]
+  const vidrio = (x, y, w, h) => { const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#5d7486'); g.addColorStop(.5, '#1d2a34'); g.addColorStop(1, '#33454f'); c.fillStyle = g; c.fillRect(x, y, w, h); c.strokeStyle = '#e9e2d3'; c.lineWidth = 5; c.strokeRect(x, y, w, h); c.beginPath(); c.moveTo(x + w / 2, y); c.lineTo(x + w / 2, y + h); c.stroke() }
+  const contra = (x, y, w, h) => { c.fillStyle = 'rgba(40,30,20,.28)'; c.fillRect(x + 6, y + 8, w, h); c.fillStyle = col; c.fillRect(x, y, w, h); c.strokeStyle = 'rgba(0,0,0,.28)'; c.lineWidth = 2; for (let q = y + 8; q < y + h - 4; q += 8) { c.beginPath(); c.moveTo(x + 4, q); c.lineTo(x + w - 4, q); c.stroke() } }
+  if (MADRID && f < 2) { // balcones altos con marco claro y forja
+    c.fillStyle = '#efe6d2'; c.fillRect(70, 26, 116, 204); c.fillStyle = 'rgba(60,45,35,.35)'; c.fillRect(70, 230, 116, 6); vidrio(84, 44, 88, 184); if (k % 2) { contra(84, 44, 20, 184); contra(152, 44, 20, 184) }
+    const alto = f ? 86 : 74, L = f ? 26 : 58, A = 256 - 2 * L; c.fillStyle = 'rgba(40,30,20,.35)'; c.fillRect(L + 4, 236, A, 18); c.fillStyle = '#d9cfb9'; c.fillRect(L - 4, 226, A + 8, 12); c.strokeStyle = '#17181b'; c.lineWidth = 4; c.strokeRect(L, 226 - alto, A, alto); c.lineWidth = 2.5; for (let x = L + 9; x < L + A; x += 10) { c.beginPath(); c.moveTo(x, 226 - alto); c.lineTo(x, 226); c.stroke() }
+    if (k === 3) for (let i = 0; i < 80; i++) { c.fillStyle = ['#c22950', '#e0567a', '#3f7a35', '#2f6428'][i % 4]; c.beginPath(); c.arc(L + azar() * A, 226 - alto + azar() * 34, 4 + azar() * 5, 0, 7); c.fill() }
+  } else if (MADRID && k % 2 === 0) { // soportales de granito
+    c.fillStyle = '#cfc7b8'; c.fillRect(0, 0, 256, 256); for (let y = 0; y < 256; y += 42) { c.fillStyle = 'rgba(70,60,50,.18)'; c.fillRect(0, y, 256, 3) } c.fillStyle = '#1d1713'; c.beginPath(); c.arc(128, 128, 88, Math.PI, 0); c.lineTo(216, 256); c.lineTo(40, 256); c.fill(); c.fillStyle = 'rgba(255,196,120,.40)'; c.fillRect(64, 150, 128, 78); c.fillStyle = 'rgba(20,15,10,.5)'; c.fillRect(120, 150, 6, 106)
+  } else if (f === 0) { // planta de arriba y plantas intermedias
+    if (k !== 5) { c.fillStyle = 'rgba(60,50,40,.35)'; c.fillRect(84, 62, 92, 12); vidrio(88, 70, 80, 112); contra(46, 68, 38, 116); contra(172, 68, 38, 116); c.fillStyle = '#d8cdb8'; c.fillRect(78, 184, 100, 9) }
+  } else if (f === 1) { // balcones
+    if (k === 6) { vidrio(96, 80, 64, 80); c.fillStyle = '#d8cdb8'; c.fillRect(86, 162, 84, 8) } else {
+      vidrio(84, 50, 88, 170); contra(40, 50, 40, 172); contra(176, 50, 40, 172)
+      c.fillStyle = 'rgba(40,30,20,.35)'; c.fillRect(20, 236, 226, 20); c.fillStyle = '#cfc4ae'; c.fillRect(16, 222, 224, 14)
+      c.strokeStyle = '#1e1f22'; c.lineWidth = 3; c.strokeRect(20, 140, 216, 82); for (let x = 30; x < 236; x += 12) { c.beginPath(); c.moveTo(x, 140); c.lineTo(x, 222); c.stroke() }
+      if (k % 3 === 0) for (let i = 0; i < 90; i++) { c.fillStyle = ['#c22950', '#e0567a', '#3f7a35', '#2f6428'][i % 4]; c.beginPath(); c.arc(24 + azar() * 208, 150 + azar() * 40, 4 + azar() * 5, 0, 7); c.fill() } }
+  } else { // bajos: portales, arcos y escaparates con toldo
+    if (k % 4 === 0) { c.fillStyle = '#d6c7a8'; c.beginPath(); c.arc(128, 110, 84, Math.PI, 0); c.lineTo(212, 256); c.lineTo(44, 256); c.fill(); c.fillStyle = '#241c17'; c.beginPath(); c.arc(128, 110, 66, Math.PI, 0); c.lineTo(194, 256); c.lineTo(62, 256); c.fill(); c.fillStyle = 'rgba(255,190,110,.35)'; c.fillRect(80, 150, 96, 60) }
+    else if (k % 4 === 1) { vidrio(24, 80, 208, 130); c.fillStyle = ['#c8402f', '#e8e0cf'][k >> 2]; c.beginPath(); c.moveTo(10, 40); c.lineTo(246, 40); c.lineTo(256, 92); c.lineTo(0, 92); c.fill(); c.fillStyle = 'rgba(255,255,255,.75)'; for (let x = 0; x < 256; x += 64) c.fillRect(x + 8, 42, 28, 48); c.fillStyle = 'rgba(20,15,10,.4)'; c.fillRect(20, 92, 216, 24) }
+    else if (k % 4 === 2) { c.fillStyle = '#cbb892'; c.fillRect(70, 48, 116, 208); c.fillStyle = col; c.fillRect(82, 62, 92, 194); c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 3; for (const x of [104, 128, 152]) { c.beginPath(); c.moveTo(x, 62); c.lineTo(x, 256); c.stroke() } }
+    else { vidrio(60, 90, 136, 96); c.strokeStyle = '#24262a'; c.lineWidth = 4; for (let x = 66; x < 196; x += 16) { c.beginPath(); c.moveTo(x, 86); c.lineTo(x, 190); c.stroke() } }
+    const g = c.createLinearGradient(0, 190, 0, 256); g.addColorStop(0, 'rgba(90,80,65,0)'); g.addColorStop(1, 'rgba(90,80,65,.35)'); c.fillStyle = g; c.fillRect(0, 190, 256, 66)
+  }
+  c.restore()
+}
+const lamina = new THREE.CanvasTexture(lam); lamina.colorSpace = THREE.SRGBColorSpace; lamina.anisotropy = 8
+
+const teja = [], pos = [], nor = [], uv = [], col = [], tp = [], tn = [], tu = [], ap = [], an = []
+const cuad = (P, N, a, b, c, d, nx, ny, nz) => { for (const q of [a, b, c, a, c, d]) P.push(...q); for (let i = 0; i < 6; i++) N.push(nx, ny, nz) }
+const tonos = MADRID ? [[.95, .78, .55], [.93, .70, .52], [.86, .52, .38], [.97, .90, .76], [.90, .62, .44], [.98, .86, .66], [.80, .44, .33], [.94, .88, .80]] : [[1, 1, 1], [1, 1, .99], [1, .985, .95], [1, .93, .80], [.97, .985, 1], [1, 1, 1], [.98, .86, .74], [1, .99, .97]]
+for (const h of D.casas) {
+  const v = h.v, z1 = h.t + h.h, z0 = h.s - 1.5, enPlaza = D.pueblo.radio_rojo && Math.hypot(...v.reduce((a, b) => [a[0] + b[0] / v.length, a[1] + b[1] / v.length], [0, 0])) < D.pueblo.radio_rojo, t = enPlaza ? [.68, .27, .18] : tonos[azar() * tonos.length | 0], oscuro = .92 + azar() * .08
+  const plantas = Math.max(1, Math.round((z1 - h.t) / (MADRID ? 3.7 : 3.1))), alto = (z1 - h.t) / plantas, balcon = azar() < .55
+  for (let i = 0; i < v.length; i++) {
+    const [ax, ay] = v[i], [bx, by] = v[(i + 1) % v.length], L = Math.hypot(bx - ax, by - ay); if (L < .3) continue
+    const dx = (bx - ax) / L, dy = (by - ay) / L, nx = dy, ny = -dx, mod = Math.max(1, Math.round(L / 3.3)), liso = L < 2.2
+    for (let k = 0; k < mod; k++) { const u0 = L * k / mod, u1 = L * (k + 1) / mod, p0 = [ax + dx * u0, ay + dy * u0], p1 = [ax + dx * u1, ay + dy * u1]
+      for (let f = -1; f < plantas; f++) { const a = f < 0 ? z0 : h.t + f * alto, b = h.t + (f + 1) * alto
+        cuad(pos, nor, [...p0, a], [...p1, a], [...p1, b], [...p0, b], nx, ny, 0)
+        let fila = f === 0 ? 2 : (balcon && f === 1 ? 1 : 0), ci = azar() * NX | 0; if (enPlaza && f === 0) ci &= 6 // soportales seguidos
+        let [U0, U1, V0, V1] = [ci / NX, (ci + 1) / NX, 1 - (fila + 1) / 3, 1 - fila / 3]; const e = .002; U0 += e; U1 -= e; V0 += e; V1 -= e
+        if (f < 0 || liso || (f > 0 && azar() < .16)) { U0 = (5 + .04) / NX; U1 = (5 + .3) / NX; V0 = 1 - .30 / 3; V1 = 1 - .04 / 3 }
+        uv.push(U0, V0, U1, V0, U1, V1, U0, V0, U1, V1, U0, V1); for (let q = 0; q < 6; q++) col.push(t[0] * oscuro, t[1] * oscuro, t[2] * oscuro) } }
+    // alero de teja
+    const s = .38, A = [ax + nx * s, ay + ny * s], B = [bx + nx * s, by + ny * s]
+    cuad(ap, an, [...A, z1 - .02], [...B, z1 - .02], [...B, z1 + .22], [...A, z1 + .22], nx, ny, 0)
+    cuad(ap, an, [ax, ay, z1 - .02], [bx, by, z1 - .02], [...B, z1 - .02], [...A, z1 - .02], 0, 0, -1)
+    cuad(ap, an, [...A, z1 + .22], [...B, z1 + .22], [bx, by, z1 + .3], [ax, ay, z1 + .3], 0, 0, 1)
+  }
+  const pts = v.map(q => new THREE.Vector2(...q))
+  let largo = 0, lx = 1, ly = 0; v.forEach((a, i) => { const b = v[(i + 1) % v.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L > largo) { largo = L; lx = (b[0] - a[0]) / L; ly = (b[1] - a[1]) / L } })
+  for (const tri of THREE.ShapeUtils.triangulateShape(pts, [])) for (const i of tri) { const [x, y] = v[i]; tp.push(x, y, z1 + .3); tn.push(0, 0, 1); tu.push((x + 400) / 800, (y + 400) / 800), teja.push(x * lx + y * ly, y * lx - x * ly) }
+}
+const malla = (p, no, extra, mat) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(no, 3)); for (const k in extra) g.setAttribute(k, new THREE.Float32BufferAttribute(extra[k][0], extra[k][1])); const me = new THREE.Mesh(g, mat); me.castShadow = me.receiveShadow = true; escena.add(me) }
+malla(pos, nor, {uv: [uv, 2], color: [col, 3]}, new THREE.MeshLambertMaterial({map: lamina, vertexColors: true}))
+const tejado = new THREE.MeshLambertMaterial({map: foto, side: THREE.DoubleSide})
+tejado.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 teja; varying vec2 vT;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvT=teja;')
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vT;').replace('#include <map_fragment>', `#include <map_fragment>
+    float cerca=1.-smoothstep(.10,.5,max(fwidth(vT.x),fwidth(vT.y))/.24); float on=.5+.5*cos(vT.x*26.2); float fila=fract(vT.y/.38+floor(vT.x*4.17)*.13);
+    float gr=fract(sin(dot(floor(vec2(vT.x*4.17,vT.y/.38)),vec2(12.9,78.2)))*43758.5);
+    diffuseColor.rgb*=mix(1.,(.50+.62*on)*(.80+.28*smoothstep(0.,.25,fila))*(.82+.36*gr),cerca);`) }
+malla(tp, tn, {uv: [tu, 2], teja: [teja, 2]}, tejado)
+malla(ap, an, {}, new THREE.MeshLambertMaterial({color: 0xc07a50, side: THREE.DoubleSide}))
+
+// ---- árboles: nubes de ramitas recortadas
+const lh = document.createElement('canvas'); lh.width = lh.height = 128; { const g = lh.getContext('2d')
+  for (let i = 0; i < 95; i++) { const a = azar() * 7, d = Math.sqrt(azar()) * 50; g.save(); g.translate(64 + Math.cos(a) * d, 64 + Math.sin(a) * d); g.rotate(azar() * 7); const l = 120 + azar() * 135 | 0; g.fillStyle = `rgb(${l},${l},${l})`; g.beginPath(); g.ellipse(0, 0, 9, 3.6, 0, 0, 7); g.fill(); g.restore() } }
+const th = new THREE.CanvasTexture(lh); th.colorSpace = THREE.SRGBColorSpace
+const gp = [], gn = [], gu = [], v3 = () => new THREE.Vector3(azar() - .5, azar() - .5, azar() - .5).normalize()
+for (let i = 0; i < 190; i++) { const o = v3(), c0 = o.clone().multiplyScalar(.45 + .5 * Math.sqrt(azar())), a = v3(), b = a.clone().cross(v3()).normalize(), k = .30 + azar() * .14
+  a.multiplyScalar(k); b.multiplyScalar(k); const q = [[-1, -1], [1, -1], [1, 1], [-1, 1]]
+  for (const j of [0, 1, 2, 0, 2, 3]) { const [s, t] = q[j]; gp.push(c0.x + a.x * s + b.x * t, c0.y + a.y * s + b.y * t, c0.z + a.z * s + b.z * t); gn.push(o.x, o.y, o.z + .35); gu.push((s + 1) / 2, (t + 1) / 2) } }
+const copa = new THREE.BufferGeometry(); copa.setAttribute('position', new THREE.Float32BufferAttribute(gp, 3)); copa.setAttribute('normal', new THREE.Float32BufferAttribute(gn, 3)); copa.setAttribute('uv', new THREE.Float32BufferAttribute(gu, 2))
+const hojas = new THREE.InstancedMesh(copa, new THREE.MeshLambertMaterial({map: th, alphaTest: .45, side: THREE.DoubleSide}), D.arboles.length), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), cc = new THREE.Color()
+const tronco = new THREE.InstancedMesh(new THREE.CylinderGeometry(.13, .2, 1, 7).rotateX(Math.PI / 2), new THREE.MeshLambertMaterial({color: 0x6d5a48}), D.arboles.length)
+D.arboles.forEach(([x, y, z, h], i) => { const a = Math.min(3, h * .36) * (.8 + azar() * .4); Q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), azar() * 6); M.compose(new THREE.Vector3(x, y, z + h * .66), Q, new THREE.Vector3(a, a, h * .34)); hojas.setMatrixAt(i, M); hojas.setColorAt(i, cc.setHSL(.22 + azar() * .06, .38 + azar() * .15, .24 + azar() * .12))
+  M.compose(new THREE.Vector3(x, y, z + h * .3), Q, new THREE.Vector3(1, 1, h * .6)); tronco.setMatrixAt(i, M) })
+hojas.castShadow = hojas.receiveShadow = tronco.castShadow = true; escena.add(hojas, tronco)
+r.shadowMap.needsUpdate = true
+
+window.dibujar = (p, mira, arriba, reloj) => { RELOJ.value = reloj; cam.position.set(...p); cam.up.set(...arriba); cam.lookAt(p[0] + mira[0], p[1] + mira[1], p[2] + mira[2]); cam.updateMatrixWorld(); r.render(escena, cam) }
+const ac = document.createElement('canvas'); ac.width = W; ac.height = H; const x2 = ac.getContext('2d')
+// media de varias posiciones de la cámara dentro del mismo fotograma: desenfoque de movimiento de verdad
+window.fotograma = lista => { lista.forEach((l, i) => { dibujar(...l); x2.globalAlpha = 1 / (i + 1); x2.drawImage(r.domElement, 0, 0) }); return ac.toDataURL('image/jpeg', .96).split(',')[1] }
+window.listo = true
+</script>

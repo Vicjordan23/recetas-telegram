@@ -391,7 +391,7 @@ def montar_video(sitio, o, i, hoy, ficha, web, destino):
     return out
 
 
-def subir_youtube(cfg, o, hoy, video, desde, red):
+def subir_youtube(cfg, o, hoy, video, desde, red, titulo=None):
     """Short programado a la misma hora. Solo si el canal está autorizado (secretos en ~/.chollesla)."""
     if not (Path.home() / ".chollesla" / "youtube_token.json").exists() or not (AQUI / "youtube_api.py").exists():
         return
@@ -402,13 +402,24 @@ def subir_youtube(cfg, o, hoy, video, desde, red):
     except ImportError:
         cuando = local.astimezone().isoformat()
     desc = video.with_suffix(".txt")
-    desc.write_text(red["tiktok"] + f"\nhttps://www.amazon.es/dp/{o['asin']}?tag={cfg['tag_telegram']}\n",
-                    encoding="utf-8")
-    titulo = f"{o['nombre']} a {euros(o['ahora'])} solo hoy {hoy[8:10]}/{hoy[5:7]} #Shorts"[:99]
+    desc.write_text(red["facebook"] if titulo else  # el de la web no lleva producto
+                    red["tiktok"] + f"\nhttps://www.amazon.es/dp/{o['asin']}?tag={cfg['tag_telegram']}\n", encoding="utf-8")
+    titulo = (titulo or f"{o['nombre']} a {euros(o['ahora'])} solo hoy {hoy[8:10]}/{hoy[5:7]} #Shorts")[:99]
     r = subprocess.run([sys.executable, str(AQUI / "youtube_api.py"), "subir", str(video), "--titulo", titulo,
                         "--descripcion", str(desc), "--publicar-en", cuando, "--promocion", "--ia"])
     if r.returncode:
         print("youtube: no se ha podido subir", video.name)
+
+
+def reel_espacio(carpeta, hoy):
+    """22/12 (vic): el primer reel del día es el de la web («del espacio a la tienda») y sustituye a uno de producto.
+    Lo deja hecho fabrica/espacio/diario.sh (recetas-telegram) en la carpeta; si no está, salen los de producto de siempre."""
+    ficha = carpeta / "espacio.json"
+    if not ficha.exists():
+        return None
+    e = json.loads(ficha.read_text(encoding="utf-8"))
+    ficha.unlink()
+    return e if e["fecha"] == hoy and (carpeta / "espacio.mp4").exists() else None
 
 
 def leer_cola():
@@ -455,7 +466,7 @@ def toca(sitio, tanda="dia"):
             return False
         if sum(e["id"].startswith((f"dia-{hoy}", f"extra-{hoy}")) for e in cola) >= POR_DIA:
             return False  # 17/12: el día ya tiene sus 3 reels
-        return bool(ofertas_extra(sitio, hoy))
+        return bool(ofertas_extra(sitio, hoy)) or ahora.hour == EXTRA["horas"][0] - 1  # sin ofertas, sale al menos el de la web
     if hoy < "2026-12-13" or hoy > DIA_HASTA or (ahora.hour, ahora.minute) < (9, 20) or ahora.hour >= PRIMERA_HORA + CUANTOS:
         return False
     if any(e["id"].startswith(f"dia-{hoy}") for e in leer_cola()):
@@ -486,11 +497,12 @@ def main():
     ahora = ahora_madrid()
     hoy = ahora.strftime("%Y-%m-%d")
     lista = ofertas_extra(a.sitio, hoy) if extra else ofertas(a.sitio, hoy)
-    if not lista:
+    carpeta = Path(a.prueba or a.medios)
+    espacio = reel_espacio(carpeta, hoy) if a.medios and extra else None
+    if not lista and not espacio:
         raise SystemExit("No hay ofertas con fecha de hoy")
     ya = recientes(hoy)  # 15/12: primero los que no han salido esta semana; los repetidos solo de reserva
     lista = [o for o in lista if o["asin"] not in ya] + [o for o in lista if o["asin"] in ya]
-    carpeta = Path(a.prueba or a.medios)
     carpeta.mkdir(parents=True, exist_ok=True)
     fichas, web = fichas_de_hoy(hoy), web_tesla() if a.sitio == "tesla" else {}
     clave = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -502,6 +514,13 @@ def main():
     total = EXTRA["cuantos"] if extra else CUANTOS
     cupo = 1 if a.prueba else total
     nuevas = []
+    if espacio:
+        id_, hora = f"extra-{hoy}-1-ESPACIO", max(EXTRA["horas"][0], ahora.hour + 1)
+        video = (carpeta / "espacio.mp4").rename(carpeta / f"{id_}.mp4")
+        nuevas.append(dict({"id": id_, "desde": f"{hoy} {hora:02d}:00",
+                            "video": f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', '')}/medios/{video.name}"}, **espacio["textos"]))
+        subir_youtube(cfg, None, hoy, video, nuevas[0]["desde"], espacio["textos"], espacio["titulo"])
+        print("hecho:", video.name, nuevas[0]["desde"])
     for o in lista[:total + 4]:  # de reserva, por si algún producto falla
         if len(nuevas) == cupo:
             break

@@ -1,0 +1,39 @@
+name: Probar reel del espacio
+
+# No publica nada: hace el reel «del espacio a la tienda» de cada web y lo deja como archivo descargable de la ejecución.
+on:
+  workflow_dispatch:
+    inputs:
+      fecha: {description: "día para el que se hace (AAAA-MM-DD)", default: ""}
+  push:
+    branches: ["claude/**"]
+    paths: [.github/workflows/probar-espacio.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        marca: [chollesla, recetas, voltio, brico]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fabrica
+      - name: Hacer el reel
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FECHA: ${{ inputs.fecha || '2026-12-23' }}
+        run: |
+          bash fabrica/espacio/diario.sh ${{ matrix.marca }} "$RUNNER_TEMP/medios" "$FECHA"
+          cat "$RUNNER_TEMP/medios/espacio.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ matrix.marca }}
+          path: ${{ runner.temp }}/medios
+# ejes: las cuatro webs a la vez
