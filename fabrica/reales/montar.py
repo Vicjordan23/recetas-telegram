@@ -642,9 +642,9 @@ def textos_recetas(g, p):
         amazon = "https://www.amazon.es/dp/%s?tag=%s" % (p["asin"], tags[red])
         cuerpo = ["## " + red, "TITULO: " + g["titulo"]] + base
         if red in ("YouTube", "Pinterest", "Facebook"):
-            cuerpo += ["🛒 Comprar: " + amazon, "🌐 Recetas: " + web(red.lower())]
+            cuerpo += ["🌐 Ficha y recetas: " + web(red.lower()), "🛒 Comprar: " + amazon]
         elif red != "Telegram":
-            cuerpo += ["Enlaces en la bio."]
+            cuerpo += ["👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)"]
         cuerpo += [aviso]
         if red == "Telegram":
             cuerpo += ["BOTON: 🛒 Comprar en Amazon | " + amazon,
@@ -696,10 +696,11 @@ def textos(g, nombre):
         cuerpo = ["## " + red, "TITULO: " + (g["titulo"] if red != "Pinterest" else p["nombre"])]
         if red in ("YouTube", "Pinterest", "Facebook"):
             # 08/12 (objetivo 200 €/mes): los enlaces, arriba del todo, que es lo que se ve sin desplegar; Facebook no tiene enlace en la bio
-            cuerpo += ["🛒 %s en Amazon: %s" % (precio, amazon + tag), "👉 Más fotos y compatibilidad: " + web(r),
+            # 22/12 (Vic): la web, primero: los reels tienen que llevar visitas a la web
+            cuerpo += ["👉 Más fotos y compatibilidad: " + web(r), "🛒 %s en Amazon: %s" % (precio, amazon + tag),
                        "📢 Chollos cada día en Telegram: https://t.me/teslaaccesorios", "", resumen + " (precio del %s)." % fecha]
         else:
-            cuerpo += [resumen, linea_precio, "👉 Enlace en la bio · 📢 Telegram: t.me/teslaaccesorios"]
+            cuerpo += [resumen, linea_precio, "👉 Ficha, fotos y compatibilidad en chollesla.es (enlace en la bio)", "📢 Telegram: t.me/teslaaccesorios"]
         cuerpo += [aviso, ia, etiquetas, "ENLACE: " + (web(r) if red in ("YouTube", "Pinterest") else amazon + tag), ""]
         bloques.append("\n".join(cuerpo))
     fuentes = ["## Fuentes y notas (no publicar)", "Fotos: " + g["fotos_origen"]]
