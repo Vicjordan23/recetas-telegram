@@ -6,6 +6,8 @@ name: Artículos automáticos
 # articulos_auto.py: datos de las fichas oficiales de Amazon, solo productos del mismo tipo, sin precios ni números
 # inventados, sin repetir lo que ya tiene artículo; plantilla de las comparativas del blog y etiqueta freidoras002-21.
 #
+# 22/12/2026: cada día se lanza dos veces (cron-job.org por la mañana y este horario); entre las dos, 5 como máximo.
+#
 # Secretos: WP_USUARIO + WP_CLAVE_APP (contraseña de aplicación «github-articulos», creada el 16/12) y GEMINI_API_KEY
 # (gratis, la de los vídeos). Si algún día se añade ANTHROPIC_API_KEY, redacta Claude.
 # Variable opcional ESTADO=draft para dejar las entradas en borrador en vez de publicarlas.
@@ -59,10 +61,10 @@ jobs:
         if: always() && !inputs.prueba && !inputs.comprobar
         run: |
           git add -N fichas_quiero.txt 2>/dev/null || true
-          git diff --quiet -- articulos_auto.json fichas_quiero.txt && exit 0
+          git diff --quiet -- articulos_auto.json articulos_reserva.json fichas_quiero.txt && exit 0
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add articulos_auto.json fichas_quiero.txt
+          git add articulos_auto.json articulos_reserva.json fichas_quiero.txt
           git commit -qm "Artículos automáticos: estado"
           git pull --rebase -q
           git push -q

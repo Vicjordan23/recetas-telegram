@@ -24,6 +24,8 @@ import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import gemini_texto
+
 AQUI = Path(__file__).resolve().parent
 FABRICA = AQUI / "fabrica"
 RAW = "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/"
@@ -39,7 +41,6 @@ POR_DIA = 3
 EXTRA = {"cuantos": 3, "horas": (19, 20, 21), "desde_hora": 16, "minimo": 2000, "empieza": "2026-12-15",
          "categorias": ("freidora", "doble", "horno"), "sin_repetir_dias": 14}
 GANCHO_EJEMPLO = {"tesla": "Tu Tesla es un horno al sol", "recetas": "Se te pega todo en la cesta", "voltio": "Siempre buscando el cable de carga"}
-MODELOS_TEXTO = ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest")
 
 SITIOS = {
     "tesla": {
@@ -209,9 +210,7 @@ def guion_por_reglas(puntos):
 
 def guion_con_ia(nombre, puntos, sitio):
     """Frases escritas por Gemini SOLO con datos de la ficha. None si no hay clave o no cumple las comprobaciones."""
-    # 17/12: el secreto puede traer varias claves (comas o saltos de línea): el guion usa la primera
-    clave = (re.split(r"[\s,]+", os.environ.get("GEMINI_API_KEY", "").strip()) or [""])[0]
-    if not clave or not puntos:
+    if not puntos:
         return None
     fuente = nombre + "\n" + "\n".join(puntos)
     # 17/12 (métricas de TikTok 3-16/12): los vídeos que abren con el PROBLEMA concreto que resuelve el producto
@@ -223,14 +222,8 @@ def guion_con_ia(nombre, puntos, sitio):
               '"frases":[{"texto":"frase hablada de 7 a 12 palabras, como a un amigo","rotulo":"2 o 3 palabras"}]} '
               "con 2 frases (qué es y qué ventaja tiene); si hay un aviso de compatibilidad, añade una tercera "
               'que empiece por "Ojo".\n\nFICHA:\n' + fuente)
-    cuerpo = json.dumps({"contents": [{"parts": [{"text": pedido}]}],
-                         "generationConfig": {"responseMimeType": "application/json"}}).encode()
-    for modelo in MODELOS_TEXTO:
+    for intento, (modelo, d) in enumerate(gemini_texto.respuestas(pedido)):  # 22/12: todas las claves y modelos, con reintentos
         try:
-            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
-                                         cuerpo, {"Content-Type": "application/json", "x-goog-api-key": clave})
-            with urllib.request.urlopen(req, timeout=90) as r:
-                d = json.loads(json.loads(r.read())["candidates"][0]["content"]["parts"][0]["text"])
             frases = [{"texto": recortar(f["texto"]), "rotulo": limpiar(f.get("rotulo", ""))[:24]} for f in d["frases"][:3]]
             gancho = limpiar(d.get("gancho", "")).strip(" ¿?")
             gancho = f"¿{gancho[:1].upper()}{gancho[1:]}?" if 3 <= len(gancho.split()) <= 10 else ""
@@ -242,7 +235,9 @@ def guion_con_ia(nombre, puntos, sitio):
                 return frases
             print(f"guion: {modelo} no pasa la comprobación de datos")
         except Exception as e:
-            print(f"guion: {modelo} no ha podido ({type(e).__name__} {getattr(e, 'code', '')})")
+            print(f"guion: respuesta de {modelo} mal formada ({type(e).__name__})")
+        if intento == 3:
+            break
     return None
 
 
@@ -315,8 +310,10 @@ def montar_video(sitio, o, i, hoy, ficha, web, destino):
     # sin «Mira: MARCA», 2 frases, precio de antes tachado y cierre que pide compartir. 15-20 s. Mismo gasto de Gemini.
     ojos = [f for f in frases if f["texto"].startswith("Ojo")][:1]
     frases = [dict(f, texto=recortar(f["texto"], 12)) for f in frases if not f["texto"].startswith("Ojo")][:2] + ojos
-    if not [f for f in frases if not f["texto"].startswith("Ojo")]:  # vídeo demasiado corto: ni se intenta (ahorra voz)
-        raise RuntimeError("la ficha no tiene características para el guion")
+    if not [f for f in frases if not f["texto"].startswith("Ojo")]:
+        # 22/12: sin características en la ficha no había reel (20 y 22/12 enteros); la plantilla solo dice lo que se sabe
+        frases = [{"texto": f"Hoy ha bajado de precio: {o['nombre']}.", "rotulo": "Ha bajado"},
+                  {"texto": "En su ficha de Amazon tienes las medidas y las opiniones.", "rotulo": "Mira la ficha"}] + ojos
     pct = int(round(o["pct"] or 0))
     chip = f"-{pct} % HOY" if pct >= 5 else "CHOLLO HOY"
     pantalla = en_dos_lineas(gancho.upper())
@@ -510,6 +507,8 @@ def main():
     lista = [o for o in lista if o["asin"] not in ya] + [o for o in lista if o["asin"] in ya]
     carpeta.mkdir(parents=True, exist_ok=True)
     fichas, web = fichas_de_hoy(hoy), web_tesla() if a.sitio == "tesla" else {}
+    if a.sitio == "recetas":  # 22/12: primero los que tienen características en la ficha; sin ellas, el guion es de plantilla
+        lista.sort(key=lambda o: (o["asin"] in ya, not fichas.get(o["asin"], {}).get("puntos")))
     clave = os.environ.get("GEMINI_API_KEY", "").strip()
     if clave:  # el motor de voz lee la clave de este archivo
         ruta = Path.home() / ".fabrica" / "gemini.txt"
