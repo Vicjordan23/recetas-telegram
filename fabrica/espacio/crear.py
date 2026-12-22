@@ -20,7 +20,8 @@ import voz as motor_voz  # noqa: E402
 
 SR, FPS, DURA, CORTE = 48000, 30, 15.0, 6.3
 N = int(SR * DURA)
-VENTANAS = ((0.12, 6.15), (6.75, 14.75))   # la voz del viaje y la de la tienda
+VENTANAS = (((0.12, 6.15), (0,)), ((6.6, 14.75), (1, 2)))   # segundos y frases: la voz del viaje y la de la tienda
+PAUSA = .16
 rng = np.random.default_rng(8)
 
 
@@ -100,46 +101,67 @@ def efectos(t_telegram):
     return m
 
 
+def acortar_pausas(m, tiempos, tope=.20):
+    """Deja las pausas de dentro de la frase en `tope` segundos y recoloca las palabras."""
+    sobra = [(a + tope / 2, b - tope / 2) for a, b in motor_voz.silencios(m, tope + .04)[0]]
+    movido = lambda t: t - sum(max(0.0, min(t, b) - a) for a, b in sobra)
+    sale, pos = m[:0], 0
+    for a, b in sobra:
+        sale.extend(m[pos:int(a * motor_voz.SR)])
+        pos = int(b * motor_voz.SR)
+    sale.extend(m[pos:])
+    return sale, [(movido(t), max(.05, movido(t + d) - movido(t))) for t, d in tiempos]
+
+
+def leer_guion(marca, guion, proveedor, tmp):
+    """-> frases con su audio y el tiempo de cada palabra, y cuánto hay que acelerar cada tramo para que quepa."""
+    g = {"voces": {"a": {**marca["voz"], "estilo": marca["voz"]["estilo"] + " Ritmo rápido, sin pausas largas.", "rate": "+16%", "ritmo": 1.08}},
+         "lineas": [{"id": k, "voz": "a", "texto": guion[k]} for k in ("viaje", "tienda", "cierre")]}
+    audios, _, dudas = {"gemini": motor_voz.con_gemini, "edge": motor_voz.con_edge}[proveedor](g, tmp)
+    for d in dudas:
+        print("  aviso:", d)
+    frases = []
+    for i, l in enumerate(g["lineas"]):
+        m, tiempos = audios[i]
+        tiempos = tiempos or motor_voz.estimar(m, motor_voz.hablado(l["texto"]))
+        frases.append((l["texto"], *acortar_pausas(m, tiempos)))
+    ritmos = []
+    for (ini, fin), nums in VENTANAS:
+        largo = sum(len(frases[i][1]) for i in nums) / motor_voz.SR + PAUSA * (len(nums) - 1)
+        ritmos.append(max(1.0, largo / (fin - ini)))
+    print("voz %s, ritmo ×%.2f y ×%.2f" % (proveedor, *ritmos))
+    if max(ritmos) > 1.25:
+        raise motor_voz.ErrorVoz("el texto no cabe (habría que acelerarlo ×%.2f)" % max(ritmos))
+    return frases, ritmos
+
+
 def crear_voz(marca, guion, proveedor, tmp):
     """-> pista de voz (mono) y palabras con su tiempo, ya colocadas en el vídeo."""
-    v = marca["voz"]
-    g = {"voces": {"a": {**v, "rate": "+16%", "ritmo": 1.08}},
-         "lineas": [{"id": k, "voz": "a", "texto": guion[k]} for k in ("viaje", "tienda", "cierre")]}
     for nombre in {"auto": ("gemini", "edge")}.get(proveedor, (proveedor,)):
         try:
-            audios, _, dudas = {"gemini": motor_voz.con_gemini, "edge": motor_voz.con_edge}[nombre](g, tmp)
+            frases, ritmos = leer_guion(marca, guion, nombre, tmp)
             break
         except motor_voz.ErrorVoz as e:
             print("  voz %s no disponible: %s" % (nombre, e))
     else:
         sys.exit("No se ha podido generar la voz")
-    print("voz:", nombre, *dudas)
     pista, lineas = np.zeros(N), []
-    for (ini, fin), nums in zip(VENTANAS, ((0,), (1, 2))):
-        pausa = .16
-        largo = sum(len(audios[i][0]) for i in nums) / motor_voz.SR + pausa * (len(nums) - 1)
-        k = max(1.0, largo / (fin - ini))
-        if k > 1.22:
-            sys.exit("El texto no cabe: habría que acelerar la voz ×%.2f (%s)" % (k, [g["lineas"][i]["id"] for i in nums]))
-        print("  tramo %.1f-%.1f s: dura %.2f s, ritmo ×%.2f" % (ini, fin, largo, k))
+    for ((ini, _), nums), k in zip(VENTANAS, ritmos):
         t = ini
         for i in nums:
-            crudo, tiempos = audios[i]
+            texto, crudo, tiempos = frases[i]
             wav = tmp / ("linea%d.wav" % i)
             motor_voz.guardar(wav, crudo)
-            x = leer(wav, "atempo=%.4f" % k, 1)[:, 0]
             a = int(t * SR)
-            x = x[: N - a]
+            x = leer(wav, "atempo=%.4f" % k, 1)[: N - a, 0]
             pista[a:a + len(x)] += x
-            texto = g["lineas"][i]["texto"]
-            tiempos = tiempos or motor_voz.estimar(crudo, motor_voz.hablado(texto))
             palabras, j = [], 0
             for visto, n in motor_voz.fichas(texto):
                 p = tiempos[j:j + n]
                 palabras.append({"t": round(t + p[0][0] / k, 3), "f": round(t + (p[-1][0] + p[-1][1]) / k, 3), "w": visto})
                 j += n
             lineas.append(palabras)
-            t += len(x) / SR + pausa / k
+            t += len(x) / SR + PAUSA / k
     return pista, lineas
 
 
