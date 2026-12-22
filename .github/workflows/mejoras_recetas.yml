@@ -29,7 +29,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: articulos-auto
+  group: mejoras-recetas  # aparte de «Artículos automáticos»: aquel solo crea entradas nuevas y podía bloquear esto 45 min
   cancel-in-progress: false
 
 jobs:
