@@ -16,6 +16,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 import wave
@@ -25,7 +26,7 @@ import imageio_ffmpeg
 
 SR = 24000
 CLAVE = Path.home() / ".fabrica" / "gemini.txt"
-MODELO = "gemini-3.8-flash-tts"
+MODELOS = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")  # el segundo, cuando el primero no puede
 URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 ACENTO = "Español de España, acento castellano, nunca latino. "
 DOBLE = re.compile(r"\{([^|}]+)\|([^}]+)\}")
@@ -165,36 +166,58 @@ def estimar(m, texto):
     return sale
 
 
+def claves_gemini():
+    """Claves de Gemini: la variable GEMINI_API_KEY (secreto de GitHub; varias separadas por comas o saltos de línea)
+    o, en el PC, el archivo CLAVE (una por línea)."""
+    texto = os.environ.get("GEMINI_API_KEY", "")
+    if not texto.strip() and CLAVE.exists():
+        texto = CLAVE.read_text(encoding="utf-8-sig")
+    return texto.replace(",", " ").split()
+
+
 def pedir_gemini(texto, voz, estilo):
-    if not CLAVE.exists():
-        raise ErrorVoz("falta la clave de Gemini en %s" % CLAVE)
-    cuerpo = {"model": MODELO,
-              "input": [{"type": "user_input", "content": [{"type": "text", "text": texto, "annotations": [
+    claves = claves_gemini()
+    if not claves:
+        raise ErrorVoz("falta la clave de Gemini (GEMINI_API_KEY o %s)" % CLAVE)
+    cuerpo = {"input": [{"type": "user_input", "content": [{"type": "text", "text": texto, "annotations": [
                   {"type": "speech_metadata", "style": ACENTO + estilo}]}]}],
               "response_format": {"type": "audio"},
               "generation_config": {"speech_config": [{"voice": voz}]}}
-    claves = [l.strip() for l in CLAVE.read_text(encoding="utf-8-sig").splitlines() if l.strip()]
-    datos, ultimo = None, None
-    for k, clave in enumerate(claves):  # varias claves gratuitas, una por línea: pasa a la siguiente si una se agota
-        pet = urllib.request.Request(URL, json.dumps(cuerpo).encode("utf-8"), {
-            "Content-Type": "application/json", "x-goog-api-key": clave})
-        try:
-            with urllib.request.urlopen(pet, timeout=300) as r:
-                datos = json.loads(r.read().decode("utf-8"))
-            break
-        except urllib.error.HTTPError as e:
-            motivo = {400: "petición o clave no válida", 403: "clave sin permiso", 429: "límite gratuito agotado"}.get(e.code, "error")
-            ultimo = ErrorVoz("Gemini: %s (%d) [clave %d de %d]" % (motivo, e.code, k + 1, len(claves)))
-        except urllib.error.URLError as e:
-            raise ErrorVoz("Gemini: sin conexión (%s)" % e.reason)
-    if datos is None:
-        raise ultimo or ErrorVoz("falta la clave de Gemini en %s" % CLAVE)
-    for paso in datos.get("steps", []):
-        if paso.get("type") == "model_output":
-            for c in paso.get("content", []):
-                if c.get("type") == "audio" and c.get("data"):
-                    return base64.b64decode(c["data"])
-    raise ErrorVoz("Gemini no devolvió audio")
+    # 22/12/2026: la cuota es por clave y por modelo. Se prueban todas las claves con cada modelo y, si Google está saturado
+    # o es el límite por minuto, se repite una vez tras un minuto antes de pasar a la voz de Edge. En total, 6 minutos.
+    quedan, ultimo = [(m, k, c) for m in MODELOS for k, c in enumerate(claves)], None
+    hasta = time.monotonic() + 360
+    for vuelta in range(2):
+        if vuelta and quedan:
+            time.sleep(65)
+        for combinacion in list(quedan):
+            if time.monotonic() > hasta:
+                break
+            modelo, k, clave = combinacion
+            pet = urllib.request.Request(URL, json.dumps(dict(cuerpo, model=modelo)).encode("utf-8"), {
+                "Content-Type": "application/json", "x-goog-api-key": clave})
+            try:
+                with urllib.request.urlopen(pet, timeout=150) as r:
+                    datos = json.loads(r.read().decode("utf-8"))
+            except urllib.error.HTTPError as e:
+                detalle = e.read().decode("utf-8", "replace")
+                if "PerDay" in detalle if e.code == 429 else e.code < 500:
+                    quedan.remove(combinacion)
+                motivo = {400: "petición o clave no válida", 403: "clave sin permiso", 429: "límite gratuito agotado",
+                          503: "servicio saturado"}.get(e.code, "error")
+                ultimo = ErrorVoz("Gemini: %s (%d) [clave %d de %d, %s]" % (motivo, e.code, k + 1, len(claves), modelo))
+            except (OSError, ValueError) as e:  # sin conexión, tiempo agotado o respuesta cortada
+                ultimo = ErrorVoz("Gemini: sin respuesta (%s)" % type(e).__name__)
+            else:
+                for paso in datos.get("steps", []):
+                    if paso.get("type") == "model_output":
+                        for c in paso.get("content", []):
+                            if c.get("type") == "audio" and c.get("data"):
+                                print("  voz: clave %d, %s" % (k + 1, modelo))
+                                return base64.b64decode(c["data"])
+                ultimo = ErrorVoz("Gemini no devolvió audio")
+            print("  %s" % ultimo)
+    raise ultimo
 
 
 HUECO = 0.35
@@ -251,7 +274,7 @@ def con_gemini(guion, carpeta):
         textos = [hablado(guion["lineas"][i]["texto"]) for i in nums]
         voz, estilo = v.get("gemini", "Charon"), v.get("estilo", "Voz natural y cercana.")
         todo = " <long pause> ".join(textos)
-        huella = hashlib.sha1("|".join((MODELO, voz, estilo, todo)).encode("utf-8")).hexdigest()[:10]
+        huella = hashlib.sha1("|".join((MODELOS[0], voz, estilo, todo)).encode("utf-8")).hexdigest()[:10]
         ruta = carpeta / ("gemini-%s-%s.wav" % (quien, huella))
         if not ruta.exists():
             ruta.write_bytes(pedir_gemini(todo, voz, estilo))
