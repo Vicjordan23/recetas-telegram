@@ -193,7 +193,7 @@ def mezclar(voz, t_telegram, destino, tmp):
     ff("-f", "f32le", "-ar", SR, "-ac", 2, "-i", "-", crudo, entrada=x.astype(np.float32).tobytes())
     med = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(crudo), "-af", "loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
-    d = json.loads(med[med.rindex("{"):])
+    d = json.JSONDecoder().raw_decode(med[med.rindex("{"):])[0]
     ff("-i", crudo, "-af", "loudnorm=I=-14:TP=-1.2:LRA=11:linear=true:measured_I=%(input_i)s:measured_TP=%(input_tp)s:measured_LRA=%(input_lra)s:"
        "measured_thresh=%(input_thresh)s:offset=%(target_offset)s" % d, "-ar", SR, destino)
 

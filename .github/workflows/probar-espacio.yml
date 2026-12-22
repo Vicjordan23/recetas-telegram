@@ -39,3 +39,4 @@ jobs:
           name: reel
           path: ${{ runner.temp }}/espacio-*.mp4
 # voz Gemini con pausas acortadas
+# salida de loudnorm con ffmpeg nuevo
