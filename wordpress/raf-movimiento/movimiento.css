@@ -1,0 +1,48 @@
+/* Solo transform, translate y opacity. Con «reducir movimiento» no se anima nada. */
+.raf2 .rafm-ahorro{display:block;font-size:13px;font-weight:800;color:#167346}
+.raf2 .raf2-card{view-timeline:--rafm block;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.raf2-card .raf2-foto img,.raf2-card.raf2-rec img{transition:transform .4s ease}
+.raf2 .raf2-btn,.raf-amazon-btn,a.raf-product-cta[href*="amazon"]{position:relative;overflow:clip}
+.raf2 .raf2-btn::after,.raf-amazon-btn::after,a.raf-product-cta[href*="amazon"]::after{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-130%) skewX(-20deg);pointer-events:none}
+@keyframes rafm-cruza{from{transform:translateX(-130%) skewX(-20deg)}to{transform:translateX(330%) skewX(-20deg)}}
+@keyframes rafm-descansa{0%,65%{transform:translateX(-130%) skewX(-20deg)}100%{transform:translateX(330%) skewX(-20deg)}}
+@keyframes rafm-entra{from{opacity:0;translate:0 34px}to{opacity:1;translate:0 0}}
+@keyframes rafm-salta{0%,100%{transform:none}35%{transform:translateY(-5px) rotate(-12deg)}70%{transform:translateY(1px) rotate(4deg)}}
+@media (prefers-reduced-motion:no-preference){
+.raf-amazon-btn::after,a.raf-product-cta[href*="amazon"]::after{animation:rafm-descansa 5s ease-in-out infinite}
+.raf2 .raf2-card:active{transform:scale(.985)}
+@supports (animation-timeline:view()){
+.raf2 .raf2-card:not(.rv){animation:rafm-entra ease-out backwards;animation-timeline:--rafm;animation-range:entry 0% entry 55%}
+.raf2 .raf2-card:not(.rv):nth-child(2n){animation-range:entry 8% entry 70%}
+.raf2 .raf2-card:not(.rv):nth-child(3n){animation-range:entry 14% entry 80%}
+.raf2 .raf2-card .raf2-btn::after{animation:rafm-cruza linear both;animation-timeline:--rafm;animation-range:cover 35% cover 60%}
+}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.raf2 .raf2-card:hover{transform:translateY(-5px);border-color:#c81e1e;box-shadow:0 14px 30px rgba(0,0,0,.16)}
+.raf2-card:hover .raf2-foto img{transform:scale(1.07)}
+.raf2-card.raf2-rec:hover img{transform:scale(1.05)}
+.raf2 a.raf2-cesta:hover svg{animation:rafm-salta .55s ease}
+}
+.rafm-cinta{position:relative;contain:inline-size;max-width:100%;overflow:hidden;margin:0 0 12px;border:1px solid #e7e5e4;border-radius:14px;background:#fff}
+.rafm-pista{display:flex;width:max-content;animation:rafm-pasa var(--rafm-d,60s) linear infinite}
+.rafm-cinta:hover .rafm-pista,.rafm-cinta:focus-within .rafm-pista,.rafm-cinta:has(input:checked) .rafm-pista{animation-play-state:paused}
+@keyframes rafm-pasa{to{transform:translateX(-50%)}}
+.rafm-cinta ul{display:flex;flex-shrink:0;margin:0 !important;padding:0 !important;list-style:none !important}
+.rafm-cinta li{margin:0 !important;padding:0 !important}
+.raf2 .rafm-cinta a{display:flex;align-items:center;gap:12px;width:256px;height:64px;padding:0 12px;color:#1c1917 !important;font-size:14px;line-height:1.4}
+.rafm-cinta a>span{display:flex;flex-direction:column;min-width:0}
+.rafm-cinta img{flex:none;width:48px;height:48px;object-fit:contain;margin:0}
+.rafm-nom{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rafm-cinta b{font-size:16px}
+.rafm-cinta i{margin-left:4px;padding:1px 6px;border-radius:5px;background:#168a3c;color:#fff;font-size:12px;font-style:normal;font-weight:800}
+.rafm-pausa{position:absolute;inset:0 0 0 auto;z-index:1;display:grid;place-items:center;width:44px;margin:0;border-left:1px solid #e7e5e4;background:#fff;cursor:pointer}
+.rafm-pausa input{position:absolute;opacity:0;width:1px;height:1px}
+.rafm-pausa:has(:focus-visible){outline:2px solid #c81e1e;outline-offset:-3px}
+.rafm-pausa span{width:11px;height:14px;border:solid #1c1917;border-width:0 4px}
+.rafm-pausa input:checked+span{width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #1c1917}
+@media (prefers-reduced-motion:reduce){
+.rafm-cinta{overflow-x:auto}
+.rafm-pista{animation:none}
+.rafm-cinta ul[aria-hidden],.rafm-pausa{display:none}
+}
