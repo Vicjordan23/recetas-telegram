@@ -45,6 +45,6 @@
 .rafs-aviso{display:flex;align-items:center;gap:16px;margin:28px 0;padding:16px 20px;border:2px solid #B5451B;border-radius:16px;background:#FFFAF0;color:#2B241C!important;text-decoration:none!important}
 .rafs-aviso span{flex:1;font-size:16px;line-height:1.4}
 .rafs-aviso strong{display:block;font-size:19px}
-.rafs-aviso b,.raf-modern-recipe a.rafs-aviso b{flex:none;padding:12px 18px;border-radius:12px;background:#B5451B;color:#fff!important}
-@media(max-width:600px){.rafs{padding:16px}.rafs legend,.rafs .rafs-res h3{font-size:22px}.rafs-ops{grid-template-columns:1fr}.rafs-carta{padding:16px}.rafs-aviso{flex-wrap:wrap}.rafs-aviso span{flex-basis:100%}.rafs-aviso b{flex:1;text-align:center}}
+.rafs-aviso i{font-style:normal;font-weight:700;flex:none;padding:12px 18px;border-radius:12px;background:#B5451B;color:#fff!important}
+@media(max-width:600px){.rafs{padding:16px}.rafs legend,.rafs .rafs-res h3{font-size:22px}.rafs-ops{grid-template-columns:1fr}.rafs-carta{padding:16px}.rafs-aviso{flex-wrap:wrap}.rafs-aviso span{flex-basis:100%}.rafs-aviso i{flex:1;text-align:center}}
 @media(prefers-reduced-motion:reduce){.rafs-barra i{transition:none}}

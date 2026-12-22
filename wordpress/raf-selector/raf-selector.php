@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Selector (qué freidora me compro)
  * Description: Convierte «¿Qué freidora de aire necesito?» en un selector de 5 preguntas con 22 modelos y lo anuncia en las guías de compra. No modifica el contenido guardado: al desactivarlo vuelve el test de antes.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -161,7 +161,7 @@ function rafs_aviso( $html ) {
 	if ( false === $dos ) {
 		return $html;
 	}
-	$aviso = '<a class="rafs-aviso" href="' . esc_url( home_url( '/' . RAFS_PAGINA . '/' ) ) . '"><span><strong>¿Dudas entre varias?</strong>Responde 5 preguntas y te digo cuál te encaja.</span><b>Hacer el test</b></a>';
+	$aviso = '<a class="rafs-aviso" href="' . esc_url( home_url( '/' . RAFS_PAGINA . '/' ) ) . '"><span><strong>¿Dudas entre varias?</strong>Responde 5 preguntas y te digo cuál te encaja.</span><i>Hacer el test</i></a>';
 	return substr_replace( $html, $aviso, $dos, 0 );
 }
 
@@ -187,9 +187,9 @@ add_action(
 		if ( ! $pagina && ! ( is_singular( 'post' ) && rafs_es_guia( get_post_field( 'post_name', get_queried_object_id() ) ) ) ) {
 			return;
 		}
-		wp_enqueue_style( 'raf-selector', plugins_url( 'selector.css', __FILE__ ), array(), '1.0.0' );
+		wp_enqueue_style( 'raf-selector', plugins_url( 'selector.css', __FILE__ ), array(), '1.0.1' );
 		if ( $pagina ) {
-			wp_enqueue_script( 'raf-selector', plugins_url( 'selector.js', __FILE__ ), array(), '1.0.0', true );
+			wp_enqueue_script( 'raf-selector', plugins_url( 'selector.js', __FILE__ ), array(), '1.0.1', true );
 		}
 	}
 );
