@@ -1,0 +1,35 @@
+name: Subir un reel de la cola a YouTube
+# A mano: sube ya, en público, el vídeo de una entrada de reels/cola.json (por ejemplo, uno añadido fuera del reparto diario).
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "id de la entrada en reels/cola.json"
+        required: true
+      titulo:
+        description: "Título del Short"
+        required: true
+
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Subir
+        env:
+          YOUTUBE_CLIENTE: ${{ secrets.YOUTUBE_CLIENTE }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+          ID: ${{ inputs.id }}
+          TITULO: ${{ inputs.titulo }}
+        run: |
+          mkdir -p ~/.chollesla
+          printf '%s' "$YOUTUBE_CLIENTE" > ~/.chollesla/youtube_cliente.json
+          printf '%s' "$YOUTUBE_TOKEN" > ~/.chollesla/youtube_token.json
+          python3 - <<'PY'
+          import json, os, urllib.request
+          e = next(x for x in json.load(open("reels/cola.json", encoding="utf-8")) if x["id"] == os.environ["ID"])
+          urllib.request.urlretrieve(e["video"], "/tmp/reel.mp4")
+          open("/tmp/reel.txt", "w", encoding="utf-8").write(e["facebook"])
+          PY
+          python3 youtube_api.py subir /tmp/reel.mp4 --titulo "$TITULO" --descripcion /tmp/reel.txt --privacidad public --promocion --ia

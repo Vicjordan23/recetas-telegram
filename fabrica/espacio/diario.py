@@ -27,6 +27,10 @@ REDES = {
 }
 
 
+def punto(texto):
+    return texto if texto[-1] in "?!…." else texto + "."
+
+
 def frase(rotulo):
     """«¿TIENES AIRFRYER?» -> «¿Tienes airfryer?»"""
     t = rotulo.lower()
@@ -58,7 +62,7 @@ def main():
     marca = json.loads((crear.AQUI / "marcas.json").read_text(encoding="utf-8"))[clave]
     guion, escena = crear.crear(clave, hoy, carpeta / "espacio.mp4")
     (carpeta / "espacio.json").write_text(json.dumps({
-        "fecha": str(hoy), "titulo": "%s Del espacio a %s #Shorts" % (frase(guion["rotulo"][0]), PLAZA[escena["lugar"]]),
+        "fecha": str(hoy), "titulo": "%s Del espacio a %s #Shorts" % (punto(frase(guion["rotulo"][0])), PLAZA[escena["lugar"]]),
         "textos": textos(clave, marca, guion, escena)}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
