@@ -43,7 +43,7 @@ def main():
     (AQUI / "clips").mkdir(exist_ok=True)
     salida = AQUI / "clips" / (nombre + ".mp4")
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1080x1920", "-r", str(cam.FPS), "-i", "-",
-                           "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
+                           "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
                            "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709", str(salida)], stdin=subprocess.PIPE)
     for i in range(fin + 1):
         im = cv2.imread(str((a if i < corte else b) / ("%04d.jpg" % i)))

@@ -1,12 +1,12 @@
 name: Probar reel del espacio
 
-# No publica nada: hace un reel «del espacio a la tienda» y lo deja como archivo descargable de la ejecución.
+# No publica nada: hace el reel «del espacio a la tienda» de cada web y lo deja como archivo descargable de la ejecución.
 on:
   workflow_dispatch:
     inputs:
-      marca: {description: "chollesla, recetas, voltio o brico", default: chollesla}
-      guion: {description: "número de guion", default: "0"}
+      fecha: {description: "día para el que se hace (AAAA-MM-DD)", default: ""}
   push:
+    branches: ["claude/**"]
     paths: [.github/workflows/probar-espacio.yml]
 
 permissions:
@@ -15,28 +15,24 @@ permissions:
 jobs:
   probar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        marca: [chollesla, recetas, voltio, brico]
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: fabrica
-      - name: Preparar
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install --quiet numpy scipy edge-tts imageio-ffmpeg
-          mkdir -p "$RUNNER_TEMP/node" && cd "$RUNNER_TEMP/node" && npm init -y > /dev/null && npm i --silent playwright && npx playwright install --with-deps chromium > /dev/null
       - name: Hacer el reel
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          MARCA: ${{ inputs.marca || 'chollesla' }}
-          GUION: ${{ inputs.guion || '0' }}
+          FECHA: ${{ inputs.fecha || '2026-12-23' }}
         run: |
-          export NODE_PATH="$RUNNER_TEMP/node/node_modules"
-          mkdir -p ~/.fabrica && printf '%s' "$GEMINI_API_KEY" | tr ', ' '\n\n' > ~/.fabrica/gemini.txt
-          python3 fabrica/espacio/crear.py "$MARCA" --guion "$GUION" --salida "$RUNNER_TEMP/espacio-$MARCA-$GUION.mp4"
+          bash fabrica/espacio/diario.sh ${{ matrix.marca }} "$RUNNER_TEMP/medios" "$FECHA"
+          cat "$RUNNER_TEMP/medios/espacio.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: reel
-          path: ${{ runner.temp }}/espacio-*.mp4
-# voz Gemini con pausas acortadas
-# salida de loudnorm con ffmpeg nuevo
+          name: reel-${{ matrix.marca }}
+          path: ${{ runner.temp }}/medios

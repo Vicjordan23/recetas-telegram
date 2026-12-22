@@ -1,6 +1,6 @@
 """Banda sonora original del reel (compuesta para este vídeo, sin derechos de nadie).
 
-Uso: python musica.py   -> clips/musica.flac       Necesita fluidsynth y el banco libre FluidR3 (licencia MIT); se hace una sola vez.
+Uso: python musica.py   -> clips/musica-0.flac, musica-1.flac y musica-2.flac (tres versiones, para que no suene siempre igual). Necesita fluidsynth y el banco libre FluidR3 (licencia MIT); se hace una sola vez.
 Primer tramo: tensión de cuerdas y timbales mientras se cae del espacio. Después, una marchita alocada de comedia de dibujos.
 """
 import struct
@@ -14,6 +14,18 @@ CORTE, DURA = 6.3, 15.0
 PULSO = (14.62 - CORTE) / 24          # seis compases exactos y el golpe final
 TIC = 960                             # tics por segundo (se escribe en segundos: 1 negra = 0,5 s)
 eventos = []
+# melodías en corcheas (None = silencio): saltarinas, con cromatismos de tropezón
+MELODIAS = ([72, None, 69, 72, 77, None, 74, 72,   78, None, None, 81, 78, 74, 72, None,
+             70, 74, 79, None, 78, 79, 74, 70,     72, 74, 76, 79, 82, None, 79, 76,
+             77, None, 77, 81, 79, None, 76, 73,   74, 77, 82, 86, 83, 80, 79, 76],
+            [72, 71, 72, 77, None, 81, None, 79,   78, None, 74, None, 72, 74, 78, 81,
+             82, None, 79, None, 74, 73, 74, 79,   76, None, 79, 82, 79, 76, 74, 72,
+             81, 77, None, 81, 79, 76, None, 73,   74, None, 77, None, 83, 82, 80, 76],
+            [69, 72, None, 69, 72, 77, None, 81,   74, 78, None, 74, 78, 81, None, 84,
+             82, 81, 79, 78, 79, None, 74, None,   84, 82, 79, 76, 72, None, 76, None,
+             77, 81, 84, None, 81, 79, 76, None,   82, None, 77, 74, 80, None, 79, 76])
+# (melodía, semitonos, instrumentos que la llevan)
+VERSIONES = ((0, 0, (13, 71, 72)), (1, 2, (11, 64, 72)), (2, -2, (12, 56, 74)))
 
 
 def nota(canal, n, t, d, v):
@@ -64,15 +76,16 @@ def espacio():
         nota(3, 60 + [0, 2, 4, 5, 7, 9, 11][k % 7] + 12 * (k // 7), CORTE - .62 + k * .031, .4, 92)
 
 
-def comedia():
+def comedia(melodia, tono, solistas):
+    primero = len(eventos)
     p = lambda b: CORTE + b * PULSO
-    programa(6, 13, 112, 78)          # xilófono
-    programa(7, 71, 96, 50)           # clarinete
+    programa(6, solistas[0], 112, 78)  # xilófono, vibráfono o marimba
+    programa(7, solistas[1], 96, 50)   # clarinete, saxo o trompeta
     programa(8, 58, 115)              # tuba
     programa(10, 45, 104, 84)         # pizzicato
     programa(11, 61, 96, 40)          # metales
     programa(12, 70, 92, 58)          # fagot
-    programa(13, 72, 92, 88)          # flautín
+    programa(13, solistas[2], 92, 88)  # flautín o flauta dulce
     #        fa          re7            sol m          do7          fa · la7      re m · fa7    si b · si dis  do7
     acordes = {0: (41, (57, 60, 65)), 4: (38, (57, 60, 66)), 8: (43, (58, 62, 67)), 12: (36, (58, 60, 64)),
                16: (41, (57, 60, 65)), 18: (45, (57, 61, 67)), 20: (46, (58, 62, 65)), 22: (47, (59, 62, 68)), 23: (36, (58, 60, 64))}
@@ -83,10 +96,7 @@ def comedia():
         nota(8, baja, p(b), PULSO * .55, 104)
         for n in ac[1]:
             nota(10, n, p(b + .5), PULSO * .3, 92)
-    # melodía en corcheas (None = silencio): saltarina, con cromatismos de tropezón
-    m = [72, None, 69, 72, 77, None, 74, 72,   78, None, None, 81, 78, 74, 72, None,
-         70, 74, 79, None, 78, 79, 74, 70,     72, 74, 76, 79, 82, None, 79, 76,
-         77, None, 77, 81, 79, None, 76, 73,   74, 77, 82, 86, 83, 80, 79, 76]
+    m = MELODIAS[melodia]
     for i, n in enumerate(m):
         if n:
             nota(6, n + 12, p(i / 2), PULSO * .3, 104)
@@ -114,6 +124,10 @@ def comedia():
             nota(c, n, f, .30, 120)
     for n in (36, 49, 38):
         nota(9, n, f, .3, 120)
+    for i in range(primero, len(eventos)):  # todo el arreglo se sube o se baja, menos la batería (canal 9)
+        t, orden, d = eventos[i]
+        if d[0] >> 4 in (8, 9) and d[0] & 15 != 9:
+            eventos[i] = (t, orden, bytes((d[0], d[1] + tono, d[2])))
 
 
 def midi(ruta):
@@ -128,15 +142,18 @@ def midi(ruta):
 
 
 def main():
-    espacio()
-    comedia()
-    with tempfile.TemporaryDirectory() as d:
-        midi(Path(d) / "m.mid")
-        subprocess.run(["fluidsynth", "-ni", "-q", "-g", "0.6", "-r", "48000", "-F", str(Path(d) / "m.wav"), BANCO, str(Path(d) / "m.mid")], check=True)
-        (AQUI / "clips").mkdir(exist_ok=True)
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(Path(d) / "m.wav"), "-t", str(DURA), "-af",
-                        "alimiter=limit=0.9,afade=t=out:st=14.8:d=0.2", "-c:a", "flac", str(AQUI / "clips" / "musica.flac")], check=True)
-    print("listo: clips/musica.flac")
+    (AQUI / "clips").mkdir(exist_ok=True)
+    for i, version in enumerate(VERSIONES):
+        eventos.clear()
+        espacio()
+        comedia(*version)
+        salida = AQUI / "clips" / ("musica-%d.flac" % i)
+        with tempfile.TemporaryDirectory() as d:
+            midi(Path(d) / "m.mid")
+            subprocess.run(["fluidsynth", "-ni", "-q", "-g", "0.6", "-r", "48000", "-F", str(Path(d) / "m.wav"), BANCO, str(Path(d) / "m.mid")], check=True)
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(Path(d) / "m.wav"), "-t", str(DURA), "-af",
+                            "alimiter=limit=0.9,afade=t=out:st=14.8:d=0.2", "-c:a", "flac", str(salida)], check=True)
+        print("listo:", salida.name)
 
 
 if __name__ == "__main__":

@@ -1,16 +1,91 @@
 {
-  "cadaques": {
-    "lat": 42.2886,
-    "lon": 3.2779,
-    "utm": [
-      522910.7,
-      4681857.3,
-      25831
-    ],
-    "rumbo": -14,
-    "fachada": [
-      116,
-      60
-    ]
-  }
+ "cadaques": {
+  "lat": 42.2886,
+  "lon": 3.2779,
+  "utm": [
+   522910.7,
+   4681857.3,
+   25831
+  ],
+  "rumbo": -14,
+  "fachada": [
+   116,
+   60
+  ],
+  "costa": true
+ },
+ "madrid-mayor": {
+  "lat": 40.415441,
+  "lon": -3.70741,
+  "utm": [
+   439983,
+   4474109,
+   25830
+  ],
+  "rumbo": -3,
+  "fachada": [
+   -5,
+   48
+  ],
+  "saturacion": 1.22,
+  "fachadas": "madrid",
+  "distancia": 30,
+  "radio_rojo": 82,
+  "espana": [
+   40.1,
+   -3.7
+  ]
+ },
+ "madrid-sol": {
+  "lat": 40.416961,
+  "lon": -3.703395,
+  "utm": [
+   440325,
+   4474275,
+   25830
+  ],
+  "rumbo": 3,
+  "fachada": [
+   18,
+   27
+  ],
+  "saturacion": 1.22,
+  "fachadas": "madrid",
+  "distancia": 30,
+  "espana": [
+   40.1,
+   -3.7
+  ],
+  "salida": [
+   -12,
+   62
+  ],
+  "ladeo": 20
+ },
+ "madrid-santaana": {
+  "lat": 40.414697,
+  "lon": -3.700896,
+  "utm": [
+   440535,
+   4474022,
+   25830
+  ],
+  "rumbo": -10,
+  "fachada": [
+   4,
+   35
+  ],
+  "saturacion": 1.22,
+  "fachadas": "madrid",
+  "distancia": 30,
+  "espana": [
+   40.1,
+   -3.7
+  ],
+  "salida": [
+   -52,
+   8
+  ],
+  "ladeo": -14
+ }
 }

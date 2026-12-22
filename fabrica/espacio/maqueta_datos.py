@@ -32,7 +32,8 @@ def main():
     n, medio = 241, 1200
     eje = np.linspace(-medio, medio, n)
     gx, gy = np.meshgrid(eje, eje)
-    terreno = mira("terreno", gx, gy)
+    cero = 0.0 if p.get("costa") else float(mira("terreno", [0], [0])[0, 0])   # tierra adentro, la cota 0 es la de la plaza
+    terreno = mira("terreno", gx, gy) - cero
 
     gml = (d / "edificios.gml").read_text(encoding="utf-8", errors="replace")
     casas, mascara = [], np.zeros((1700, 1700), np.uint8)
@@ -54,8 +55,8 @@ def main():
         c = v.mean(axis=0)
         dentro = c + (v - c) * 0.6
         medido = float(np.median(mira("casas", dentro[:, 0], dentro[:, 1])))
-        alto = medido if 2.6 < medido < 22 else int(plantas.group(1)) * 3.0
-        suelo = mira("terreno", v[:, 0], v[:, 1])[0]
+        alto = medido if 2.6 < medido < 60 else int(plantas.group(1)) * 3.0
+        suelo = mira("terreno", v[:, 0], v[:, 1])[0] - cero
         casas.append({"v": [[round(float(a), 2), round(float(b), 2)] for a, b in v], "h": round(max(3.0, alto), 1),
                       "s": round(float(suelo.min()), 1), "t": round(float(np.median(suelo)), 1)})
         cv2.fillPoly(mascara, [np.round((v + 850)).astype(np.int32)], 255)
@@ -69,16 +70,16 @@ def main():
     az = np.random.default_rng(3)
     arboles = []
     for x, y, h in zip(ax[pico], ay[pico], alto[pico]):
-        if mascara[int(y + 850), int(x + 850)] or float(mira("terreno", [x], [y])[0, 0]) < 0.3:
+        if mascara[int(y + 850), int(x + 850)] or (p.get("costa") and float(mira("terreno", [x], [y])[0, 0]) < 0.3):
             continue
         arboles.append([round(float(x + az.uniform(-1, 1)), 1), round(float(y + az.uniform(-1, 1)), 1),
-                        round(float(mira("terreno", [x], [y])[0, 0]), 1), round(float(h), 1)])
+                        round(float(mira("terreno", [x], [y])[0, 0]) - cero, 1), round(float(h), 1)])
     # mar: azul oscuro en la foto y cota cero
     for m in (400, 1600):
         s = cv2.resize(cv2.imread(str(d / f"suelo-{m}.jpg")), (1024, 1024), interpolation=cv2.INTER_AREA).astype(np.float32)
         eje = (np.arange(1024) + 0.5) / 1024 * 2 * m - m
         cota = mira("terreno", *np.meshgrid(eje, -eje))
-        mar = ((s[..., 0] > s[..., 2] + 4) & (s.max(axis=2) < 150) & (cota < 1.0)) | (s.min(axis=2) > 252)
+        mar = ((s[..., 0] > s[..., 2] + 4) & (s.max(axis=2) < 150) & (cota < 1.0)) | ((s.min(axis=2) > 252) & (cota < 1.0))
         mar = cv2.morphologyEx(mar.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9)))
         num, et, st, _ = cv2.connectedComponentsWithStats(mar)
         for i in range(1, num):

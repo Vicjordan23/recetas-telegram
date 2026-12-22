@@ -16,7 +16,7 @@ def suave(u):
 
 # (segundo, altura en metros): globo, caída, un respiro para reconocer España y picado hasta el pueblo
 CLAVES = [(0.0, 1.95e7), (0.6, 1.80e7), (1.75, 3.6e6), (2.45, 1.75e6), (T_MAQUETA, 900.0), (T_MAQUETA + 0.6, 170.0)]
-ESPANA = (39.9, -3.4)
+ESPANA = (39.9, -3.4)     # lo que queda en el centro al pasar por España, si el sitio no dice otra cosa
 
 
 def _pendientes():
@@ -40,16 +40,18 @@ def altura(t):
     return math.exp(y)
 
 
-def giro(t, rumbo):
+def giro(t, rumbo, ladeo=-24):
     """Rumbo (grados) de lo que queda arriba en la imagen: España se ve con el norte arriba y se acaba mirando a la fachada."""
-    return -24 * (1 - suave(t / 1.9)) + rumbo * suave((t - 2.3) / (T_MAQUETA - 2.3))
+    return ladeo * (1 - suave(t / 1.9)) + rumbo * suave((t - 2.3) / (T_MAQUETA - 2.3))
 
 
-def centro(t, lat, lon):
-    """Punto de la Tierra que queda en el centro: gira desde el Atlántico, pasa por España y termina en el pueblo."""
+def centro(t, p):
+    """Punto de la Tierra que queda en el centro: gira desde donde diga p["salida"] (el Atlántico), pasa por España y termina en el pueblo."""
     f = 1 - suave(t / 1.9)
     g = suave((math.log(altura(t)) - math.log(2.5e5)) / (math.log(2.2e6) - math.log(2.5e5)))
-    return lat + (ESPANA[0] - lat) * g - 20 * f, lon + (ESPANA[1] - lon) * g - 58 * f
+    lat, lon, esp = p["lat"], p["lon"], p.get("espana", ESPANA)
+    dlat, dlon = p.get("salida", (-20, -58))
+    return lat + (esp[0] - lat) * g + dlat * f, lon + (esp[1] - lon) * g + dlon * f
 
 
 def maqueta(t, p):

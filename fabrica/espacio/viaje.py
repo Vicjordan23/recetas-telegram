@@ -43,6 +43,11 @@ def tono(im):
     return f * (1 - mar) + (0.18 * f + 0.82 * MAR) * mar
 
 
+def saturar(im, k):
+    gris = im @ np.float32([0.114, 0.587, 0.299])
+    return np.clip(gris[..., None] + (im - gris[..., None]) * k + (k - 1) * np.float32([-22, 4, 26]), 0, 255)
+
+
 class Capas:
     def __init__(self, nombre, p):
         g, d = AQUI / "datos" / "globo", AQUI / "datos" / nombre
@@ -61,7 +66,9 @@ class Capas:
         previa = None
         for tipo, m in [("satelite", m) for m in SATELITE] + [("aerea", m) for m in AEREA]:
             crudo = leer(d / f"{tipo}-{m}.jpg")
-            im = tono(crudo) if m > 1000 else crudo.astype(np.float32)
+            im = tono(crudo) if tipo == "satelite" or (m > 1000 and p.get("costa")) else crudo.astype(np.float32)
+            if tipo == "aerea":
+                im = saturar(im, p.get("saturacion", 1.0))
             valido = np.ones(im.shape[:2], np.float32)
             if tipo == "aerea":
                 valido = 1 - cv2.dilate((crudo.min(axis=2) > 252).astype(np.uint8), np.ones((3, 3)))
@@ -71,7 +78,7 @@ class Capas:
             eje = np.abs(np.linspace(-1, 1, im.shape[1], dtype=np.float32))
             lejos = np.maximum(eje[None], eje[:, None])
             peso = paso(1 - lejos, 0.01, 0.24) * valido
-            if tipo == "aerea" and m > 2500:   # el mar se queda con el azul del satélite (la foto aérea lo trae a trozos)
+            if tipo == "aerea" and m > 2500 and p.get("costa"):   # el mar se queda con el azul del satélite (la foto aérea lo trae a trozos)
                 f = crudo.astype(np.float32)
                 peso *= 1 - cv2.GaussianBlur(paso(f[..., 0] - 1.12 * f[..., 1:].max(axis=2), 0, 8), (0, 0), 3)
             # en el borde, cada foto toma el color de la más lejana; hacia el centro recupera el suyo
@@ -147,8 +154,8 @@ def preparar(nombre):
 def fotograma(t):
     p, c = C["p"], C["capas"]
     h = cam.altura(t)
-    lat0, lon0 = (math.radians(q) for q in cam.centro(t, p["lat"], p["lon"]))
-    g = math.radians(cam.giro(t, p["rumbo"]))
+    lat0, lon0 = (math.radians(q) for q in cam.centro(t, p))
+    g = math.radians(cam.giro(t, p["rumbo"], p.get("ladeo", -24)))
     # rayo de cada píxel (cámara mirando al suelo), girado al rumbo: este, norte, abajo
     e = C["u"] * math.cos(g) + C["v"] * math.sin(g)
     n = -C["u"] * math.sin(g) + C["v"] * math.cos(g)
@@ -245,7 +252,7 @@ def fotograma(t):
 def estela(im, t):
     """Desenfoque de movimiento: la imagen, vista un poco más cerca y girada, a lo largo del obturador."""
     z = cam.altura(t) / cam.altura(t + 0.4 / cam.FPS)
-    a = -(cam.giro(t + 0.4 / cam.FPS, 0) - cam.giro(t, 0))
+    a = -(cam.giro(t + 0.4 / cam.FPS, 0, C["p"].get("ladeo", -24)) - cam.giro(t, 0, C["p"].get("ladeo", -24)))
     if z < 1.01:
         return im
     n = 14

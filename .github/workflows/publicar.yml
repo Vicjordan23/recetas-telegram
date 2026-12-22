@@ -88,6 +88,8 @@ jobs:
             printf '%s' "$YOUTUBE_CLIENTE" > ~/.chollesla/youtube_cliente.json
             printf '%s' "$YOUTUBE_TOKEN" > ~/.chollesla/youtube_token.json
           fi
+          # el reel de la web («del espacio a la tienda»); si falla, salen los 3 de producto
+          bash fabrica/espacio/diario.sh recetas "$RUNNER_TEMP/extra" || echo "::warning::Hoy no hay reel del espacio"
           python3 reels_dia.py --sitio recetas --tanda extra --medios "$RUNNER_TEMP/extra"
           # se AÑADEN a la rama «medios» (no se reescribe: ahí siguen los 6 de la mañana)
           URL="$(git remote get-url origin)"

@@ -1,9 +1,9 @@
 """Hace el reel de 15 s de una marca: del espacio a su tienda.
 
-Uso: python crear.py <chollesla|recetas|voltio|brico> [--guion N] [--voz auto|gemini|edge] [--salida video.mp4]
+Uso: python crear.py <chollesla|recetas|voltio|brico> [--fecha AAAA-MM-DD] [--voz auto|gemini|edge] [--salida video.mp4] [--escena '{"ambiente": "noche"}']
 
-El viaje realista (clips/<pueblo>.mp4) y la música (clips/musica.flac) ya están hechos: cada día solo se generan
-la voz, los subtítulos y el dibujo de la tienda. Sin --guion, el guion rota con la fecha."""
+El viaje realista (clips/madrid-*.mp4) y la música (clips/musica-*.flac) ya están hechos: cada día solo se generan la voz,
+los subtítulos y el dibujo de la tienda. guiones.py decide, según la fecha y la marca, qué plaza, luz, sorpresa, gente y textos tocan."""
 import argparse
 import datetime
 import json
@@ -16,6 +16,7 @@ import numpy as np
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent / "motor"))
+import guiones  # noqa: E402
 import voz as motor_voz  # noqa: E402
 
 SR, FPS, DURA, CORTE = 48000, 30, 15.0, 6.3
@@ -144,7 +145,7 @@ def crear_voz(marca, guion, proveedor, tmp):
         except motor_voz.ErrorVoz as e:
             print("  voz %s no disponible: %s" % (nombre, e))
     else:
-        sys.exit("No se ha podido generar la voz")
+        raise RuntimeError("no se ha podido generar la voz")
     pista, lineas = np.zeros(N), []
     for ((ini, _), nums), k in zip(VENTANAS, ritmos):
         t = ini
@@ -179,10 +180,10 @@ def agrupar(lineas):
     return [{"t0": q[0]["t"], "t1": q[-1]["f"], "palabras": [{"t": p["t"], "w": p["w"]} for p in q]} for q in sale]
 
 
-def mezclar(voz, t_telegram, destino, tmp):
+def mezclar(voz, t_telegram, musica, destino, tmp):
     nivel = np.sqrt(np.mean(voz[np.abs(voz) > .01] ** 2))
     voz = np.tanh(voz / nivel * .17 * 1.2) / 1.2
-    mus = leer(AQUI / "clips" / "musica.flac")[:N]
+    mus = leer(AQUI / "clips" / ("musica-%d.flac" % musica))[:N]
     mus = np.vstack([mus, np.zeros((N - len(mus), 2))])
     env = np.convolve(np.abs(voz), np.ones(4800) / 4800, "same")      # la música se aparta cuando hay voz
     aparta = 1 - .52 * np.clip(np.convolve(np.clip(env / .05, 0, 1), np.ones(7200) / 7200, "same"), 0, 1)
@@ -198,36 +199,45 @@ def mezclar(voz, t_telegram, destino, tmp):
        "measured_thresh=%(input_thresh)s:offset=%(target_offset)s" % d, "-ar", SR, destino)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("marca")
-    ap.add_argument("--guion", type=int)
-    ap.add_argument("--voz", default="auto")
-    ap.add_argument("--salida")
-    a = ap.parse_args()
-    marca = json.loads((AQUI / "marcas.json").read_text(encoding="utf-8"))[a.marca]
-    guiones = marca.pop("guiones")
-    num = a.guion if a.guion is not None else datetime.date.today().toordinal() % len(guiones)
-    guion, salida = guiones[num], Path(a.salida or "espacio-%s-%d.mp4" % (a.marca, num))
+def crear(clave, fecha, salida, proveedor="auto", cambios=None):
+    """Genera el vídeo de esa marca y ese día. -> guion y escena usados (para los textos de las redes)."""
+    marca = json.loads((AQUI / "marcas.json").read_text(encoding="utf-8"))[clave]
+    guion, escena = guiones.del_dia(clave, marca, fecha)
+    escena.update(cambios or {})
+    print(clave, fecha, escena, guion["rotulo"][0])
+    for lista in ("viajes", "tiendas", "cierres"):
+        marca.pop(lista)
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d)
         for s in ("real", "sale"):
             (tmp / s).mkdir()
-        voz, lineas = crear_voz(marca, guion, a.voz, tmp)
+        voz, lineas = crear_voz(marca, guion, proveedor, tmp)
         t_tel = next((p["t"] for q in lineas[1:] for p in q if "telegram" in p["w"].lower()), None)
-        mezclar(voz, t_tel, tmp / "audio.wav", tmp)
+        mezclar(voz, t_tel, escena["musica"], tmp / "audio.wav", tmp)
         ultimo = int((CORTE + .5) * FPS)
-        ff("-i", AQUI / "clips" / (marca["pueblo"] + ".mp4"), "-frames:v", ultimo + 1, "-start_number", 0, "-q:v", 2, tmp / "real" / "%04d.jpg")
-        datos = {"marca": marca, "fps": FPS, "corte": CORTE, "ultimo_real": ultimo, "fotogramas": int(DURA * FPS), "t_telegram": t_tel, "grupos": agrupar(lineas),
+        ff("-i", AQUI / "clips" / ("madrid-%s.mp4" % escena["lugar"]), "-frames:v", ultimo + 1, "-start_number", 0, "-q:v", 2, tmp / "real" / "%04d.jpg")
+        datos = {"marca": marca, "escena": escena, "fps": FPS, "corte": CORTE, "ultimo_real": ultimo, "fotogramas": int(DURA * FPS), "t_telegram": t_tel, "grupos": agrupar(lineas),
                  "rotulo": {"hasta": 2.3, "lineas": [{"t": guion["rotulo"][0], "tam": 112}, {"t": guion["rotulo"][1], "tam": 66, "fondo": marca["toldo"]}]}}
         (tmp / "datos.json").write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
         procs = [subprocess.Popen(["node", str(AQUI / "reel.js"), str(tmp / "datos.json"), str(tmp / "real"), str(tmp / "sale"), str(k), "3"]) for k in range(3)]
         if any([q.wait() for q in procs]):
-            sys.exit("El dibujo ha fallado")
+            raise RuntimeError("el dibujo ha fallado")
         ff("-framerate", FPS, "-i", tmp / "sale" / "%04d.jpg", "-i", tmp / "audio.wav", "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p",
            "-c:v", "libx264", "-preset", "medium", "-crf", 18, "-maxrate", "14M", "-bufsize", "20M", "-profile:v", "high", "-colorspace", "bt709", "-color_primaries", "bt709",
            "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-t", DURA, "-movflags", "+faststart", salida)
-    print("listo:", salida, round(salida.stat().st_size / 1e6, 1), "MB")
+    print("listo:", salida, round(Path(salida).stat().st_size / 1e6, 1), "MB")
+    return guion, escena
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("marca", choices=guiones.MARCAS)
+    ap.add_argument("--fecha", type=datetime.date.fromisoformat, default=datetime.date.today())
+    ap.add_argument("--voz", default="auto")
+    ap.add_argument("--salida")
+    ap.add_argument("--escena", type=json.loads)
+    a = ap.parse_args()
+    crear(a.marca, a.fecha, a.salida or "espacio-%s-%s.mp4" % (a.marca, a.fecha), a.voz, a.escena)
 
 
 if __name__ == "__main__":
