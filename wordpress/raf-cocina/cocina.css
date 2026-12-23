@@ -1,0 +1,90 @@
+.rafk-caja{box-sizing:border-box;max-width:820px;margin:22px auto;padding:18px;border:1px solid #e3cfa8;border-radius:16px;background:#fff8ea;color:#2b2118;font-size:16px;line-height:1.5;text-align:left}
+.rafk-caja strong{display:block;font-size:20px;line-height:1.25}
+.rafk-caja p{margin:4px 0 0!important;font-size:16px;line-height:1.5}
+.rafk-caja small{color:#6b5a48;font-size:13px}
+.rafk-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.rafk-caja dl{margin:14px 0 0;padding:0}
+.rafk-caja dl>div{display:grid;grid-template-columns:112px 1fr;gap:4px 12px;padding:10px 0;border-top:1px solid #eadbbd}
+.rafk-caja dt{margin:0;color:#6b5a48;font-weight:600}
+.rafk-caja dd{margin:0}
+.rafk-caja dd small{display:block;margin-top:6px}
+.rafk-acc{display:inline-block;margin:0 6px 6px 0;padding:8px 12px;border:1px solid #b5451b;border-radius:10px;background:#fff;color:#a33c15!important;font-weight:600;text-decoration:none!important}
+.rafk-bots{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.rafk-centro{justify-content:center;margin:0 0 26px}
+button.rafk-b{min-height:48px;padding:10px 20px;border:2px solid #b5451b;border-radius:12px;background:#b5451b;color:#fff;font-weight:600;font-size:17px;line-height:1.2;font-family:inherit;cursor:pointer}
+button.rafk-b:hover,button.rafk-b:focus{background:#94360f;border-color:#94360f;color:#fff}
+button.rafk-b2{background:#fff;color:#a33c15}
+button.rafk-b2:hover,button.rafk-b2:focus{background:#fdeee6;color:#94360f}
+button.rafk-cambiar,button.rafk-olvidar{padding:6px 2px;border:0;background:none;color:#a33c15;font-weight:600;font-size:15px;line-height:1.2;font-family:inherit;text-decoration:underline;cursor:pointer}
+button.rafk-cambiar:hover,button.rafk-olvidar:hover,button.rafk-cambiar:focus,button.rafk-olvidar:focus{background:none;color:#6d2508}
+.rafk-caja p.rafk-pie,.rafk-pie{margin:10px 0 0!important;color:#6b5a48;font-size:13px}
+.rafk-medida{display:block;margin-top:4px;color:#1d6b3a;font-size:12px;font-weight:700}
+.rafk-medida.rafk-no{color:#a33c15}
+.rafk-rac{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;margin:0 0 14px;font-size:17px;color:#2b2118}
+.rafk-rac b{min-width:92px;text-align:center}
+.rafk-rac button,.rafk-votar button:not(.rafk-b){width:46px;height:46px;padding:0;border:1px solid #d4a574;border-radius:50%;background:#fff;color:#a33c15;font-size:24px;line-height:1;cursor:pointer}
+.rafk-rac button:hover,.rafk-rac button:focus,.rafk-votar button:not(.rafk-b):hover,.rafk-votar button:not(.rafk-b):focus{background:#fdeee6;color:#94360f}
+.rafk-rac-nota{margin:0 0 14px!important;color:#6b5a48;font-size:15px;text-align:center}
+.rafk-votar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.rafk-votar input{width:76px;height:46px;box-sizing:border-box;border:1px solid #d4a574;border-radius:10px;background:#fff;color:#2b2118;font-size:20px;text-align:center}
+
+.rafk-dlg{box-sizing:border-box;width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:18px;background:#fffdf8;color:#2b2118;font-size:16px;line-height:1.5;overflow:hidden}
+.rafk-dlg[open]{display:flex;flex-direction:column}
+.rafk-dlg::backdrop{background:rgba(30,20,12,.6)}
+.rafk-dlg [hidden]{display:none}
+.rafk-dlg-cab{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-bottom:1px solid #eadbbd}
+.rafk-dlg-cab strong{flex:1;min-width:0;overflow:hidden;font-size:17px;text-overflow:ellipsis;white-space:nowrap}
+button.rafk-x{flex:none;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:none;color:#2b2118;font-size:30px;line-height:1;cursor:pointer}
+button.rafk-x:hover,button.rafk-x:focus{background:#f3e6cc;color:#2b2118}
+.rafk-dlg-c{flex:1;min-height:0;padding:18px;overflow-y:auto;overscroll-behavior:contain}
+.rafk-lab{display:block;margin:0 0 6px;font-weight:600}
+.rafk-dlg input[type=search]{width:100%;height:50px;box-sizing:border-box;padding:0 14px;border:1px solid #c79a63;border-radius:12px;background:#fff;color:#2b2118;font-size:17px}
+.rafk-dlg input[type=range]{width:100%;height:34px;margin:0 0 12px;accent-color:#b5451b}
+.rafk-lista{max-height:38vh;margin:8px 0 14px;overflow-y:auto}
+.rafk-lista button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 4px;border:0;border-bottom:1px solid #eadbbd;border-radius:0;background:none;color:#2b2118;font-weight:400;font-size:16px;line-height:1.3;font-family:inherit;text-align:left;cursor:pointer}
+.rafk-lista button:hover,.rafk-lista button:focus{background:#fdeee6;color:#2b2118}
+.rafk-lista small{flex:none;max-width:45%;color:#6b5a48;font-size:13px;text-align:right}
+.rafk-otra summary{padding:10px 0;color:#a33c15;font-weight:600;cursor:pointer}
+.rafk-tipos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 16px}
+.rafk-tipos button,.rafk-poner button{min-height:50px;padding:8px 12px;border:1px solid #d4a574;border-radius:12px;background:#fff;color:#2b2118;font-weight:400;font-size:16px;line-height:1.25;font-family:inherit;cursor:pointer}
+.rafk-tipos button:hover,.rafk-tipos button:focus{background:#fdeee6;color:#2b2118}
+.rafk-tipos button[aria-pressed=true]{border:2px solid #b5451b;background:#fdeee6;font-weight:700}
+
+.rafk-quieto{overflow:hidden}
+.rafk-cocina{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}
+.rafk-luz{flex:none;padding:3px 10px;border-radius:99px;background:#e4f2e6;color:#1d6b3a;font-size:12px;font-weight:600}
+.rafk-cocina .rafk-dlg-c>*{max-width:680px;margin-right:auto;margin-left:auto}
+.rafk-cocina img{display:block;width:100%;height:min(28vh,340px);margin-bottom:18px;border-radius:16px;object-fit:cover}
+.rafk-cocina h2{margin:0 auto 12px;color:#2b2118;font-size:28px;line-height:1.2;font-weight:700;text-align:left}
+.rafk-cocina .rafk-dlg-c p{margin:0 auto 14px;font-size:21px;line-height:1.5}
+.rafk-cocina .rafk-dlg-c p.rafk-pista{padding:12px 14px;border-radius:12px;background:#fbeccb;font-size:17px}
+.rafk-cocina .rafk-rac{justify-content:flex-start;margin-bottom:16px}
+.rafk-ing{margin:0 auto;padding:0;list-style:none}
+.rafk-ing li{margin:0;border-bottom:1px solid #eadbbd}
+.rafk-ing label{display:flex;align-items:center;gap:14px;min-height:52px;font-size:19px;line-height:1.35;cursor:pointer}
+.rafk-ing input{flex:none;width:24px;height:24px;margin:0;accent-color:#1d6b3a}
+.rafk-ing input:checked+span{color:#7d6d5b;text-decoration:line-through}
+.rafk-poner{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.rafk-poner button{min-height:58px;padding:8px 20px;border:2px solid #b5451b;color:#a33c15;font-size:20px;font-weight:700}
+.rafk-poner button:hover,.rafk-poner button:focus{background:#fdeee6;color:#94360f}
+.rafk-poner small{display:block;font-size:13px;font-weight:400}
+.rafk-relojes{max-height:30vh;overflow-y:auto;background:#2b2118;color:#fff}
+.rafk-reloj{display:flex;align-items:center;gap:8px;max-width:716px;margin:0 auto;padding:8px 14px}
+.rafk-reloj span{flex:1;min-width:0;overflow:hidden;font-size:15px;text-overflow:ellipsis;white-space:nowrap}
+.rafk-reloj b{font-size:26px;font-variant-numeric:tabular-nums}
+.rafk-reloj button{width:44px;height:44px;padding:0;border:1px solid #8d7a67;border-radius:50%;background:none;color:#fff;font-size:15px;cursor:pointer}
+.rafk-reloj button:hover,.rafk-reloj button:focus{background:#4a3a2c;color:#fff}
+.rafk-reloj.rafk-ya b{color:#ffd166}
+.rafk-nav{display:grid;grid-template-columns:1fr auto 1.4fr;align-items:center;gap:12px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eadbbd}
+.rafk-nav button{min-height:56px;padding:8px;border:2px solid #b5451b;border-radius:14px;background:#b5451b;color:#fff;font-weight:700;font-size:18px;line-height:1.2;font-family:inherit;cursor:pointer}
+.rafk-nav button:hover,.rafk-nav button:focus{background:#94360f;color:#fff}
+.rafk-nav .rafk-ant{background:#fff;color:#a33c15}
+.rafk-nav .rafk-ant:hover,.rafk-nav .rafk-ant:focus{background:#fdeee6;color:#94360f}
+.rafk-nav button:disabled{visibility:hidden}
+.rafk-cuenta{color:#6b5a48;font-size:15px;text-align:center}
+.rafk-dlg button:focus-visible,.rafk-caja button:focus-visible,.rafk-rac button:focus-visible{outline:3px solid #1c5fb8;outline-offset:2px}
+button.rafk-pildora{position:fixed;left:12px;bottom:84px;z-index:99995;padding:12px 18px;border:0;border-radius:99px;background:#2b2118;color:#fff;font-weight:700;font-size:18px;line-height:1;font-family:inherit;font-variant-numeric:tabular-nums;cursor:pointer}
+button.rafk-pildora[hidden]{display:none}
+button.rafk-pildora.rafk-ya{background:#b5451b}
+@media (max-width:520px){.rafk-caja{margin:16px 10px;padding:16px}.rafk-caja dl>div{grid-template-columns:1fr}}
+@media print{.rafk-caja,.rafk-bots,.rafk-rac,.rafk-pildora{display:none}}
