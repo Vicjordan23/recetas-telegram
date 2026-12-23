@@ -1,4 +1,5 @@
-# Ejecuciones de «Fotos de recetas con IA», una por línea; «-foto» deja esa foto fuera. Cambiar este archivo publica lo que falte.
+# Ejecuciones de «Fotos de recetas con IA», una por línea; «-foto» deja esa foto fuera y «foto=otra» usa otra en su lugar.
+# Cambiar este archivo publica lo que falte.
 51310073520
--magdalenas-sin-huevo-freidora-de-aire
--tortilla-de-patatas-vegana-freidora-de-aire
+51330934735
+tortilla-de-patatas-vegana-freidora-de-aire=tortilla-de-patatas-vegana-paso-4
