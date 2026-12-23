@@ -1,0 +1,53 @@
+/* Estilo de la web: granate, filete dorado, Fraunces y Nunito. */
+.rafnu{margin:28px 0;border:2px solid #7c1d14;border-radius:16px;overflow:hidden;background:#fff;font-family:Nunito,sans-serif}
+.rafnu h2{display:flex!important;align-items:center;gap:10px;margin:0!important;padding:12px 16px!important;background:#7c1d14!important;border:0!important;border-bottom:4px solid #d9a441!important;color:#fff!important;font:700 20px/1.25 Fraunces,serif!important}
+#nutricion.rafnu h2{color:#fff!important} /* el tema fuerza el color de los títulos */
+.rafnu h2 span{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;font-size:18px}
+.rafnu h2::before,.rafnu h2::after{content:none!important}
+.rafnu-cuerpo{padding:16px}
+.rafnu ul{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0!important;padding:0!important;list-style:none!important}
+.rafnu li{margin:0!important;padding:12px 6px!important;border:1px solid #ecd2cd;border-radius:12px;background:#fbf1f0;text-align:center;list-style:none!important}
+.rafnu li::before,.rafnu li::marker{content:none!important}
+.rafnu li strong{display:block;color:#7c1d14!important;font:700 22px/1.15 Fraunces,serif}
+.rafnu li span{font-size:14px;color:#4a2b26}
+.rafnu .rafnu-kcal{background:#7c1d14;border-color:#7c1d14}
+.rafnu.rafnu .rafnu-kcal strong,.rafnu.rafnu .rafnu-kcal span{color:#fff!important}
+.rafnu-mas{margin:14px 0 0!important;font-size:15px}
+.rafnu-mas a{display:inline-block;margin:4px 6px 0 0;padding:6px 12px;border:1px solid #7c1d14;border-radius:999px;color:#7c1d14!important;font-weight:700;text-decoration:none!important}
+.rafnu-nota{margin:12px 0 0!important;font-size:13.5px!important;line-height:1.5;color:#5b3b35}
+
+.rafnu-menu{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.rafnu-menu a,.rafnu-menu span{padding:9px 16px;border:2px solid #7c1d14;border-radius:999px;color:#7c1d14!important;font-weight:700;text-decoration:none!important}
+.rafnu-menu span{background:#7c1d14;color:#fff!important}
+.rafnu-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:14px 0 26px!important;padding:0!important;list-style:none!important}
+.rafnu-lista li{margin:0!important;padding:0!important;list-style:none!important}
+.rafnu-lista li::before{content:none!important}
+.rafnu-lista a{display:block;height:100%;border:1px solid #ecd2cd;border-radius:14px;overflow:hidden;background:#fff;color:#2b1512!important;text-decoration:none!important}
+.rafnu-lista a:hover,.rafnu-lista a:focus-visible{border-color:#7c1d14}
+.rafnu-lista img{display:block;width:100%!important;height:auto!important;aspect-ratio:3/2;object-fit:cover;margin:0!important;border-radius:0!important}
+.rafnu-lista strong{display:block;padding:10px 12px 2px;font:700 17px/1.25 Fraunces,serif}
+.rafnu-lista span{display:block;padding:0 12px 12px;font-size:14px;color:#5b3b35}
+.rafnu-lista b{color:#7c1d14}
+
+article h2:has(+.rafnu-lista){margin:26px 0 0!important;color:#7c1d14!important;font:700 26px/1.2 Fraunces,serif!important}
+
+/* Menú semanal con los colores de la web. */
+.page .mn .mn-ctl{background:#fbf1f0;border-color:#7c1d14;box-shadow:none;border-radius:16px}
+.page .mn .mn-ctl select{border-color:#7c1d14}
+.page .mn .mn-btn{border-color:#7c1d14;background:#7c1d14;border-radius:999px}
+.page .mn .mn-btn.alt{background:#fff;color:#7c1d14}
+.page .mn .mn-day{border:1px solid #ecd2cd;border-top:4px solid #7c1d14;border-radius:14px}
+.page .mn .mn-day small{color:#7c1d14;font-family:Nunito,sans-serif;font-weight:700}
+.page .mn .mn-day button{border-color:#7c1d14;border-radius:999px;background:#fff;color:#7c1d14}
+.page .mn .mn-day .rafnu-dia{opacity:1;color:#7c1d14}
+.page .mn .mn-list fieldset{border:1px solid #ecd2cd;border-radius:14px}
+.page .mn .mn-msg{border-color:#7c1d14}
+
+@media (max-width:768px){
+	.rafnu{margin-inline:10px}
+}
+@media (max-width:480px){
+	.rafnu ul{grid-template-columns:1fr 1fr}
+	.rafnu-lista{grid-template-columns:1fr 1fr;gap:10px}
+	.rafnu-lista strong{font-size:15px}
+}
