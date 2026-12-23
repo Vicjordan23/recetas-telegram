@@ -5,11 +5,8 @@ on:
   workflow_dispatch:
     inputs:
       ejecuciones:
-        description: "Números de las ejecuciones de fotos, separados por espacios (si una foto se repite, vale la última)"
+        description: "Números de las ejecuciones de fotos, separados por espacios. También «-foto» (dejarla fuera) y «foto=otra» (copiar otra)"
         required: true
-  push:
-    branches: ["claude/project-thread-trmb0g"]
-    paths: ["dietas/pedido-publicar.txt"]
 
 permissions:
   contents: read
@@ -30,7 +27,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EJECUCIONES: ${{ inputs.ejecuciones }}
         run: |
-          [ "$GITHUB_EVENT_NAME" = push ] && EJECUCIONES=$(grep -v '^#' dietas/pedido-publicar.txt | tr '\n' ' ')
           mkdir -p fotos
           for id in $EJECUCIONES; do
             case "$id" in -[a-z]*) rm -f "fotos/${id#-}.jpg"; continue;; esac

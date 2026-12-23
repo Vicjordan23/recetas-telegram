@@ -1,4 +1,0 @@
-# Una foto por línea (nombre o nombre:semilla); sin ninguna, todas. Cambiar este archivo lanza el workflow.
-# 23/12: las indicaciones de estas dos daban adornos dorados y aspecto de quiche; corregidas en recetas_b.py
-magdalenas-sin-huevo-freidora-de-aire:7
-tortilla-de-patatas-vegana-freidora-de-aire:7

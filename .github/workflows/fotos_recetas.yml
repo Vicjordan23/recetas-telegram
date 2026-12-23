@@ -8,9 +8,6 @@ on:
       fotos:
         description: "Solo estas fotos, separadas por espacios (nombre o nombre:semilla). Vacío = todas"
         default: ""
-  push:
-    branches: ["claude/project-thread-trmb0g"]
-    paths: ["dietas/pedido-fotos.txt"]
 
 permissions:
   contents: read
@@ -34,7 +31,6 @@ jobs:
           PEDIDAS: ${{ inputs.fotos }}
         run: |
           fotos="$PEDIDAS"
-          if [ "$GITHUB_EVENT_NAME" = push ]; then fotos=$(grep -v '^#' dietas/pedido-fotos.txt | tr '\n' ' ' || true); fi
           python3 - "$fotos" >> "$GITHUB_OUTPUT" <<'PY'
           import json, re, sys
           sys.path.insert(0, "dietas")
