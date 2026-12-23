@@ -24,6 +24,7 @@ import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import ganchos
 import gemini_texto
 
 AQUI = Path(__file__).resolve().parent
@@ -40,7 +41,6 @@ POR_DIA = 3
 # a las mejores horas de la tarde (las de 10 a 15 ya son de los 6 automáticos). Se montan a partir de las 16:00.
 EXTRA = {"cuantos": 3, "horas": (19, 20, 21), "desde_hora": 16, "minimo": 2000, "empieza": "2026-12-15",
          "categorias": ("freidora", "doble", "horno"), "sin_repetir_dias": 14}
-GANCHO_EJEMPLO = {"tesla": "Tu Tesla es un horno al sol", "recetas": "Se te pega todo en la cesta", "voltio": "Siempre buscando el cable de carga"}
 
 SITIOS = {
     "tesla": {
@@ -48,18 +48,12 @@ SITIOS = {
         "tag_telegram": "teslaaccesorios-21", "color": "#E31937",
         "voces": ["Fenrir", "Orus", "Charon", "Puck", "Algenib", "Iapetus"], "edge": ["es-ES-AlvaroNeural"],
         "locutor": "Creador joven de vídeos de coches eléctricos hablando a cámara a un amigo",
-        "ganchos": [("¿Aún no lo llevas en tu Tesla?", "PARA TU TESLA"), ("¿Tienes un Tesla? Mira esto.", "MIRA ESTO"),
-                    ("¿Has visto lo que ha bajado hoy?", "HA BAJADO"), ("¿Le falta esto a tu Tesla?", "¿TE FALTA?"),
-                    ("¿Este accesorio merece la pena?", "¿MERECE LA PENA?"), ("¿Buscas un capricho para tu Tesla?", "CAPRICHO TESLA")],
     },
     "recetas": {
         "marca": "recetas", "url": "https://recetasdeairfryer.com", "campana": "video-", "canal": "t.me/recetasdeairfryer_es",
         "tag_telegram": "freidorastelegram-21", "color": "#B5451B",
         "voces": ["Kore", "Aoede", "Leda", "Zephyr", "Despina", "Callirrhoe"], "edge": ["es-ES-ElviraNeural", "es-ES-XimenaNeural"],
         "locutor": "Presentadora de cocina cercana y alegre, hablando a cámara a una amiga",
-        "ganchos": [("¿Cocinas con freidora de aire? Mira esto.", "MIRA ESTO"), ("¿Has visto lo que ha bajado hoy?", "HA BAJADO"),
-                    ("¿Te falta esto en la cocina?", "¿TE FALTA?"), ("¿Esto merece la pena?", "¿MERECE LA PENA?"),
-                    ("¿Buscas un capricho para tu cocina?", "CAPRICHO DE COCINA"), ("¿Quieres cocinar más fácil?", "MÁS FÁCIL")],
     },
 }
 
@@ -86,16 +80,18 @@ def datos(nombre):
 def nombre_corto(titulo, tope=42):
     # 15/12: títulos como «[2 pzs] GAFAT …» dejaban el nombre vacío y «Pack de 2, …» no decía qué era
     titulo = re.sub(r"^\s*(?:\[[^\]]*\]|【[^】]*】|\([^)]*\))\s*", "", titulo)
-    partes = [x.strip() for x in re.split(r"\s[-–|:]\s|,|\(|\[", titulo) if x.strip()]
+    partes = [x.strip() for x in re.split(r"\s[-–|:]\s|,(?!\d)|\(|\[", titulo) if x.strip()]
     t = partes[0] if partes else titulo.strip()
     if len(partes) > 1 and not [w for w in t.split() if len(w) > 3 and w.lower() not in ("pack", "piezas", "unidades")]:
+        t = f"{t} {partes[1]}"
+    elif len(partes) > 1 and len(t.split()) <= 2:  # 23/12: «Mellerware» o «IRWIN T546EL7» solos no dicen qué es
         t = f"{t} {partes[1]}"
     palabras, corto = t.split(), ""
     for p in palabras:
         if len(corto) + len(p) + 1 > tope:
             break
         corto = (corto + " " + p).strip()
-    return re.sub(r"\s(de|para|con|y|en|del|la|el)$", "", corto or t[:tope])
+    return re.sub(r"(\s(de \d+|de|para|con|y|en|del|la|el|los|las|al|a|sin|por|tu))+$", "", corto or t[:tope], flags=re.I)
 
 
 def ofertas(sitio, hoy):
@@ -114,7 +110,7 @@ def ofertas(sitio, hoy):
         d = datos("ofertas_recetas.json")
         if d["f"] != hoy:
             return []
-        lista = [{"asin": p["a"], "nombre": nombre_corto(p["t"]), "ahora": p["p"], "antes": p["antes"], "pct": p["d"],
+        lista = [{"asin": p["a"], "nombre": nombre_corto(p["t"]), "titulo": p["t"], "ahora": p["p"], "antes": p["antes"], "pct": p["d"],
                   "ref": "Antes", "img": p["img"]}
                  for p in d["productos"] if p["c"] not in ("otro", "libro") and 0 < p["d"] <= 70 and p.get("img")]
     lista.sort(key=lambda o: -o["pct"])
@@ -208,7 +204,7 @@ def guion_por_reglas(puntos):
     return frases
 
 
-def guion_con_ia(nombre, puntos, sitio):
+def guion_con_ia(nombre, puntos, sitio, evitar=()):
     """Frases escritas por Gemini SOLO con datos de la ficha. None si no hay clave o no cumple las comprobaciones."""
     if not puntos:
         return None
@@ -216,22 +212,19 @@ def guion_con_ia(nombre, puntos, sitio):
     # 17/12 (métricas de TikTok 3-16/12): los vídeos que abren con el PROBLEMA concreto que resuelve el producto
     # («¿Tu Tesla es un horno al sol?») y duran poco tienen 2-3 veces más vistas que los de gancho genérico y 25 s.
     pedido = ("Escribe en español de España un vídeo corto de 12 segundos sobre este producto. Usa SOLO datos "
-              "de la ficha: no inventes nada, no digas que lo has probado, sin precios ni ofertas. Devuelve JSON: "
-              '{"gancho":"pregunta de 4 a 9 palabras sobre el problema concreto que resuelve, hablando al que lo ve '
-              f'(«¿{GANCHO_EJEMPLO[sitio]}?»)","rotulo_gancho":"2 o 3 palabras en mayúsculas",'
-              '"frases":[{"texto":"frase hablada de 7 a 12 palabras, como a un amigo","rotulo":"2 o 3 palabras"}]} '
-              "con 2 frases (qué es y qué ventaja tiene); si hay un aviso de compatibilidad, añade una tercera "
+              "de la ficha: no inventes nada, no digas que lo has probado, sin precios ni ofertas. Devuelve JSON con "
+              + ganchos.pedido(evitar) + '; y "frases":[{"texto":"frase hablada de 7 a 12 palabras, como a un amigo","rotulo":"2 o 3 palabras"}], '
+              "con 2 frases que respondan al gancho (qué es y qué ventaja tiene); si hay un aviso de compatibilidad, añade una tercera "
               'que empiece por "Ojo".\n\nFICHA:\n' + fuente)
     for intento, (modelo, d) in enumerate(gemini_texto.respuestas(pedido)):  # 22/12: todas las claves y modelos, con reintentos
         try:
             frases = [{"texto": recortar(f["texto"]), "rotulo": limpiar(f.get("rotulo", ""))[:24]} for f in d["frases"][:3]]
-            gancho = limpiar(d.get("gancho", "")).strip(" ¿?")
-            gancho = f"¿{gancho[:1].upper()}{gancho[1:]}?" if 3 <= len(gancho.split()) <= 10 else ""
+            gancho = ganchos.elegir(d.get("ganchos"), fuente, evitar)
             if gancho:  # el gancho va delante de todo: sin cifras que no estén en la ficha
-                frases.insert(0, {"gancho": gancho, "texto": gancho, "rotulo": limpiar(d.get("rotulo_gancho", "")).upper()[:20]})
+                frases.insert(0, {"gancho": gancho, "texto": gancho["hablado"], "rotulo": ""})
             numeros = set(re.findall(r"\d+", fuente))
             if len(frases) >= 2 and all(set(re.findall(r"\d+", f["texto"] + f["rotulo"])) <= numeros for f in frases):
-                print("guion: Gemini", modelo, "· gancho:", gancho or "(el genérico)")
+                print("guion: Gemini", modelo, "· gancho:", gancho or "(el de reserva)")
                 return frases
             print(f"guion: {modelo} no pasa la comprobación de datos")
         except Exception as e:
@@ -299,24 +292,26 @@ def montar_video(sitio, o, i, hoy, ficha, web, destino):
     foto = lambda k: k % n + 1
     propia = web.get(o["asin"], {})
     puntos = ficha.get("puntos") or [x for x in re.split(r"(?<=\.)\s+", propia.get("descripcion", "")) if x]
-    frases = guion_con_ia(o["nombre"], puntos, sitio) or guion_por_reglas(puntos)
+    evitar = ganchos.recientes(leer_cola())
+    frases = guion_con_ia(o["nombre"], puntos, sitio, evitar) or guion_por_reglas(puntos)
     if not raf and propia.get("modelos") and not any(f["texto"].startswith("Ojo") for f in frases):
         frases = frases[:3] + [{"texto": f"Ojo: vale para {limpiar(propia['modelos'])}.", "rotulo": "OJO: TU MODELO"}]
-    gancho, rotulo_gancho = cfg["ganchos"][i % len(cfg["ganchos"])]
-    if frases and frases[0].get("gancho"):  # 17/12: gancho del problema concreto (el genérico solo de reserva)
-        propio = frases.pop(0)
-        gancho, rotulo_gancho = propio["gancho"], propio["rotulo"] or rotulo_gancho
+    # 23/12 (skill ganchos-reels): uno hablado y otro más corto en pantalla; sin IA, el del tipo de producto
+    elegido = frases.pop(0)["gancho"] if frases and frases[0].get("gancho") else ganchos.reserva(
+        sitio, o.get("titulo") or o["nombre"], o["nombre"], evitar=evitar)
+    gancho = elegido["hablado"]
     # 17/12 (vic): formato «flash» en todas las marcas: gancho grande legible sin sonido con el chip de la rebaja,
     # sin «Mira: MARCA», 2 frases, precio de antes tachado y cierre que pide compartir. 15-20 s. Mismo gasto de Gemini.
     ojos = [f for f in frases if f["texto"].startswith("Ojo")][:1]
     frases = [dict(f, texto=recortar(f["texto"], 12)) for f in frases if not f["texto"].startswith("Ojo")][:2] + ojos
     if not [f for f in frases if not f["texto"].startswith("Ojo")]:
         # 22/12: sin características en la ficha no había reel (20 y 22/12 enteros); la plantilla solo dice lo que se sabe
-        frases = [{"texto": f"Hoy ha bajado de precio: {o['nombre']}.", "rotulo": "Ha bajado"},
+        frases = [{"texto": f"Hoy tiene mejor precio: {o['nombre']}.", "rotulo": "Precio de hoy"},
                   {"texto": "En su ficha de Amazon tienes las medidas y las opiniones.", "rotulo": "Mira la ficha"}] + ojos
     pct = int(round(o["pct"] or 0))
-    chip = f"-{pct} % HOY" if pct >= 5 else "CHOLLO HOY"
-    pantalla = en_dos_lineas(gancho.upper())
+    pvpr = o.get("ref") == "PVPR"  # 23/12: frente al precio recomendado no es una bajada, y se dice
+    chip = "PRECIO DE HOY" if pct < 5 else f"{pct} % BAJO PVPR" if pvpr else f"-{pct} % HOY"
+    pantalla = en_dos_lineas(elegido["pantalla"])
     movs = ["izq", "der", "sube", "acerca"]
     lineas = [{"id": "gancho", "voz": "narra", "pausa": 0.1, "texto": gancho,
                "planos": [plano(carpeta, 1, "acerca", rotulo={"txt": pantalla, "estilo": "gancho", "chip": chip,
@@ -332,8 +327,10 @@ def montar_video(sitio, o, i, hoy, ficha, web, destino):
                        "planos": [uno] + segundo_plano(f["texto"], carpeta, foto(j + 3), movs[(j + 1) % 4])})
     precio = precio_texto(o["ahora"])
     if pct >= 5 and o.get("antes"):
-        dicho = "Hoy, un {%d %%|%s por ciento} más barato: {%s|%s}." % (pct, letras(pct), precio, precio_dicho(o["ahora"]))
-        rot = {"txt": precio, "estilo": "rebaja", "antes": precio_texto(o["antes"]), "pct": f"-{pct} %", "y": 0.24}
+        dicho = "Hoy, un {%d %%|%s por ciento} más barato%s: {%s|%s}." % (
+            pct, letras(pct), " que el recomendado" if pvpr else "", precio, precio_dicho(o["ahora"]))
+        rot = {"txt": precio, "estilo": "rebaja", "antes": precio_texto(o["antes"]), "pct": f"-{pct} %", "y": 0.24,
+               "ref": "PVPR" if pvpr else "Antes"}
         planos_precio = [plano(carpeta, 1, "aleja", rotulo=rot, sonido="caja_registradora"),
                          plano(carpeta, foto(1), "acerca", rotulo=dict(rot, fijo=True), desde="barato#1")]
     else:
@@ -347,7 +344,8 @@ def montar_video(sitio, o, i, hoy, ficha, web, destino):
 
     ficha_web = f"{cfg['url']}/chollo/{propia['slug']}" if propia.get("slug") else (
         f"{cfg['url']}/producto/{o['asin'].lower()}/" if raf else cfg["url"] + "/")
-    resumen = f"{o['nombre']}, rebajado hoy un {o['pct']} %." if o["pct"] else o["nombre"]
+    bajada = (f", un {o['pct']} % " + ("por debajo del PVPR" if pvpr else "menos hoy")) if pct >= 5 else ""
+    resumen = f"{o['nombre']}{bajada}."
     resumen = f"{gancho} {resumen}"  # 17/12: el gancho delante, que es lo que se ve sin desplegar
     fecha = f"{hoy[8:10]}/{hoy[5:7]}/{hoy[:4]}"
     g = {"titulo": f"{o['nombre']} | {precio}", "estilo": "viral", "marca": cfg["marca"], "fecha": hoy, "sin_telegram": True,
@@ -382,10 +380,11 @@ def montar_video(sitio, o, i, hoy, ficha, web, destino):
     out = {red: seccion(texto, red) for red in ("facebook", "instagram", "tiktok")}
     botones = [[x.strip() for x in l[len("BOTON:"):].split("|", 1)] for l in texto.splitlines() if l.startswith("BOTON:")]
     enlace = f"{ficha_web}?utm_source=telegram&utm_medium=social&utm_campaign={cfg['campana']}{nombre}"
-    out["telegram"] = {"texto": seccion(texto, "telegram") or f"🔥 {o['nombre']} a {precio} (precio del {fecha[:5]}).\n"
+    out["telegram"] = {"texto": seccion(texto, "telegram") or f"{'🏷' if bajada else '🎬'} {o['nombre']}{bajada}\n{precio} en Amazon.es (precio del {fecha[:5]}).\n"
                        "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.",
                        "botones": botones or [["🛒 Ver en Amazon", f"https://www.amazon.es/dp/{o['asin']}?tag={cfg['tag_telegram']}"],
-                                              ["🔥 Ficha y más chollos", enlace]]}
+                                              ["🌐 Ficha en la web", enlace]]}
+    out["gancho"] = ganchos.apuntar(elegido)  # queda en la cola, para comparar fórmulas
     return out
 
 
@@ -406,7 +405,7 @@ def subir_youtube(cfg, o, hoy, video, desde, red, titulo=None):
     desc.write_text(red["facebook"].replace("utm_source=facebook", "utm_source=youtube") if titulo else  # el de la web no lleva producto
                     f"👉 Ficha con fotos y precio: {web}\n\n" + red["tiktok"].replace(" (enlace en la bio)", "")
                     + f"\nhttps://www.amazon.es/dp/{o['asin']}?tag={cfg['tag_telegram']}\n", encoding="utf-8")
-    titulo = (titulo or f"{o['nombre']} a {euros(o['ahora'])} solo hoy {hoy[8:10]}/{hoy[5:7]} #Shorts")[:99]
+    titulo = (titulo or f"{o['nombre']} a {euros(o['ahora'])} el {hoy[8:10]}/{hoy[5:7]} #Shorts")[:99]
     r = subprocess.run([sys.executable, str(AQUI / "youtube_api.py"), "subir", str(video), "--titulo", titulo,
                         "--descripcion", str(desc), "--publicar-en", cuando, "--promocion", "--ia"])
     if r.returncode:
