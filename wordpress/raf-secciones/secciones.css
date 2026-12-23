@@ -1,0 +1,45 @@
+/* Portada: cada sección es un panel con su color y una cabecera grande */
+.home .raf2 .raf2-sec{--c:#7c1d14;--f:#fbf1f0;margin:56px 0;padding:0 18px 20px;background:var(--f);border:2px solid var(--c);border-radius:20px;scroll-margin-top:16px}
+.home .raf2 #mas-vistas{--c:#a34a00;--f:#fff6ea}
+.home .raf2 #guias{--c:#1f4e79;--f:#eff5fb}
+.home .raf2 #freidoras{--c:#b3261c;--f:#fdf2f1}
+.home .raf2 #doble-cesta{--c:#7a4a12;--f:#faf4ea}
+.home .raf2 #hornos{--c:#b03a06;--f:#fff3ec}
+.home .raf2 #accesorios{--c:#0f6b63;--f:#ecf7f5}
+.home .raf2 #libros{--c:#5b3a8c;--f:#f5f1fb}
+.home .raf2 #nuevas{--c:#2b6e36;--f:#eff8f0}
+.home .raf2 #indice{--c:#4a3a2a;--f:#f8f4ee}
+.home .raf2 .raf2-sec>.raf2-h{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:16px;margin:0 -18px 20px;padding:16px 22px;background:var(--c);border-radius:17px 17px 0 0}
+.home .raf2 .raf2-sec>.raf2-h h2{display:flex;align-items:center;gap:16px;font-size:36px !important;line-height:1.15 !important;color:#fff !important}
+.rafsec-ico{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#fff;font-size:32px;line-height:1}
+.home .raf2 .raf2-sec>.raf2-h>a{flex:none;padding:10px 18px;border-radius:99px;background:#fff;color:var(--c) !important;font-size:16px;font-weight:800;text-decoration:none}
+.home .raf2 .raf2-sec>.raf2-h>a:hover,.home .raf2 .raf2-sec>.raf2-h>a:focus-visible{background:#ffe9b8}
+@media (max-width:768px){
+.home .raf2 .raf2-sec{margin:36px -8px;padding:0 10px 14px;border-radius:16px}
+.home .raf2 .raf2-sec>.raf2-h{flex-wrap:wrap;gap:10px;margin:0 -10px 14px;padding:14px;border-radius:13px 13px 0 0}
+.home .raf2 .raf2-sec>.raf2-h h2{gap:12px;font-size:27px !important}
+.rafsec-ico{width:48px;height:48px;font-size:26px}
+.home .raf2 .raf2-sec>.raf2-h>a{padding:7px 14px;font-size:15px}
+}
+
+/* Menú lateral: dietas dentro de «Recetas» */
+.raf2-lado .rafsec-dietas{margin:4px 0 6px 12px;padding:2px 0 4px 6px;border-left:3px solid #d9a441}
+.raf2-lado .rafsec-dietas b{display:block;padding:4px 8px 2px;font-size:13px;font-weight:800;color:#7c1d14}
+
+/* Páginas de dietas */
+.rafsec{max-width:1000px;margin:0 auto}
+.rafsec h2{margin-top:36px}
+.rafsec-otras{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px}
+.rafsec-otras a{padding:9px 16px;border:2px solid #2f7d3b;border-radius:99px;font-weight:700;text-decoration:none;color:#2f7d3b !important}
+.rafsec-otras a:hover,.rafsec-otras a[aria-current]{background:#2f7d3b;color:#fff !important}
+.rafsec-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:16px 0 !important;padding:0 !important;list-style:none !important}
+.rafsec-lista li{margin:0;overflow:hidden;border:1px solid #e2c48f;border-radius:14px;background:#fff}
+.rafsec-lista a{display:block;color:#1c1917 !important;font-weight:700;text-decoration:none}
+.rafsec-lista img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.rafsec-lista span{display:block;padding:10px 14px 0}
+.rafsec-lista small{display:block;padding:4px 14px 12px;font-size:14px;font-weight:500;color:#5a524b}
+@media (max-width:480px){.rafsec-lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rafsec-lista span{padding:8px 10px 0;font-size:15px}.rafsec-lista small{padding:4px 10px 10px}}
+/* El tema pone Nunito a todo lo de .raf2: el título conserva su letra */
+html body.home .raf2 .raf2-sec>.raf2-h h2 span{font-family:'Fraunces',Georgia,serif !important}
+/* El modo oscuro invierte la página: la cabecera recupera su color */
+html.raf2-oscuro body.home .raf2 .raf2-sec>.raf2-h{filter:invert(1) hue-rotate(180deg)}
