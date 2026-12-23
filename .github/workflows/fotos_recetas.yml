@@ -43,7 +43,7 @@ jobs:
           for p in pedidas:
               if not re.fullmatch(r"[a-z0-9-]+(:\d+)?", p) or p.split(":")[0] not in todas:
                   sys.exit(f"No existe la foto {p}")
-          n = min(13, len(pedidas or todas))
+          n = min(16, len(pedidas or todas))
           print("partes=" + json.dumps(list(range(n))))
           print(f"total={n}")
           print("fotos=" + " ".join(pedidas))
@@ -75,7 +75,7 @@ jobs:
   hacer:
     needs: preparar
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 170
     strategy:
       fail-fast: false
       matrix:
@@ -89,7 +89,7 @@ jobs:
           fail-on-cache-miss: true
       - env:
           FOTOS: ${{ needs.preparar.outputs.fotos }}
-        run: cd dietas && python3 fotos.py ../ia/sd-cli ../ia ../salida ${{ matrix.parte }} ${{ needs.preparar.outputs.total }} $FOTOS
+        run: pip install --quiet pillow && cd dietas && python3 fotos.py ../ia/sd-cli ../ia ../salida ${{ matrix.parte }} ${{ needs.preparar.outputs.total }} $FOTOS
       - uses: actions/upload-artifact@v4
         if: always()
         with:

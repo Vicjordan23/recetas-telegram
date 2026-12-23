@@ -29,11 +29,14 @@ def fotos():
         n = nombre(r["slug"])
         todas[f"{n}-freidora-de-aire"] = (r["foto"] + ESTILO, 1024, 688)
         for i, paso in enumerate(r["pasos"], 1):
-            todas[f"{n}-paso-{i}"] = (paso[3].replace("{F}", CESTA) + ESTILO, 768, 512)
-    return todas
+            todas[f"{n}-paso-{i}"] = (paso[3].replace("{F}", CESTA) + ESTILO, 640, 432)
+    # las portadas tardan más: van primero para que se repartan por igual entre las máquinas
+    return dict(sorted(todas.items(), key=lambda f: -f[1][1]))
 
 
 def main():
+    from PIL import Image  # solo hace falta al generar: publicar.py usa este módulo sin Pillow
+
     motor, modelos, salida, parte, partes = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
     todas = fotos()
     pedidas = [p.partition(":") for p in sys.argv[6:]] or [(n, "", "") for n in todas]
@@ -51,7 +54,7 @@ def main():
             fallos += 1
             print((r.stdout + r.stderr)[-1500:])
             continue
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", png, "-q:v", "3", png.with_suffix(".jpg")], check=True)
+        Image.open(png).convert("RGB").save(png.with_suffix(".jpg"), quality=88, progressive=True)
         png.unlink()
     sys.exit(1 if fallos else 0)
 
