@@ -1,0 +1,47 @@
+name: Publicar recetas nuevas
+
+# Sube las fotos hechas por «Fotos de recetas nuevas con IA» y publica las recetas de recetas_nuevas/ que falten. Repetirlo no duplica nada.
+on:
+  push:
+    branches: [claude/project-thread-ujm5p6]
+    paths: [recetas_nuevas/publicar_ya.txt]  # se crea solo con el visto bueno de vic
+  workflow_dispatch:
+    inputs:
+      ejecuciones:
+        description: "Números de las ejecuciones de fotos, separados por espacios. También «-foto» (dejarla fuera) y «foto=otra» (copiar otra)"
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: publicar-recetas-nuevas
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar las fotos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EJECUCIONES: ${{ inputs.ejecuciones }}
+        run: |
+          EJECUCIONES="${EJECUCIONES:-$(cat recetas_nuevas/publicar_ya.txt)}"
+          mkdir -p fotos
+          for id in $EJECUCIONES; do
+            case "$id" in -[a-z]*) rm -f "fotos/${id#-}.jpg"; continue;; esac
+            case "$id" in [a-z]*=[a-z]*) cp "fotos/${id#*=}.jpg" "fotos/${id%%=*}.jpg"; continue;; esac
+            case "$id" in *[!0-9]*) echo "::error::número de ejecución no válido"; exit 1;; esac
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -D "bajada-$id"
+            cp bajada-"$id"/*/*.jpg fotos/
+          done
+          ls fotos | wc -l  # «-nombre» quita una foto: su receta no se publica hasta tenerla; «foto=otra» copia otra
+      - name: Publicar
+        env:
+          WP_USUARIO: ${{ secrets.WP_USUARIO }}
+          WP_CLAVE_APP: ${{ secrets.WP_CLAVE_APP }}
+        run: python3 -u recetas_nuevas/publicar.py fotos
