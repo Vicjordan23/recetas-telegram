@@ -7,7 +7,9 @@
   raf-juntar redirige.
 - accesorios: bloque «Lo que necesitas» después de los ingredientes en las recetas de mejoras/accesorios.json. Si la receta
   ya tenía «Utensilio útil» o «Herramientas útiles», el bloque ocupa el lugar de ese apartado para no repetirlo.
-- papel: en las recetas, cambia el papel que Amazon da sin precio por otro igual (100 hojas de 20-24 cm) que sí se vende.
+- papel: en las entradas de mejoras/papel.json, cambia el papel que Amazon da sin precio por otro parecido (100 hojas de
+  20-24 cm) que sí se vende. Si la entrada habla del papel viejo, el JSON trae sus textos nuevos; si va vacía, solo se
+  cambia el enlace.
 
 Antes de tocar una entrada guarda su contenido en respaldo/<id>.json (el workflow lo sube como artefacto) y repetirlo no
 hace nada: lo ya cambiado se salta. --restaurar deja las entradas de respaldo/ como estaban, salvo las que se hayan
@@ -29,7 +31,6 @@ from articulos_auto import TAG, WEB, auth, json_de
 
 AQUI = Path(__file__).resolve().parent
 DATOS, RESPALDO = AQUI / "mejoras", AQUI / "respaldo"
-RECETAS = "220,221,222,223,224,225,226"  # categorías de recetas (no guías ni reviews)
 PAPEL_VIEJO, PAPEL = "B0BV6TJG7J", "B0D3VCV459"
 AEROSOL = "B0F8BDDSHD"  # otro pulverizador de aceite, ya enlazado en algunas recetas
 PRODUCTOS = {"T": ("B01LXI5HYH", "Termómetro de cocina"), "M": ("B0DYDG6KPH", "Molde de silicona de 19-23 cm"),
@@ -96,6 +97,20 @@ def cambiar_papel(html):
     # la ficha no dice que esté perforado: el botón tampoco debe decirlo
     return html.replace(PAPEL_VIEJO, PAPEL).replace("Ver papel perforado en Amazon", "Ver papel para freidora en Amazon").replace(
         "Papel perforado para freidora de aire: consulta", "Papel para freidora de aire: consulta")
+
+
+def poner_papel(textos, html):
+    if not textos:
+        return cambiar_papel(html)
+    if not any(viejo in html for viejo, _ in textos) and all(nuevo in html for _, nuevo in textos):
+        return None
+    for viejo, nuevo in textos:
+        if html.count(viejo) != 1:
+            raise ValueError(f"«{viejo[:50]}» aparece {html.count(viejo)} veces")
+        html = html.replace(viejo, nuevo)
+    if f"/dp/{PAPEL_VIEJO}" in html:
+        raise ValueError("queda algún enlace al papel viejo")
+    return html
 
 
 def poner_accesorios(codigos, html):
@@ -215,15 +230,10 @@ def main():
     elif o.modo in ("opiniones", "juntar"):
         plan = {f.stem: None for f in (DATOS / o.modo).glob("*.json")}
     else:
-        plan = None
+        plan = json.loads((DATOS / "papel.json").read_text(encoding="utf-8"))
     solo = set(filter(None, o.solo.split(",")))
-    if o.modo == "papel" and solo:
-        plan = dict.fromkeys(solo)  # con --solo también vale para guías, no solo recetas
-    if plan is not None:
-        nombres = sorted(plan)
-        consultas = ["slug=" + ",".join(nombres[i:i + 20]) for i in range(0, len(nombres), 20)]
-    else:
-        consultas = [f"categories={RECETAS}&orderby=id"]
+    nombres = sorted(plan)
+    consultas = ["slug=" + ",".join(nombres[i:i + 20]) for i in range(0, len(nombres), 20)]
     hechas = fallos = iguales = 0
     # se lee todo antes de escribir, para que guardar no cambie las páginas de la lista
     for pid, slug, antes, enlace in [e for c in consultas for e in entradas(c, o.prueba, cab)]:
@@ -233,7 +243,7 @@ def main():
             despues = {"opiniones": lambda: poner_opiniones(slug, antes),
                        "juntar": lambda: poner_opiniones(slug, antes, "juntar"),
                        "accesorios": lambda: poner_accesorios(plan[slug], antes),
-                       "papel": lambda: cambiar_papel(antes)}[o.modo]()
+                       "papel": lambda: poner_papel(plan[slug], antes)}[o.modo]()
             if despues is None or despues == antes:
                 iguales += 1
                 continue
