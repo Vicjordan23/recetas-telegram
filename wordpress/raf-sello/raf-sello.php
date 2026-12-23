@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Sello (hora de los precios de Amazon)
  * Description: Amazon Afiliados pide la fecha y la hora junto a los precios y una declaración. Este plugin las añade al mostrar la página, encima de cada grupo de tarjetas con precio y en el pie. No modifica nada guardado: al desactivarlo la web queda como antes.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -18,7 +18,8 @@ function rafh_datos() {
 	$d = get_transient( 'rafh_datos' );
 	if ( ! is_array( $d ) ) {
 		$d    = array( 'f' => '', 'h' => '', 'p' => array() );
-		$r    = wp_remote_get( RAFH_DATOS, array( 'timeout' => 4 ) );
+		// GitHub guarda cada dirección unos 5 minutos: con la hora al final se leen siempre los datos nuevos.
+		$r    = wp_remote_get( RAFH_DATOS . '?t=' . time(), array( 'timeout' => 4 ) );
 		$json = is_wp_error( $r ) ? null : json_decode( wp_remote_retrieve_body( $r ), true );
 		if ( isset( $json['f'], $json['productos'] ) && is_array( $json['productos'] ) ) {
 			$d['f'] = (string) $json['f'];
@@ -29,7 +30,7 @@ function rafh_datos() {
 				}
 			}
 		}
-		set_transient( 'rafh_datos', $d, '' !== $d['f'] ? HOUR_IN_SECONDS : 10 * MINUTE_IN_SECONDS );
+		set_transient( 'rafh_datos', $d, wp_date( 'Y-m-d' ) === $d['f'] ? HOUR_IN_SECONDS : 10 * MINUTE_IN_SECONDS );
 	}
 	return $d;
 }
