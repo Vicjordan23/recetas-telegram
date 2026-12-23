@@ -2,6 +2,8 @@
 
 # Ingredientes reescritos cuando el texto de la receta no se deja leer solo. Una lista vacía la deja sin tabla.
 REESCRITAS = {
+'flan-de-pistachos-en-freidora-de-aire':['80 g de azúcar','300 ml de leche entera','3 huevos','70 g de azúcar','50 g de pistachos'],
+'rollitos-crujientes-de-tarta-de-queso-y-fresas-en-air-fryer':['225 g de queso crema','60 g de azúcar','200 g de fresas','11 obleas de rollito','Aceite de oliva en spray'],
 'bombas-de-tarta-de-manzana-en-air-fryer':['2 manzanas','20 g de mantequilla','40 g de azúcar moreno','230 g de hojaldre','40 g de mantequilla','60 g de azúcar'],
 'patatas-asadas-en-freidora-de-aire':['950 g de patatas','20 g de aceite','2 dientes de ajo'],
 'granola-en-freidora-de-aire':['150 g de avena en copos','75 g de avellanas','30 g de semillas de chía','70 g de miel','30 ml de aceite'],
