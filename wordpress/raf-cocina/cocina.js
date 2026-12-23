@@ -129,6 +129,8 @@
 	var CONTABLE = 'cucharad(?:it)?as?|dientes?|huevos?|yemas?|claras?|limon(?:es)?|limón|naranjas?|limas?|vasos?|tazas?|hojas?|ramas?|ramitas?|sobres?|pizcas?|aguacates?|patatas?|ajos?|guindillas?|calabazas?';
 	var RE_INICIO = new RegExp( '^([^\\dA-Za-zÁÉÍÓÚÑáéíóúñ½¼¾⅓⅔]*(?:Unos |Unas )?)' + NUM + '(?:(\\s*(?:-|–|a|o)\\s*)' + NUM + ')?(\\s*)(.*)$', 'i' );
 	var RE_DENTRO = new RegExp( '(^|[\\s(+])' + NUM + '(?:(\\s*(?:-|–|a|o)\\s*)' + NUM + ')?(\\s*)((?:g|gr|ml|kg|l|litros?)(?![a-záéíóúñ])|(?:' + CONTABLE + ')(?![a-záéíóúñ]).*)', 'i' );
+	/** «200-250 g cada uno» es el peso de cada pieza y no cambia; «40 g de cada uno» sí, porque es la cantidad total de cada cosa. */
+	var POR_PIEZA = /^[^();+]*?(?:(?:^|[^e]|[^d]e)\s(?:cada un[oa]|por (?:pieza|unidad|persona))|\sc\/u)/i, POR_PIEZA_CONTADA = /^[^();+\d]*?(?:[^e]|[^d]e)\s(?:cada un[oa]|por (?:pieza|unidad|persona))/i;
 	/** Una cantidad con lo que la sigue, ya multiplicada. */
 	function cantidad( a, sep, b, esp, resto, f ) {
 		var u = ( resto.match( /^[^\s,.;()]+/ ) || [ '' ] )[ 0 ], x = numero( a ), z = b ? numero( b ) : 0;
@@ -150,7 +152,7 @@
 		while ( ( m = t.match( RE_DENTRO ) ) ) {
 			var antes = t.slice( 0, m.index ) + m[ 1 ], resto = t.slice( m.index + m[ 0 ].length ), peso = UNIDAD.test( m[ 6 ] ) || /^litro/i.test( m[ 6 ] );
 			var num = m[ 2 ] + ( m[ 3 ] || '' ) + ( m[ 4 ] || '' ), nuevo;
-			if ( peso && /(^|\s)de (unos |unas )?$/i.test( hecho + antes ) ) { hecho += antes + num; t = m[ 5 ] + m[ 6 ] + resto; continue; }
+			if ( ( peso && /(^|\s)de (unos |unas )?$/i.test( hecho + antes ) ) || ( peso ? POR_PIEZA : POR_PIEZA_CONTADA ).test( m[ 6 ] + resto ) ) { hecho += antes + num; t = m[ 5 ] + m[ 6 ] + resto; continue; }
 			nuevo = cantidad( m[ 2 ], m[ 3 ], m[ 4 ], m[ 5 ], m[ 6 ], f );
 			num = nuevo.match( new RegExp( '^' + NUM + '(?:\\s*(?:-|–|a|o)\\s*' + NUM + ')?' ) )[ 0 ];
 			hecho += antes + num; t = nuevo.slice( num.length ) + resto;
@@ -375,11 +377,12 @@
 	}
 	/** Tiempos que salen en el texto de un paso: el botón pone el más corto del intervalo. */
 	function tiempos( p ) {
-		var t = p.parrafos.join( ' ' ), re = /(\d+)(?:\s*(?:-|–|a|o|y)\s*(\d+))?\s*(minutos?|min\b|horas?|h\b)/gi, m, l = [];
+		// Fuera los tiempos de horno de casa que se citan: «(conversión de los 4 + 2 minutos de horno de la fuente)».
+		var t = p.parrafos.join( ' ' ).replace( /conversión de(sde)? [^.)]*/gi, '' ), re = /(\d+)(?:\s*(?:-|–|a|o|y)\s*(\d+))?\s*(minutos?|min\b|horas?|h\b)/gi, m, l = [];
 		while ( ( m = re.exec( t ) ) && l.length < 4 ) {
 			var h = /^h/i.test( m[ 3 ] ) ? 60 : 1, n = m[ 1 ] * h, x = m[ 2 ] ? m[ 2 ] * h : 0;
 			// «de 10 en 10 minutos» y tiempos muy largos (marinados) no son para un temporizador de cocina.
-			if ( n < 1 || n > 180 || / en $/.test( t.slice( Math.max( 0, m.index - 4 ), m.index ) ) || l.some( function ( y ) { return y.n === n; } ) ) { continue; }
+			if ( n < 1 || n > 180 || /^(\s+a\s+\d+\s*[º°]\s*C?)?\s+(de|en (el|un)) horno/i.test( t.slice( re.lastIndex ) ) || / en $/.test( t.slice( Math.max( 0, m.index - 4 ), m.index ) ) || l.some( function ( y ) { return y.n === n; } ) ) { continue; }
 			l.push( { n: n, x: x } );
 		}
 		return l;

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Cocina (Mi freidora, modo cocina y minutos reales)
  * Description: En cada receta: el lector guarda su freidora y ve tandas, minutos orientativos y accesorios de su medida; modo cocina paso a paso con temporizadores y raciones; y votos de «¿cuánto tardó en la tuya?». No modifica el contenido guardado: al desactivarlo desaparece todo.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const RAFK_VERSION  = '1.0.0';
+const RAFK_VERSION  = '1.0.1';
 const RAFK_ETIQUETA = 'freidorasreceta-21';
 const RAFK_VOTOS    = '_rafk_votos';
 const RAFK_TOPE     = 30; // Votos por receta y hora: freno a los abusos sin guardar la IP de nadie.
