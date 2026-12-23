@@ -18,8 +18,7 @@ function rafh_datos() {
 	$d = get_transient( 'rafh_datos' );
 	if ( ! is_array( $d ) ) {
 		$d    = array( 'f' => '', 'h' => '', 'p' => array() );
-		// GitHub guarda cada dirección unos 5 minutos: con la hora al final se leen siempre los datos nuevos.
-		$r    = wp_remote_get( RAFH_DATOS . '?t=' . time(), array( 'timeout' => 4 ) );
+		$r    = wp_remote_get( RAFH_DATOS, array( 'timeout' => 4 ) );
 		$json = is_wp_error( $r ) ? null : json_decode( wp_remote_retrieve_body( $r ), true );
 		if ( isset( $json['f'], $json['productos'] ) && is_array( $json['productos'] ) ) {
 			$d['f'] = (string) $json['f'];
@@ -30,7 +29,8 @@ function rafh_datos() {
 				}
 			}
 		}
-		set_transient( 'rafh_datos', $d, wp_date( 'Y-m-d' ) === $d['f'] ? HOUR_IN_SECONDS : 10 * MINUTE_IN_SECONDS );
+		// GitHub sirve una copia de hasta 5 minutos: si los datos aún son de ayer, se vuelve a mirar pronto.
+		set_transient( 'rafh_datos', $d, wp_date( 'Y-m-d' ) === $d['f'] ? HOUR_IN_SECONDS : 5 * MINUTE_IN_SECONDS );
 	}
 	return $d;
 }
