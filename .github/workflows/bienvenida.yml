@@ -1,0 +1,26 @@
+name: Bienvenida fijada en Telegram
+
+# Manda y fija el mensaje de bienvenida con el PDF de regalo (bienvenida.py). El cambio semanal de los destacados lo hace
+# el flujo «Publicar en Telegram»; este solo se lanza a mano.
+on:
+  workflow_dispatch:
+    inputs:
+      crear:
+        description: "Mandar y fijar el mensaje (si no, solo lo enseña)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  bienvenida:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bienvenida
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 bienvenida.py ${{ inputs.crear && '--crear' || '--prueba' }}
