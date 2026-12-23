@@ -1,0 +1,77 @@
+.raff,.raff-kit,.raff-raciones,.raff-ventana,.raff-cronos{--naranja:#b5451b;--crema:#fffaf0;--tinta:#2b241c;--raya:#dfd2bd;box-sizing:border-box;color:var(--tinta);font-size:16px;line-height:1.5}
+.raff *,.raff-kit *,.raff-raciones *,.raff-ventana *,.raff-cronos *{box-sizing:border-box}
+.raff [hidden],.raff-raciones [hidden],.raff-kit [hidden]{display:none!important}
+.raff{margin:22px 0}
+.raff,.raff-kit{padding:18px;border:2px solid var(--naranja);border-radius:20px;background:var(--crema)}
+.raff p,.raff-kit p,.raff-raciones p{margin:0 0 12px;color:var(--tinta)}
+.raff .raff-titulo,.raff-kit .raff-titulo{margin:0 0 8px!important;font-size:19px!important;font-weight:800;line-height:1.3}
+.raff-botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.raff-boton,.raff-mini,.raff-opcion,.raff-redondo,.raff-enlace{font:inherit;cursor:pointer;touch-action:manipulation}
+button.raff-boton,button.raff-boton:hover,button.raff-boton:focus{min-height:48px;padding:11px 20px;border:2px solid var(--naranja);border-radius:99px;background:var(--naranja);color:#fff;font-weight:800;line-height:1.25}
+button.raff-boton:hover{filter:brightness(.92)}
+button.raff-boton small{display:block;font-size:14px;font-weight:600}
+button.raff-boton.raff-claro,button.raff-boton.raff-claro:hover,button.raff-boton.raff-claro:focus{background:#fff;color:var(--naranja)}
+button.raff-entrada{--naranja:#b5451b;margin:0 0 18px}
+.raff :focus-visible,.raff-kit :focus-visible,.raff-ventana :focus-visible,.raff-cronos :focus-visible,.raff-raciones :focus-visible{outline:3px solid #1f5fd6;outline-offset:2px}
+.raff .raff-datos{margin:0 0 12px;padding:0;list-style:none}
+.raff .raff-datos li{margin:0;padding:7px 0;border-bottom:1px solid var(--raya)}
+.raff .raff-datos a{color:var(--naranja);font-weight:700;text-decoration:underline}
+.raff-form{display:grid;gap:12px}
+.raff-mano{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.raff-campo{display:grid;gap:4px;font-weight:700}
+.raff-campo select,.raff-campo input{width:100%;min-height:48px;padding:8px 12px;border:1px solid #8a7f70;border-radius:12px;background:#fff;color:var(--tinta);font:inherit;font-weight:400}
+.raff .raff-error{margin:0;color:#b3261e;font-weight:700}
+.raff .raff-error:empty{display:none}
+.raff-ritmo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;font-weight:700}
+button.raff-opcion,button.raff-opcion:hover,button.raff-opcion:focus{min-height:44px;padding:6px 14px;border:1px solid var(--naranja);border-radius:99px;background:#fff;color:var(--naranja);font-weight:700}
+button.raff-opcion[aria-pressed=true],button.raff-opcion[aria-pressed=true]:hover,button.raff-opcion[aria-pressed=true]:focus{background:var(--naranja);color:#fff}
+.raff .raff-aviso,.raff-raciones .raff-aviso,.raff-ventana .raff-aviso{font-size:14px;color:#6b5f50}
+.raff .raff-pie{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:0}
+.raff .raff-pie a,button.raff-enlace,button.raff-enlace:hover,button.raff-enlace:focus{min-height:44px;padding:9px 0;border:0;background:none;color:var(--naranja);font-weight:700;text-decoration:underline}
+.raff-raciones{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--raya)}
+.raff-raciones .raff-aviso{flex-basis:100%;margin:4px 0 0}
+button.raff-redondo,button.raff-redondo:hover,button.raff-redondo:focus{flex:none;width:40px;height:40px;padding:0;border:2px solid var(--naranja);border-radius:50%;background:#fff;color:var(--naranja);font-size:24px;font-weight:800;line-height:1}
+button.raff-redondo:disabled{opacity:.4;cursor:default}
+.raff-kit{margin:16px 0 0}
+.raff-kit ul{margin:0 0 12px;padding:0;list-style:none}
+.raff-kit li{margin:0;border-bottom:1px solid var(--raya)}
+.raff-kit label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 0;cursor:pointer}
+.raff-kit input,.raff-reunir input{flex:none;width:22px;height:22px;margin:0;accent-color:#b5451b}
+.raff-kit .raff-nota{display:block;padding:0 0 8px 32px;color:#6b5f50}
+.raff-kit .raff-kit-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0}
+.raff-total{font-size:18px}
+.raff-total b{font-size:22px}
+.raff-kit a.raff-cesta,.raff-kit a.raff-cesta:hover{padding:12px 22px;border:2px solid #000;border-radius:99px;background:#ffa41c;color:#000!important;font-size:16px;font-weight:800;text-align:center;text-decoration:none}
+.raff-kit a.raff-cesta:hover{background:#fa8900}
+html.raff-abierta{overflow:hidden}
+.raff-ventana{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--crema)}
+.raff-ventana[open]{display:flex;flex-direction:column}
+.raff-arriba,.raff-abajo{display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:820px;margin:0 auto;padding:12px 18px}
+.raff-cual{font-weight:800}
+.raff-barra{flex:none;height:6px;background:var(--raya)}
+.raff-barra i{display:block;height:100%;background:var(--naranja);transition:width .25s}
+.raff-paso{flex:1;overflow:auto;width:100%;max-width:820px;margin:0 auto;padding:22px 18px;font-size:clamp(20px,2.6vw,27px);line-height:1.5}
+.raff-paso h2{margin:0 0 14px;color:var(--tinta);font-size:clamp(27px,4vw,38px);font-weight:800;line-height:1.2}
+.raff-paso p{margin:0 0 16px;color:var(--tinta);font-size:inherit}
+.raff-paso strong{color:var(--naranja)}
+.raff-tiempos{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.raff-tiempos button.raff-boton{min-height:64px;font-size:20px}
+.raff-ventana .raff-hecho{font-weight:700}
+.raff-paso summary{min-height:44px;padding:8px 0;color:var(--naranja);font-size:18px;font-weight:700;cursor:pointer}
+.raff-reunir{margin:0;padding:0;list-style:none;font-size:20px}
+.raff-reunir label{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;border-bottom:1px solid var(--raya);cursor:pointer}
+.raff-reunir input:checked+span{color:#6b5f50;text-decoration:line-through}
+.raff-abajo{border-top:1px solid var(--raya);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.raff-abajo button.raff-boton{flex:1;min-height:60px;font-size:19px}
+.raff-abajo button:disabled{opacity:.35;cursor:default}
+button.raff-mini,button.raff-mini:hover,button.raff-mini:focus{min-height:44px;padding:6px 14px;border:1px solid currentColor;border-radius:99px;background:#fff;color:var(--tinta);font-size:16px;font-weight:700}
+.raff-cronos{flex:none}
+.raff-crono{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 18px;background:var(--tinta);color:#fff}
+.raff-crono span{flex:1;min-width:70px;font-weight:700}
+.raff-crono b{font-size:26px;font-variant-numeric:tabular-nums}
+.raff-crono.raff-girar{background:#1f4e79}
+.raff-crono.raff-fin{background:#b3261e}
+body>.raff-cronos{position:fixed;right:0;bottom:0;left:0;z-index:99990}
+@media (max-width:480px){.raff-kit a.raff-cesta{width:100%}.raff-crono{padding:8px 12px}.raff-crono b{font-size:23px}.raff-crono button.raff-mini{padding:6px 11px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.raff-barra i{transition:none}}
+html.raff-raciones-propias .raf-tools .raf-rac{display:none!important}
