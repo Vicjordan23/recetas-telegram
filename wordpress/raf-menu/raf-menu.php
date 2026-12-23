@@ -13,6 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 const RAFN_VERSION    = '1.0.0';
 const RAFN_INDICE     = 'rafn_indice_1';
+const RAFN_PAGINAS    = array(
+	'que-cocino-con-lo-que-tengo'         => '🧺 ¿Qué cocino con lo que tengo?',
+	'todo-listo-a-la-vez-freidora-de-aire' => '⏰ Todo listo a la vez',
+);
 const RAFN_CATEGORIAS = array( 'aperitivos-y-picoteo', 'carne', 'desayunos-y-meriendas', 'panes-y-masas', 'pescado-y-marisco', 'postres', 'verduras-y-vegetariano' );
 
 function rafn_llano( $html ) {
@@ -217,6 +221,34 @@ add_shortcode(
 	function () {
 		return rafn_poner( 'cocino' );
 	}
+);
+
+/** Enlaces a las dos páginas en el menú lateral que pinta RAF Chollo, dentro de «Ayuda»; si no encuentra el sitio, no toca nada. */
+add_action(
+	'template_redirect',
+	function () {
+		if ( is_admin() || is_feed() || is_robots() || is_trackback() || wp_doing_ajax() ) {
+			return;
+		}
+		$enlaces = '';
+		foreach ( RAFN_PAGINAS as $slug => $nombre ) {
+			$pagina = get_page_by_path( $slug );
+			if ( $pagina && 'publish' === $pagina->post_status ) {
+				$enlaces .= '<a href="' . esc_url( get_permalink( $pagina ) ) . '">' . $nombre . '</a>';
+			}
+		}
+		if ( ! $enlaces ) {
+			return;
+		}
+		ob_start(
+			function ( $html ) use ( $enlaces ) {
+				$lado = strpos( $html, '<aside class="raf2 raf2-lado"' );
+				$sitio = false === $lado ? false : strpos( $html, '<p>Ayuda</p>', $lado );
+				return false === $sitio || $sitio > strpos( $html, '</aside>', $lado ) ? $html : substr_replace( $html, $enlaces, $sitio + strlen( '<p>Ayuda</p>' ), 0 );
+			}
+		);
+	},
+	2
 );
 
 function rafn_vaciar() {
