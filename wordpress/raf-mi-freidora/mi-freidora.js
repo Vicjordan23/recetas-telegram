@@ -93,6 +93,9 @@
 			if ( /\b(cada|minuto|quedan|[uú]ltimos|primeros|a los|de los|por)\s*$/i.test( antes ) || ( /^(media|una)$/i.test( m[ 1 ] ) && ! hora ) ) {
 				continue;
 			}
+			if ( /^\s*(?:de|en el) horno/i.test( texto.slice( m.index + m[ 0 ].length ) ) ) {
+				continue; // El tiempo del horno de casa, citado para comparar.
+			}
 			var min = aNumero( m[ 1 ] ) * ( hora ? 60 : 1 );
 			var max = m[ 2 ] ? aNumero( m[ 2 ] ) * ( hora ? 60 : 1 ) : min;
 			var frase = titulo + '. ' + antes.slice( -140 );
@@ -472,7 +475,15 @@
 	}
 
 	function escalarTrozo( texto, por ) {
+		// «Una cucharadita por pieza» ya crece sola con las piezas.
+		if ( /\b(por (?!la |las |el |los |encima|dentro|fuera)\p{L}+|(?:para|en) cada)\b/iu.test( texto.replace( /\([^)]*\)/g, '' ) ) && ! /\d{2,}\s*(?:g|ml)\b/.test( texto ) ) {
+			return texto;
+		}
+		texto = texto.replace( /\b(un|1) cuarto de (?=\p{L})/iu, '¼ de ' );
 		var m = INGREDIENTE.exec( texto );
+		if ( m && /^[cm]m\b/.test( m[ 6 ] ) ) {
+			return texto; // Medidas: «y 2-3 cm de grosor».
+		}
 		if ( ! m ) {
 			return texto + ( /[\d½¼¾]/.test( texto ) ? ' (cantidades de la receta original)' : '' );
 		}

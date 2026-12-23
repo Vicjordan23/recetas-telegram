@@ -75,3 +75,4 @@ body>.raff-cronos{position:fixed;right:0;bottom:0;left:0;z-index:99990}
 @media (max-width:480px){.raff-kit a.raff-cesta{width:100%}.raff-crono{padding:8px 12px}.raff-crono b{font-size:23px}.raff-crono button.raff-mini{padding:6px 11px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.raff-barra i{transition:none}}
 html.raff-raciones-propias .raf-tools .raf-rac{display:none!important}
+@media (max-width:767px){.raff{margin-right:12px;margin-left:12px}}
