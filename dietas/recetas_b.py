@@ -48,7 +48,7 @@ RECETAS = [
  "conservar": "En un recipiente cerrado, 3 días. Congeladas, se recuperan con 3 minutos a 150 °C.",
  "acompanar": "Si no tienes que evitar el huevo, aquí están las [magdalenas-en-freidora-de-aire|magdalenas clásicas].",
  "faq": [("¿Qué bebida vegetal va mejor?", "La de soja, porque tiene más proteína. La de avena da un sabor más dulce."), ("¿Cuántas caben por tanda?", "Entre 5 y 7, según la cesta. La masa que espera, en la nevera.")],
- "foto": "Golden domed Spanish magdalenas muffins with sugar crust in paper liners on a plate, lemon halves beside, linen cloth."},
+ "foto": "Plain homemade lemon muffins in white paper liners, rounded tops lightly browned with a crust of white sugar, no decorations, on a plate, lemon halves beside, linen cloth."},
 
 {"slug": "albondigas-sin-huevo-en-freidora-de-aire", "cat": 222, "dietas": ["sin-huevo", "sin-lactosa", "sin-gluten"],
  "titulo": "Albóndigas sin huevo en freidora de aire", "sub": "Ligadas con patata cocida: sin huevo, sin gluten y sin leche",
@@ -222,7 +222,7 @@ RECETAS = [
  "conservar": "Tres días en la nevera. Está muy buena fría, en bocadillo.",
  "acompanar": "Si en casa comen huevo, haz también la [tortilla-de-patatas-en-freidora-de-aire-jugosa-en-6-pasos|tortilla de patatas de siempre] y ponlas juntas.",
  "faq": [("¿Se puede usar otra harina?", "La de garbanzo es la que cuaja. Con maicena sola queda gelatinosa."), ("¿A qué sabe?", "A tortilla con un punto de legumbre. La sal kala namak lo acerca mucho al huevo.")],
- "foto": "A thick round Spanish potato omelette with golden surface on a wooden board, one wedge cut out showing layers of potato and onion, bread beside."},
+ "foto": "A thick smooth round Spanish tortilla de patatas, like a flat yellow cake with a browned top and rounded edges, on a white plate, one wedge pulled out showing soft yellow inside with thin potato slices, no crust, no pastry, no meat."},
 
 {"slug": "albondigas-veganas-en-freidora-de-aire", "cat": 224, "dietas": ["vegana", "sin-huevo", "sin-lactosa"],
  "titulo": "Albóndigas veganas en freidora de aire", "sub": "De berenjena y alubias, tiernas y con mucho sabor",
