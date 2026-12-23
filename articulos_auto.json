@@ -59,6 +59,12 @@
    "id": 16100,
    "url": "https://recetasdeairfryer.com/mellerware-crunchy-glass-o-crunchy-plus-cual-elegir/",
    "estado": "publish"
+  },
+  "B0FKNK31DG|B0HHMZJ3D2": {
+   "fecha": "2026-12-23",
+   "id": 16345,
+   "url": "https://recetasdeairfryer.com/cecofry-crunch-6500-o-smokin-6500-plus-cual-elegir/",
+   "estado": "publish"
   }
  },
  "descartadas": {
@@ -227,6 +233,30 @@
    "motivo": "Ya tiene análisis publicado."
   },
   "B0DVLGQX5N": {
+   "fecha": "2026-12-23",
+   "motivo": "Ya tiene análisis publicado."
+  },
+  "B07N8N6C85|B0CKFKTBZH|B0H7SNQTGM|B0HHN8SJPF": {
+   "fecha": "2026-12-23",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0BW4FMR47|B0D9S94PWM": {
+   "fecha": "2026-12-23",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B09ZYLM43B|B0F6YV2C32": {
+   "fecha": "2026-12-23",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0BFB3Q7SD|B0BPZSVH6S": {
+   "fecha": "2026-12-23",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0H6R2VPLR": {
+   "fecha": "2026-12-23",
+   "motivo": "Ya tiene análisis publicado."
+  },
+  "B0DGLC3Y3L": {
    "fecha": "2026-12-23",
    "motivo": "Ya tiene análisis publicado."
   }
@@ -1800,7 +1830,8 @@
    "fecha": "2026-12-18",
    "review": true,
    "posts": [
-    13928
+    13928,
+    16345
    ]
   },
   "B0G64B2NNT": {
@@ -2165,7 +2196,8 @@
     8152,
     5333,
     704,
-    670
+    670,
+    16345
    ]
   },
   "B0BQ1VZ1WP": {
@@ -2544,6 +2576,22 @@
     12797,
     9659,
     8542
+   ]
+  },
+  "B0D5ML6TW8": {
+   "fecha": "2026-12-23",
+   "review": true,
+   "posts": [
+    13482
+   ]
+  },
+  "B0BYNVWYMB": {
+   "fecha": "2026-12-23",
+   "review": true,
+   "posts": [
+    12033,
+    12015,
+    9659
    ]
   }
  }
