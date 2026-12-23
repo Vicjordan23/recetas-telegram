@@ -250,6 +250,7 @@ def main():
         # Menú semanal: platos y postres con nutrición por persona y tiempo; menos de 150 kcal es guarnición o picoteo, no una comida
         tipo = {222: "c", 223: "p", 224: "v", 221: "d"}.get(r["cat"])
         titulo, minutos, grados = sabidos.get(r["slug"]) or (corto(r["t"]), r.get("min"), r.get("temp"))
+        grados = grados if (grados or 0) >= 120 else 0  # por debajo es la temperatura interna de la carne, no la de la freidora
         if tipo and minutos and valor and valor[4] == "ración" and (tipo == "d" or valor[0] >= 150):
             menu.append({"s": r["slug"], "t": titulo, "c": tipo, "m": minutos, "g": grados, "i": r["ing"], "n": valor[:4]})
     (AQUI / "nutricion.json").write_text(json.dumps(fichas, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
