@@ -16,6 +16,13 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           VENTANA: "08:00-23:30"
         run: python3 publicar_telegram.py
+      - name: Destacados del mensaje fijado (una vez por semana, lo mira el script)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 bienvenida.py
 
   # 07/12/2026: videos de producto (reels/cola.json) a Facebook y Telegram. Como mucho 1 por disparo.
   reels:

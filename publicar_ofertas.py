@@ -12,6 +12,7 @@ import os
 import subprocess
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -24,6 +25,10 @@ TAG = "freidorastelegram-21"
 # Se turnan los tipos de producto (si no hay ninguno rebajado del tipo, vale cualquiera).
 TIPOS = ("freidora", "accesorio", "doble", "horno")
 REPETIR_TRAS = 5  # dias
+COMPARTIR = "https://t.me/share/url?" + urllib.parse.urlencode({
+    "url": "https://t.me/recetasdeairfryer_es",
+    "text": "Recetas y ofertas para la freidora de aire. En el mensaje fijado hay un PDF gratis con los tiempos por marca.",
+}, quote_via=urllib.parse.quote)
 
 
 def franja_pendiente(ahora, hechas):
@@ -46,14 +51,14 @@ def euros(centimos):
     return f"{centimos / 100:,.2f}".replace(",", " ").replace(".", ",").replace(" ", ".") + " €"
 
 
-def mensaje(p):
+def mensaje(p, hora=""):
     titulo = p["t"] if len(p["t"]) <= 110 else p["t"][:110].rsplit(" ", 1)[0] + "…"
     antes = f"  <s>{euros(p['antes'])}</s>" if p.get("antes") else ""
     url = f"https://www.amazon.es/dp/{p['a']}?tag={TAG}"
     return {
         "photo": p["img"],
-        "caption": (f"🔥 <b>-{p['d']} % hoy</b>\n{html.escape(titulo)}\n\n<b>{euros(p['p'])}</b>{antes}\n\n"
-                    "Precio de Amazon.es esta mañana; puede cambiar.\n🌐 Recetas y más ofertas: https://recetasdeairfryer.com\nℹ️ Los botones son enlaces de afiliado."),
+        "caption": (f"🔥 <b>-{p['d']} % en Amazon</b>\n{html.escape(titulo)}\n\n<b>{euros(p['p'])}</b>{antes}\n\n"
+                    f"Precio de Amazon.es hoy{f' a las {hora}' if hora else ''}; puede cambiar.\n" "🌐 Recetas y más ofertas: https://recetasdeairfryer.com\nℹ️ Los botones son enlaces de afiliado."),
         "parse_mode": "HTML",
         "reply_markup": {"inline_keyboard": [
             [{"text": "🛒 Ver en Amazon.es", "url": url}],
@@ -61,6 +66,7 @@ def mensaje(p):
               f"AssociateTag={TAG}&ASIN.1={p['a']}&Quantity.1=1"}],
             [{"text": "🔥 Todas las ofertas de hoy",
               "url": "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=social&utm_campaign=ofertas#ofertas"}],
+            [{"text": "📤 Enviar a quien tenga freidora de aire", "url": COMPARTIR}],
         ]},
     }
 
@@ -99,7 +105,7 @@ def main():
     if not p:
         print("No hay ofertas nuevas.")
         return
-    cuerpo = mensaje(p)
+    cuerpo = mensaje(p, datos.get("h", ""))
     if prueba:
         print(f"[{franja}] {p['a']}\n{cuerpo['caption']}\n{cuerpo['photo']}")
         return
