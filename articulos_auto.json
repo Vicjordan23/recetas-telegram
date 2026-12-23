@@ -53,6 +53,12 @@
    "id": 15512,
    "url": "https://recetasdeairfryer.com/cosori-6-2l-o-5-7l-cual-elegir/",
    "estado": "publish"
+  },
+  "B0DVLGQX5N|B0FT1M1N65": {
+   "fecha": "2026-12-23",
+   "id": 16100,
+   "url": "https://recetasdeairfryer.com/mellerware-crunchy-glass-o-crunchy-plus-cual-elegir/",
+   "estado": "publish"
   }
  },
  "descartadas": {
@@ -183,6 +189,42 @@
   "B0D25YFS8F|B0DM94G3P2|B0DSG1R8B7|B0H1WNK57C": {
    "fecha": "2026-12-22",
    "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
+  },
+  "B09T7517NG|B0D25YFS8F|B0DSG1R8B7|B0H1WNK57C": {
+   "fecha": "2026-12-23",
+   "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
+  },
+  "B07N8N6C85|B08KDTDBN2|B0CKFKTBZH|B0H7SNQTGM": {
+   "fecha": "2026-12-23",
+   "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
+  },
+  "B0D31YC68D|B0DYP7FWS2|B0GL912DD1|B0GT69QK86": {
+   "fecha": "2026-12-23",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0FBM7X8BY|B0HHN8SJPF": {
+   "fecha": "2026-12-23",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0BPYX2TGJ|B0CLRWNB7H": {
+   "fecha": "2026-12-23",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B07PFQ9LRK|B0CG6DL1RL": {
+   "fecha": "2026-12-23",
+   "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
+  },
+  "B0BGY7CXMJ": {
+   "fecha": "2026-12-23",
+   "motivo": "Ya tiene análisis publicado."
+  },
+  "B0H4W4N92Y": {
+   "fecha": "2026-12-23",
+   "motivo": "Ya tiene análisis publicado."
+  },
+  "B0BQ1DJ65N": {
+   "fecha": "2026-12-23",
+   "motivo": "Ya tiene análisis publicado."
   }
  },
  "revisados": {
@@ -1629,7 +1671,8 @@
    "fecha": "2026-12-18",
    "review": true,
    "posts": [
-    13475
+    13475,
+    16100
    ]
   },
   "B0832WLDLC": {
@@ -2253,7 +2296,9 @@
   "B0DVLGQX5N": {
    "fecha": "2026-12-18",
    "review": false,
-   "posts": []
+   "posts": [
+    16100
+   ]
   },
   "B09NRBPJ4L": {
    "fecha": "2026-12-18",
@@ -2470,6 +2515,31 @@
     9659,
     8341,
     8210
+   ]
+  },
+  "B0DGGVXWJB": {
+   "fecha": "2026-12-23",
+   "review": true,
+   "posts": [
+    12483,
+    12480,
+    9659
+   ]
+  },
+  "B093SYLLVB": {
+   "fecha": "2026-12-23",
+   "review": true,
+   "posts": [
+    5092
+   ]
+  },
+  "B0CLS65CNF": {
+   "fecha": "2026-12-23",
+   "review": true,
+   "posts": [
+    12797,
+    9659,
+    8542
    ]
   }
  }
