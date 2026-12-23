@@ -1,2 +1,4 @@
 # Una foto por línea (nombre o nombre:semilla); sin ninguna, todas. Cambiar este archivo lanza el workflow.
-# 23/12, segunda vez: a la primera le faltaba el conversor de JPG
+# 23/12: adornos dorados en las magdalenas y trozos raros en la tortilla (la buena sustituye a la de 51310073520)
+magdalenas-sin-huevo-freidora-de-aire:21
+tortilla-de-patatas-vegana-freidora-de-aire:21
