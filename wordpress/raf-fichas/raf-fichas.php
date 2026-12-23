@@ -118,3 +118,10 @@ add_action(
 		}
 	}
 );
+
+/** La caché guarda las páginas enteras: al activar o quitar el plugin hay que vaciarla. */
+function raff_vaciar_cache() {
+	do_action( 'litespeed_purge_all' );
+}
+register_activation_hook( __FILE__, 'raff_vaciar_cache' );
+register_deactivation_hook( __FILE__, 'raff_vaciar_cache' );
