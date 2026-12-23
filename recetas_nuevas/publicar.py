@@ -118,8 +118,18 @@ def comprobar(html, existentes):
 
 def pedir(ruta, cab, datos=None, **mas):
     cuerpo = None if datos is None else datos if isinstance(datos, bytes) else json.dumps(datos).encode()
-    return json_de(f"{WEB}/wp-json/wp/v2/{ruta}", cabeceras={**cab, "Content-Type": "application/json", **mas},
-                   datos=cuerpo, metodo="POST" if cuerpo is not None else None)
+    for intento in range(1, 6):
+        time.sleep(2)  # WordPress.com corta (429) si las peticiones van muy seguidas
+        try:
+            return json_de(f"{WEB}/wp-json/wp/v2/{ruta}", cabeceras={**cab, "Content-Type": "application/json", **mas},
+                           datos=cuerpo, metodo="POST" if cuerpo is not None else None)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or intento == 5:
+                raise
+            espera = e.headers.get("Retry-After") or ""
+            espera = min(int(espera), 300) if espera.isdigit() else 60 * intento
+            print(f"Demasiadas peticiones: espero {espera} s", flush=True)
+            time.sleep(espera)
 
 
 def por_slug(tipo, slug, cab, campos="id,slug"):
@@ -131,9 +141,11 @@ def subir_fotos(r, carpeta, cab):
     """({nombre: dirección}, id de la portada). La foto ya subida se reutiliza."""
     n, fotos, destacada = nombre(r["slug"]), {}, 0
     for foto, alt in [(f"{n}-freidora-de-aire", r["titulo"])] + [(f"{n}-paso-{i}", p[2]) for i, p in enumerate(r["pasos"], 1)]:
-        ya = pedir(f"media?slug={foto}&_fields=id,source_url", cab)
+        ya = pedir(f"media?slug={foto}&_fields=id,source_url,alt_text", cab)
         if ya:
             m = ya[0]
+            if not m["alt_text"]:  # se subió, pero el corte llegó antes de ponerle el texto
+                pedir(f"media/{m['id']}", cab, {"alt_text": alt, "title": f"IA: {alt}"})
         else:
             m = pedir("media", cab, (carpeta / f"{foto}.jpg").read_bytes(),
                       **{"Content-Type": "image/jpeg", "Content-Disposition": f'attachment; filename="{foto}.jpg"'})
