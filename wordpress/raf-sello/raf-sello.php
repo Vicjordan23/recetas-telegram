@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: RAF Sello (hora de los precios de Amazon)
- * Description: Amazon Afiliados pide la fecha y la hora junto a los precios y una declaración. Este plugin las añade al mostrar la página, encima de cada grupo de tarjetas con precio y en el pie. No modifica nada guardado: al desactivarlo la web queda como antes.
- * Version: 1.0.1
+ * Description: Amazon Afiliados pide la fecha y la hora junto a los precios y una declaración. Este plugin las añade al mostrar la página, encima de cada grupo de tarjetas con precio y en el pie. También cambia la cuenta atrás de las ofertas por «Ofertas revisadas hoy». No modifica nada guardado: al desactivarlo la web queda como antes.
+ * Version: 1.1.0
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -77,6 +77,19 @@ function rafh_pagina( $html, $d ) {
 	return substr_replace( $salida, $aviso, $fin, 0 );
 }
 
+/**
+ * RAF Chollo pone «solo valen hoy · terminan en» con una cuenta atrás, pero Amazon no asegura que las ofertas acaben hoy.
+ * El texto servido lleva la fecha, porque la página puede quedar en caché; su script pone «hoy» solo si los datos son de hoy.
+ */
+function rafh_sin_cuenta_atras( $html ) {
+	$cambios = array(
+		'~⏱ Ofertas de HOY \((\d\d/\d\d)\): solo valen hoy · terminan en <b class="raf2-cuenta">[^<]*</b>~u' => '✅ Ofertas revisadas el $1',
+		'~p\.innerHTML\s*=\s*\'⏱ Ofertas de HOY[^;}]*~u' => "p.textContent='✅ Ofertas revisadas hoy ('+dm+')'",
+		'~(tic\(\);\s*)setInterval\(\s*tic\s*,\s*1000\s*\);~' => '$1',
+	);
+	return preg_replace( array_keys( $cambios ), array_values( $cambios ), $html ) ?? $html;
+}
+
 add_action(
 	'template_redirect',
 	function () {
@@ -85,6 +98,7 @@ add_action(
 		}
 		ob_start(
 			function ( $html ) {
+				$html = rafh_sin_cuenta_atras( $html );
 				return false === strpos( $html, 'class="raf2-precio"><b>' ) ? $html : rafh_pagina( $html, rafh_datos() );
 			}
 		);
