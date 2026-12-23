@@ -10,12 +10,13 @@
 - papel: en las entradas de mejoras/papel.json, cambia el papel que Amazon da sin precio por otro parecido (100 hojas de
   20-24 cm) que sí se vende. Si la entrada habla del papel viejo, el JSON trae sus textos nuevos; si va vacía, solo se
   cambia el enlace.
+- clics: cambia los textos de mejoras/clics.json (tablas, botones y enlaces de las entradas más vistas, 23/12/2026).
 
 Antes de tocar una entrada guarda su contenido en respaldo/<id>.json (el workflow lo sube como artefacto) y repetirlo no
 hace nada: lo ya cambiado se salta. --restaurar deja las entradas de respaldo/ como estaban, salvo las que se hayan
 editado después.
 
-Uso: python3 mejoras_recetas.py opiniones|juntar|accesorios|papel|--restaurar [--prueba] [--maximo N] [--solo slug,slug]
+Uso: python3 mejoras_recetas.py opiniones|juntar|accesorios|papel|clics|--restaurar [--prueba] [--maximo N] [--solo slug,slug]
   --prueba lee la web pública y no necesita claves.
 """
 import argparse
@@ -213,7 +214,7 @@ def restaurar(cab, prueba):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("modo", nargs="?", choices=["opiniones", "juntar", "accesorios", "papel"])
+    ap.add_argument("modo", nargs="?", choices=["opiniones", "juntar", "accesorios", "papel", "clics"])
     ap.add_argument("--restaurar", action="store_true")
     ap.add_argument("--prueba", action="store_true")
     ap.add_argument("--maximo", type=int, default=0)
@@ -230,7 +231,7 @@ def main():
     elif o.modo in ("opiniones", "juntar"):
         plan = {f.stem: None for f in (DATOS / o.modo).glob("*.json")}
     else:
-        plan = json.loads((DATOS / "papel.json").read_text(encoding="utf-8"))
+        plan = json.loads((DATOS / f"{o.modo}.json").read_text(encoding="utf-8"))
     solo = set(filter(None, o.solo.split(",")))
     nombres = sorted(plan)
     consultas = ["slug=" + ",".join(nombres[i:i + 20]) for i in range(0, len(nombres), 20)]
@@ -243,7 +244,8 @@ def main():
             despues = {"opiniones": lambda: poner_opiniones(slug, antes),
                        "juntar": lambda: poner_opiniones(slug, antes, "juntar"),
                        "accesorios": lambda: poner_accesorios(plan[slug], antes),
-                       "papel": lambda: poner_papel(plan[slug], antes)}[o.modo]()
+                       "papel": lambda: poner_papel(plan[slug], antes),
+                       "clics": lambda: poner_papel(plan[slug], antes)}[o.modo]()
             if despues is None or despues == antes:
                 iguales += 1
                 continue
