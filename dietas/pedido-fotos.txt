@@ -1,0 +1,1 @@
+# Una foto por línea (nombre o nombre:semilla); sin ninguna, todas. Cambiar este archivo lanza el workflow.
