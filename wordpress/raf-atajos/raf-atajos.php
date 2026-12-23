@@ -142,7 +142,7 @@ function rafat_sin_oferta( $html ) {
 			list( $asin, $d ) = $otra;
 			$dia              = gmdate( 'd/m', strtotime( $o['f'] ) );
 			$dato             = rafat_dato( $asin, $d[0] );
-			return $m[0] . '<aside class="rafat-caja rafat-otra" data-nosnippet><p>El ' . $dia . ' no vimos oferta de este modelo en Amazon. <b>Parecida y con oferta:</b></p><ul><li><span class="rafat-nom"><b><a href="'
+			return $m[0] . '<aside class="rafat-caja rafat-otra" data-nosnippet><p>El ' . $dia . ' no vimos oferta de este modelo en Amazon. <b>De tamaño parecido y con oferta:</b></p><ul><li><span class="rafat-nom"><b><a href="'
 				. esc_url( home_url( '/' . $d[3] . '/' ) ) . '">' . esc_html( $d[0] ) . '</a></b>' . ( $dato ? '<small>' . esc_html( $dato ) . '</small>' : '' ) . '</span>'
 				. rafat_enlace( $asin, has_category( 'guias' ) ? 'freidorasguia-21' : 'freidorasresena-21', 'atajo-parecida', $d[0] ) . '</li></ul></aside>';
 		},
