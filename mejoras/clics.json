@@ -35,8 +35,8 @@
  ],
  "almendras-tostadas-en-freidora-de-aire": [
   [
-   "<div class=\"af-specs\">\n<table class=\"af-specs-table\">\n<tbody>\n<tr><th scope=\"col\"><strong>Tipo</strong>",
-   "<div class=\"af-specs\" style=\"padding:12px 6px\">\n<table class=\"af-specs-table\">\n<tbody>\n<tr><th scope=\"col\"><strong>Tipo</strong>"
+   "<div class=\"af-specs\" style=\"padding:12px 6px\">\n<table class=\"af-specs-table\">\n<tbody>\n<tr><th scope=\"col\"><strong>Tipo</strong></th><th scope=\"col\"><strong>Temperatura</strong>",
+   "<div class=\"af-specs\" style=\"padding:12px 6px\">\n<table class=\"af-specs-table\">\n<tbody>\n<tr><th scope=\"col\"><strong>Tipo</strong></th><th scope=\"col\"><strong>Temp.</strong>"
   ]
  ],
  "zamburinas-en-freidora-de-aire": [
