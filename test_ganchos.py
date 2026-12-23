@@ -22,7 +22,7 @@ class Ganchos(unittest.TestCase):
 
     def test_descarta_lo_que_no_se_puede_decir(self):
         malos = [g(hablado="Yo lo uso todos los días en casa."), g(hablado="¿Un chollo para tu coche eléctrico?"),
-                 g(hablado="¿Cargas a 22 kW en casa?"), g(pantalla="Una frase demasiado larga para leerla sin sonido"),
+                 g(hablado="¿Cargas a 22 kW en casa?"), g(hablado="¿Un cable de 7 m para casa?"), g(pantalla="Una frase demasiado larga para leerla sin sonido"),
                  g(formula="inventada"), g(hablado="Hola"), g(pantalla="SOLO HOY"), {}, None, "texto"]
         for malo in malos:
             self.assertIsNone(ganchos.elegir([malo], FICHA), malo)

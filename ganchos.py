@@ -168,10 +168,15 @@ def pedido(evitar=()):
     return ('"ganchos": lista de 3 ganchos, cada uno con una fórmula distinta, con la forma '
             '{"formula":"nombre de la fórmula","hablado":"de 4 a 12 palabras, natural al decirlo, se entiende en 2 segundos",'
             f'"pantalla":"lo mismo en {MAX_PANTALLA} palabras como máximo, se entiende sin sonido","nota":0}}. '
-            f"Fórmulas: {lista}. La nota va de 0 a 10: 2 puntos si nombra un problema, un modelo o una cifra de la ficha; 2 si se "
+            f"Fórmulas: {lista}. La nota va de 0 a 10: 2 puntos si nombra un problema cotidiano o un modelo concreto; 2 si se "
             "entiende sin contexto; 2 si no serviría para otro producto; 2 si deja una pregunta que el vídeo responde; 2 si suena "
-            "natural. El gancho habla del uso principal del producto, no de un detalle secundario, y no lleva saludo, precio, "
-            "rebaja, marca, prisas ni opiniones")
+            "natural. El gancho cuenta un fastidio que vive quien lo ve y que se arregla con el uso principal del producto («¿Tu coche "
+            "es un horno cuando aparcas al sol?», «Si la guarnición siempre llega fría, mira esto.»); nada de medidas, potencias ni "
+            "características, y sin saludo, precio, rebaja, marca, prisas ni opiniones")
+
+
+# Una medida no engancha y el modelo la interpreta mal («planchas de 325 mm» era el largo del serrucho)
+_MEDIDA = re.compile(r"\d\s*(?:mm|cm|m|mil[ií]metros|cent[ií]metros|metros|kw|w|vatios|v|voltios|ah|mah|nm|l|litros|kg|g|pulgadas)\b", re.I)
 
 
 def _limpio(s):
@@ -193,6 +198,8 @@ def valido(g, fuente):
     except (KeyError, TypeError, ValueError, AttributeError):
         return None
     if formula not in FORMULAS or PROHIBIDO.search(hablado) or PROHIBIDO.search(pantalla):
+        return None
+    if _MEDIDA.search(hablado + " | " + pantalla):
         return None
     if not 3 <= len(hablado.split()) <= 14 or not 2 <= len(pantalla.split()) <= MAX_PANTALLA or len(pantalla) > 40:
         return None
