@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const RAFNU_VERSION = '1.0.4';
+const RAFNU_VERSION = '1.0.5';
 const RAFNU_MENU    = 'menu-semanal-freidora-de-aire';
 const RAFNU_PAGINAS = array(
 	'proteina' => array( 'recetas-altas-en-proteina-en-freidora-de-aire', '💪', 'Con mucha proteína' ),
