@@ -2859,5 +2859,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-bascula-recetas",
+    "desde": "2026-12-26 12:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-bascula-recetas.mp4",
+    "facebook": "«De uno en uno, por favor». La báscula, el día después de Navidad 🎅⚖️\n\nHoy, pollo en la freidora. Ligerito.\n\n🌐 Más ideas ligeras en https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=video-bascula-recetas\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien hoy no quiere ni pesarse.\n\nAnimación 3D con voces creadas con IA.\n#DespuésDeNavidad #turrón #pollo #airfryer #freidoradeaire #humor",
+    "instagram": "«De uno en uno, por favor». La báscula, el día después de Navidad 🎅⚖️\n\nHoy, pollo en la freidora. Ligerito.\n\n🌐 Más ideas ligeras en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien hoy no quiere ni pesarse.\n\nAnimación 3D con voces creadas con IA.\n#DespuésDeNavidad #turrón #pollo #airfryer #freidoradeaire #humor",
+    "tiktok": "«De uno en uno, por favor». La báscula, el día después de Navidad 🎅⚖️\n\nHoy, pollo en la freidora. Ligerito.\n\n🌐 Más ideas ligeras en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien hoy no quiere ni pesarse.\n\nAnimación 3D con voces creadas con IA.\n#DespuésDeNavidad #turrón #pollo #airfryer #freidoradeaire #humor",
+    "telegram": {
+      "texto": "⚖️ «De uno en uno, por favor»\n\nLa báscula, el día después de Navidad. Hoy toca pollo en la freidora.\n\nMándaselo a quien hoy no quiere ni pesarse.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=%E2%9A%96%EF%B8%8F%20%C2%ABDe%20uno%20en%20uno%2C%20por%20favor%C2%BB"
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=video-bascula-recetas"
+        ]
+      ]
+    }
   }
 ]
