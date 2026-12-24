@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: RAF Telegram (invitación al canal)
- * Description: Añade un botón visible al canal de Telegram en recetas, guías y opiniones, y una tarjeta pequeña que sale una vez por visita cuando la persona se va. No modifica nada guardado: al desactivarlo la web queda como antes.
- * Version: 1.0.0
+ * Description: Añade un botón visible al canal de Telegram en recetas, guías y opiniones, y una tarjeta pequeña que sale una vez por visita cuando la persona se va. También pone, al final, un enlace para elegir la web entre las favoritas de Google. No modifica nada guardado: al desactivarlo la web queda como antes.
+ * Version: 1.2.0
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -11,7 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const RAFT_CANAL = 'https://t.me/recetasdeairfryer_es';
+const RAFT_CANAL  = 'https://t.me/recetasdeairfryer_es';
+const RAFT_GOOGLE = 'https://www.google.com/preferences/source?q=recetasdeairfryer.com';
 
 function raft_boton( $pos ) {
 	return '<a class="raft-boton" href="' . RAFT_CANAL . '" target="_blank" rel="noopener" data-raf="telegram" data-telegram="' . $pos . '">'
@@ -20,9 +21,14 @@ function raft_boton( $pos ) {
 
 /** El bloque no sale en los fragmentos de Google (data-nosnippet): es una invitación, no parte de la receta. */
 function raft_bloque( $pos ) {
-	return '<aside class="raft-bloque" data-nosnippet aria-label="Canal de Telegram"><div><p class="raft-titulo">¿Cuánto tiempo pone tu freidora?</p>'
-		. '<p>En nuestro Telegram tienes fijado un PDF gratis con los tiempos y temperaturas de Cosori, Cecotec, Philips y Moulinex, y cada día recetas y ofertas.</p></div>'
+	return '<aside class="raft-bloque" data-nosnippet aria-label="Canal de Telegram"><div><p class="raft-titulo">¿Y mañana qué cocinas?</p>'
+		. '<p>Cada día te mandamos recetas de freidora de aire por Telegram, y también ofertas. Al entrar tienes un PDF gratis con los tiempos de Cosori, Cecotec, Philips y Moulinex.</p></div>'
 		. raft_boton( $pos ) . '</aside>';
+}
+
+/** Enlace a la página de Google donde cada persona elige sus webs favoritas. */
+function raft_google() {
+	return '<p class="raft-google" data-nosnippet>¿Te ha servido? <a href="' . RAFT_GOOGLE . '" target="_blank" rel="noopener" data-raf="google-favoritos">Añádenos a tus favoritos de Google</a> para encontrarnos más fácil la próxima vez.</p>';
 }
 
 /** Un bloque arriba (antes de los pasos, o de la segunda sección si no hay pasos) y otro al terminar. */
@@ -35,6 +41,9 @@ function raft_poner( $html ) {
 	}
 	// Con los pasos en primer lugar (guías de tiempos) el bloque va después, para no tapar lo que se busca.
 	$arriba = false !== $pasos && $pasos > $primera ? $pasos : strpos( $html, $seccion, $primera + 1 );
+	// Una entrada puede marcar su sitio con <!--raft-aqui--> (p. ej. para no cortar una lista de modelos).
+	$marca  = strpos( $html, '<!--raft-aqui-->' );
+	$arriba = false !== $marca ? $marca : $arriba;
 	$final  = strpos( $html, '<section class="raf-final-text' );
 	if ( false !== $final && ( false === $arriba || $final > $arriba ) ) {
 		$html = substr_replace( $html, raft_bloque( 'final' ), $final, 0 );
@@ -45,7 +54,7 @@ function raft_poner( $html ) {
 add_filter(
 	'the_content',
 	function ( $html ) {
-		return is_admin() || is_feed() || ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ? $html : raft_poner( $html );
+		return is_admin() || is_feed() || ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ? $html : raft_poner( $html ) . raft_google();
 	},
 	50
 );
@@ -59,8 +68,8 @@ add_action(
 		echo '<style>' . file_get_contents( __DIR__ . '/telegram.css' ) . '</style>'; // phpcs:ignore
 		echo '<template id="raft-salida"><aside class="raft-salida" data-nosnippet aria-label="Invitación al canal de Telegram">'
 			. '<button type="button" class="raft-cerrar" aria-label="Cerrar">×</button>'
-			. '<p class="raft-titulo">Antes de irte: los tiempos de tu freidora en PDF, gratis</p>'
-			. '<p>Está fijado en nuestro canal de Telegram, con recetas y ofertas cada día.</p>'
+			. '<p class="raft-titulo">¿Te mandamos recetas para mañana?</p>'
+			. '<p>Recetas de freidora de aire cada día en nuestro Telegram, y también ofertas. Es gratis y puedes silenciarlo.</p>'
 			. '<div class="raft-fila">' . raft_boton( 'salida' ) . '<button type="button" class="raft-dentro">Ya estoy dentro</button></div></aside></template>'; // phpcs:ignore
 		echo '<script>' . file_get_contents( __DIR__ . '/telegram.js' ) . '</script>'; // phpcs:ignore
 	},

@@ -38,3 +38,11 @@ Tercera tanda (24/12/2026), elegida por el autocompletado de Google España y po
 | Macarrones | mi-freidora.com (gratinar 3-5 min a 200 °C), okdiario.com (pasta cruda, 195 °C, 40 min) |
 
 Las rosquillas llevan «de-anis» en la dirección porque la corta ya redirige a la portada.
+
+Carnaval y Semana Santa (24/12/2026; Carnaval es el 9/2/2027 y Pascua el 28/3/2027):
+
+| Receta | Fuente |
+|---|---|
+| Orejas de Carnaval | eroski.es (200 °C, 5-6 min), deia.eus (200 °C, 5 min con una vuelta), claudiaandjulia.com (200 °C, 4-6 min) |
+| Hornazo | No hay receta publicada en freidora. Tiempo de una empanada de 16 cm: freidora-de-aire.es (180 °C, 28 min). Horno: directoalpaladar.com. Lomo pasado antes por la sartén y centro a 75 °C |
+| Mona de Pascua | pequerecetas.com (165 °C, 20 min), newluxbrand.com (160 °C, 15 + 10 min), misterfogon.com (175 °C, 12 min + 160 °C, 3 min) |

@@ -13,4 +13,6 @@ a.raft-boton:hover{background:#095f8a}
 .raft-salida button.raft-dentro{min-height:44px;padding:8px 4px;font-size:14px;text-decoration:underline}
 body:has(.raft-salida) #raf-top{display:none}
 @media(max-width:900px){.raft-salida{right:12px;bottom:76px}}
-@media print{.raft-bloque,.raft-salida{display:none}}
+p.raft-google{margin:26px 0;padding:14px 18px;border:1px solid #efd9d6;border-radius:14px;background:#fff;font-size:16px;line-height:1.5;text-align:center;color:#1c1917}
+p.raft-google a{display:inline-block;padding:4px 0;color:#7c1d14;font-weight:800;text-decoration:underline}
+@media print{p.raft-google,.raft-bloque,.raft-salida{display:none}}
