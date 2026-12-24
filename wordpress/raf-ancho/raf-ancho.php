@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Ancho (la web a todo el ancho en ordenador)
  * Description: En pantallas de 1500 px o más, recetas, guías, opiniones, listados y páginas ocupan todo el ancho: los pasos salen en tarjetas y los bloques cortos, de dos en dos. En móvil, tableta y portátil no cambia nada. No modifica el contenido guardado: al desactivarlo la web queda como antes.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */

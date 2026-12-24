@@ -1,4 +1,4 @@
-/* RAF Ancho: la web ocupa todo el ancho en ordenador. Por debajo de 1500 px (móvil, tableta y portátil) no cambia nada. */
+/* RAF Ancho: la web ocupa el ancho en ordenador, hasta 1900 px. Por debajo de 1500 px (móvil, tableta y portátil) no cambia nada. */
 @media (min-width:1500px){
 /* Marco general: sin el tope de 1420 px */
 html body.raf2-on.raf2-on .grid-container,html body.raf2-on.raf2-on #page{max-width:none!important}
@@ -60,4 +60,12 @@ body.raf2-on .raf-main-content.rafanc-rejilla>.rafanc-medio{grid-column:auto}
 body.raf2-on .raf-main-content.rafanc-rejilla>.rafanc-medio .af-faq{grid-template-columns:1fr}
 body.raf2-on .raf-main-content>.rafk-caja,body.raf2-on .raf-main-content>.rafvot{max-width:none;width:auto;margin-inline:0}
 body.raf2-on .raf-main-content>p,body.raf2-on .raf-main-content>.raf-section>p{font-size:18px}
+}
+@media (min-width:1950px){
+/* Monitores grandes: menú y contenido centrados en 1900 px, lados en rosado y líneas de texto cómodas de leer.
+   Las clases repetidas suben la prioridad por encima de la regla de la portada. */
+html body.raf2-on.raf2-on.raf2-on.raf2-on{background:#fbf1f0!important}
+html body.raf2-on.raf2-on.raf2-on.raf2-on #page#page{max-width:1900px!important;margin-inline:auto!important;background:#fff!important;box-shadow:0 0 0 1px #ead9d6}
+body.raf2-on .raf2-cab,body.raf2-on .raf2-tira{max-width:1900px!important;margin-inline:auto!important}
+body.raf2-on .raf-main-content>p,body.raf2-on .raf-main-content>.raf-section>p{max-width:900px}
 }
