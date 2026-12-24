@@ -1,0 +1,12 @@
+# RAF Atajos
+
+Cuatro ayudas para llegar antes al producto. No modifica nada guardado.
+
+- **Modelos arriba**: en las guías de `datos.json` cuyo primer botón de Amazon queda lejos, un recuadro tras la cabecera con hasta 4 modelos de la propia guía, solo los que tienen oferta.
+- **Parecida con oferta**: bajo el botón de un producto que no está en `ofertas_recetas.json` (tesla-telegram), el modelo más parecido que sí está: mismo tipo, litros cercanos y, a igualdad, la misma marca. Si los datos tienen más de dos días, no sale nada.
+- **¿Estrenas freidora?**: del 25 de diciembre al 31 de enero, tras los pasos de cada receta.
+- **Tablas**: en guías y análisis se deslizan dentro de su hueco en el móvil.
+
+`datos.json` lo crea `python generar.py` con lo publicado. Repetirlo cuando haya guías o análisis nuevos, revisar los nombres y subir la versión.
+
+Clics: posiciones `atajo-guia` y `atajo-parecida`. Deshacer: desactivar el plugin.

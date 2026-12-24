@@ -1,0 +1,19 @@
+.rafat-caja{margin:18px 0;border:1px solid #7c1d14;border-radius:16px;background:#fff;overflow:hidden;font-family:Nunito,sans-serif;color:#2b2422}
+.rafat-caja p{margin:0}
+aside.rafat-caja p.rafat-tit.rafat-tit{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#7c1d14;border-bottom:3px solid #d9a441;color:#fff!important;font:700 18px/1.25 Fraunces,Georgia,serif!important}
+.rafat-ico{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#fff;font-size:17px}
+.rafat-caja ul{list-style:none;margin:0;padding:0}
+.rafat-caja li{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:10px 14px;border-bottom:1px solid #f0dedb}
+.rafat-caja li::before{content:none}
+.rafat-caja li:last-child{border-bottom:0}
+.rafat-nom{min-width:0;font-size:15px;line-height:1.3}
+.rafat-nom small{display:block;margin-top:2px;font-size:13px;color:#6b5a56}
+.rafat-nom small::first-letter{text-transform:uppercase}
+.rafat-caja a.rafat-btn{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:#ffa41c;color:#1f1300!important;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.rafat-caja a.rafat-btn:hover{background:#f08f00}
+.rafat-caja .rafat-pie{padding:8px 14px;background:#fbf1f0;font-size:12.5px;color:#6b5a56}
+.rafat-otra>p{padding:10px 14px;background:#fbf1f0;font-size:14px;line-height:1.4}
+.rafat-otra .rafat-nom a{color:#7c1d14!important}
+.rafat-estreno li{padding:0}
+.rafat-estreno li a{display:flex;gap:10px;align-items:center;width:100%;min-height:48px;padding:6px 14px;color:#7c1d14!important;font-weight:700;text-decoration:none}
+.rafat-tabla{max-width:100%;overflow-x:auto}
