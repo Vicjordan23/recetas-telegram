@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Nutrición (calorías por ración)
  * Description: Calorías, proteína, hidratos y grasa de cada receta en un recuadro y en los datos para Google; [raf_objetivo tipo="proteina|hidratos|ligeras"] hace las listas por objetivo; y el menú semanal gana recetas, calorías y filtro por objetivo. No modifica el contenido guardado: al desactivarlo desaparece todo (pasa antes a borrador sus tres páginas).
- * Version: 1.0.4
+ * Version: 1.0.5
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const RAFNU_VERSION = '1.0.4';
+const RAFNU_VERSION = '1.0.5';
 const RAFNU_MENU    = 'menu-semanal-freidora-de-aire';
 const RAFNU_PAGINAS = array(
 	'proteina' => array( 'recetas-altas-en-proteina-en-freidora-de-aire', '💪', 'Con mucha proteína' ),

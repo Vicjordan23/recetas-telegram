@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Fotos (fotos de producto sin copias)
  * Description: Las normas de Amazon Afiliados no dejan guardar sus fotos. Este plugin cambia, al mostrar la página, cada foto de producto guardada por la que da la API de Amazon ese día (con enlace a su ficha) o por una foto propia. No modifica los artículos: al desactivarlo la web vuelve a ser la de antes.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 const RAFF_ETIQUETA = 'freidoras002-21';
 const RAFF_DATOS    = 'https://raw.githubusercontent.com/vicjordan23/tesla-telegram/main/ofertas_recetas.json';
+const RAFF_SUBIDAS  = 'https://recetasdeairfryer.com/wp-content/uploads/';
 const RAFF_HORA     = 9; // Hora de Madrid a la que se piden cada día las fotos a Amazon.
 
 require_once __DIR__ . '/archivos.php';
@@ -27,8 +28,14 @@ function raff_mapa() {
 
 /** Fotos propias por tipo de producto (ya estaban en la web). Cada archivo usa siempre la misma. */
 function raff_propia( $tipo, $clave ) {
-	$g     = '2026/12/media-generation-foto-hiperrealista-para-la-ima-0-';
-	$fotos = array(
+	$fotos = raff_propias();
+	$de    = $fotos[ $tipo ] ?? $fotos['una'];
+	return RAFF_SUBIDAS . $de[ crc32( $clave ) % count( $de ) ];
+}
+
+function raff_propias() {
+	$g = '2026/12/media-generation-foto-hiperrealista-para-la-ima-0-';
+	return array(
 		'una'        => array( $g . '18fbea77-1b24-4ae3-b141-6ac056b46bd8-1024x576.webp', $g . '488b5d68-9e52-4045-9425-741bd40549dc-1024x768.webp', $g . 'd7845dc8-bfa0-4cf7-a1c7-1c1fcda4ff76-1024x768.webp', $g . '66f092ae-e7f4-42b8-a559-95817e1b88ea-1024x768.webp', $g . 'cf9120b1-bfab-436f-bb8c-99b62271a8ed-1024x576.webp', $g . 'b98e97bf-46db-4061-870a-53738ea714af-1024x768.webp', '2026/10/guia-freidora-una-cesta-grande-salmon-verduras-1024x572.jpg' ),
 		'doble'      => array( $g . '74dc0199-f753-468d-92f6-94770f6302f8-1024x576.webp', '2026/10/guia-freidora-doble-cesta-alitas-patatas-1024x572.jpg' ),
 		'vertical'   => array( '2026/10/guia-freidora-vertical-cocina-pequena-1024x572.jpg', '2026/10/guia-freidora-doble-cesta-horizontal-vs-vertical-1024x572.jpg' ),
@@ -38,8 +45,11 @@ function raff_propia( $tipo, $clave ) {
 		'termometro' => array( $g . 'a030e74b-cd90-4b7c-b73d-866677ad379c-1024x683.webp' ),
 		'cocina'     => array( $g . 'acb30c4a-7d5a-40fa-82a9-3bd25c86594b-1024x487.webp' ),
 	);
-	$de    = $fotos[ $tipo ] ?? $fotos['una'];
-	return 'https://recetasdeairfryer.com/wp-content/uploads/' . $de[ crc32( $clave ) % count( $de ) ];
+}
+
+/** ¿Es una de las fotos propias de arriba? */
+function raff_es_propia( $url ) {
+	return in_array( str_replace( RAFF_SUBIDAS, '', $url ), array_merge( ...array_values( raff_propias() ) ), true );
 }
 
 /** Hasta cuándo se pueden usar las fotos pedidas el día $f: 24 horas. */
@@ -237,8 +247,23 @@ function raff_pagina( $html ) {
 		);
 	}
 
+	// Foto que leen Google Discover y las redes: la propia a tamaño completo (Google pide 1200 px de ancho o más).
+	$grande = static function ( $m ) use ( $dato ) {
+		return preg_replace_callback(
+			'~https?:(\\\\?/)\\\\?/(?:www\.)?recetasdeairfryer\.com\\\\?/wp-content\\\\?/uploads\\\\?/\d{4}\\\\?/\d\d\\\\?/[^"\'\s()<>?&,/\\\\]+~i',
+			static function ( $u ) use ( $dato ) {
+				$clave = raff_clave( $u[0] );
+				$url   = $clave ? raff_propia( $dato( $clave )[1], $clave ) : str_replace( '\\', '', $u[0] );
+				return raff_es_propia( $url ) ? str_replace( '/', $u[1], preg_replace( '~-\d+x\d+(?=\.\w+$)~', '', $url ) ) : $u[0];
+			},
+			$m[0]
+		) ?? $m[0];
+	};
+	$antes  = $html;
+	$html   = $sigue( preg_replace_callback( '~<meta (?:property="og:image(?::secure_url)?"|name="twitter:image")[^>]*>|<script type="application/ld\+json"[^>]*>.*?</script>~is', $grande, $html ), $html );
+
 	// Lo que queda (Facebook, Google, fondos, canales RSS): foto propia, con las mismas barras que tuviera.
-	$cambiado = false;
+	$cambiado = $antes !== $html;
 	$html     = $sigue(
 		preg_replace_callback(
 			'~https?:(\\\\?/)\\\\?/(?:www\.)?recetasdeairfryer\.com\\\\?/wp-content\\\\?/uploads\\\\?/\d{4}\\\\?/\d\d\\\\?/[^"\'\s()<>?&,/\\\\]+~i',

@@ -11,6 +11,7 @@ No manda correo a los suscriptores ni publica en redes.
 
 Uso: python3 publicar.py FOTOS [--html CARPETA]    (--html: solo escribe las recetas en archivos, sin conectarse a nada)
 """
+import errno
 import json
 import re
 import sys
@@ -23,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from articulos_auto import TAG, WEB, auth, json_de  # noqa: E402
 from fotos import nombre  # noqa: E402
 from mejoras_recetas import item  # noqa: E402
+from portadas import ampliar  # noqa: E402
 from recetas import RECETAS  # noqa: E402
 
 CATEGORIA = {220: "Desayuno y merienda", 221: "Postre", 222: "Plato principal", 223: "Plato principal", 224: "Plato principal",
@@ -130,6 +132,11 @@ def pedir(ruta, cab, datos=None, **mas):
             espera = min(int(espera), 300) if espera.isdigit() else 60 * intento
             print(f"Demasiadas peticiones: espero {espera} s", flush=True)
             time.sleep(espera)
+        except urllib.error.URLError as e:  # corte de red; un POST solo se repite si no llegó a salir, para no subir nada dos veces
+            if intento == 5 or (cuerpo is not None and getattr(e.reason, "errno", None) not in (errno.ENETUNREACH, errno.ECONNREFUSED)):
+                raise
+            print(f"Sin red ({e.reason}): espero {30 * intento} s", flush=True)
+            time.sleep(30 * intento)
 
 
 def por_slug(tipo, slug, cab, campos="id,slug"):
@@ -147,7 +154,8 @@ def subir_fotos(r, carpeta, cab):
             if not m["alt_text"]:  # se subió, pero el corte llegó antes de ponerle el texto
                 pedir(f"media/{m['id']}", cab, {"alt_text": alt, "title": f"IA: {alt}"})
         else:
-            m = pedir("media", cab, (carpeta / f"{foto}.jpg").read_bytes(),
+            jpg = (carpeta / f"{foto}.jpg").read_bytes()
+            m = pedir("media", cab, ampliar(jpg) if foto.endswith("-freidora-de-aire") else jpg,
                       **{"Content-Type": "image/jpeg", "Content-Disposition": f'attachment; filename="{foto}.jpg"'})
             pedir(f"media/{m['id']}", cab, {"alt_text": alt, "title": f"IA: {alt}"})
         fotos[foto] = m["source_url"]

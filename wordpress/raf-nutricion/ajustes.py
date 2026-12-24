@@ -33,6 +33,6 @@ REESCRITAS = {
 'arroz-con-leche-cremoso-en-freidora-de-aire':['100 g de arroz','750 ml de leche','70 g de azúcar'],
 }
 # Versiones, cantidades sin cerrar o platos en los que buena parte no se come: sin tabla
-EXCLUIDAS = {'pato-a-la-naranja-en-freidora-de-aire','torreznos-crujientes-en-freidora-de-aire','bacon-crujiente-freidora-de-aire','ajos-asados-en-freidora-de-aire','pan-sin-gluten-en-freidora-de-aire','costilla-de-ternera-en-freidora-de-aire','redondo-de-ternera-en-freidora-de-aire','muslitos-de-mar-en-freidora-de-aire','salsa-de-tomates-asados-en-freidora-de-aire','perritos-calientes-en-freidora-de-aire','sandwich-cubano-en-freidora-de-aire','codillo-de-cerdo-en-freidora-de-aire','pulpo-en-freidora-de-aire'}
+EXCLUIDAS = {'careta-de-cerdo-en-freidora-de-aire','pato-a-la-naranja-en-freidora-de-aire','torreznos-crujientes-en-freidora-de-aire','bacon-crujiente-freidora-de-aire','ajos-asados-en-freidora-de-aire','pan-sin-gluten-en-freidora-de-aire','costilla-de-ternera-en-freidora-de-aire','redondo-de-ternera-en-freidora-de-aire','muslitos-de-mar-en-freidora-de-aire','salsa-de-tomates-asados-en-freidora-de-aire','perritos-calientes-en-freidora-de-aire','sandwich-cubano-en-freidora-de-aire','codillo-de-cerdo-en-freidora-de-aire','pulpo-en-freidora-de-aire'}
 # Raciones cuando la ficha de la receta no las da claras
 RACIONES = {'dorada-en-freidora-de-aire':'2','filetes-rusos-en-freidora-de-aire':'4','brochetas-de-carne-en-freidora-de-aire':'4','presa-iberica-en-freidora-de-aire':'4','secreto-de-cerdo-en-freidora-de-aire':'4'}
