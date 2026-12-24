@@ -6,6 +6,9 @@ de etiqueta por 100 g para lo que no está en la tabla USDA (morcilla, turrón b
 """
 
 ALIMENTOS = [
+('oreja',r'oreja de cerdo','Pork, fresh, variety meats and by-products, ears, frozen, cooked, simmered',0,1),
+('rodaballo',r'rodaballo','Fish, turbot, european, raw',0,.9),
+('emperador',r'emperador|pez espada','Fish, swordfish, raw',0,.95),
 ('atunlata',r'latas? de atun','Fish, tuna, light, canned in oil, drained solids',56,1),
 ('aceitesp',r'aceite.*(spray|pulveriz)|spray.*aceite','Oil, olive, salad or cooking',5,1),
 ('aceite',r'\baceite|aove','Oil, olive, salad or cooking',10,1),
