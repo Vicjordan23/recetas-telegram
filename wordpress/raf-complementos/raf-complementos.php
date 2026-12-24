@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Complementos (accesorios en las recetas)
  * Description: En las tarjetas «Lo que necesitas para esta receta» pone los accesorios que usa cada receta (termómetro, molde, papel, aceitera…) en vez de otra freidora. Va aparte de RAF Chollo: al desactivarlo vuelven las tarjetas de antes.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -41,6 +41,11 @@ function rafc_fijos() {
 		'cochinillo-en-freidora-de-aire'         => array( 'asins' => array( 'B01LXI5HYH', 'B07MQ2CT98', 'B0D25YFS8F' ) ),
 		'zamburinas-en-freidora-de-aire'         => array( 'asins' => array( 'B07MQ2CT98' ), 'tras_lista' => true ),
 		'almendras-tostadas-en-freidora-de-aire' => array( 'asins' => array( 'B0D3VCV459', 'B0D25YFS8F' ) ),
+		// 24/12/2026, carnes: el papel solo sale donde la receta lo usa (paletilla).
+		'entrecot-de-ternera-en-freidora-de-aire' => array( 'asins' => array( 'B01LXI5HYH', 'B07MQ2CT98', 'B0D25YFS8F' ) ),
+		'lomo-relleno-en-freidora-de-aire'       => array( 'asins' => array( 'B01LXI5HYH', 'B07MQ2CT98' ) ),
+		'paletilla-de-cordero-en-freidora-de-aire' => array( 'asins' => array( 'B01LXI5HYH', 'B07MQ2CT98', 'B0D3VCV459' ) ),
+		'pierna-de-cordero-en-freidora-de-aire'  => array( 'asins' => array( 'B01LXI5HYH', 'B07MQ2CT98' ) ),
 	);
 }
 
