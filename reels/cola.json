@@ -2744,5 +2744,22 @@
       "hablado": "¿Cómo hacer dos recetas a la vez sin mezclar sabores?",
       "pantalla": "¿DOS RECETAS SIN MEZCLAR SABORES?"
     }
+  },
+  {
+    "id": "video-reyes-recetas",
+    "desde": "2026-12-24 15:15",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-reyes-recetas.mp4",
+    "facebook": "Cámara de la cocina, noche de Reyes. Mira quién entra a por las croquetas 👑🐪\n\nLas croquetas de jamón, a 200 grados y 8 minutos.\n\n🌐 La receta está en https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=reyes-2027\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien hace las mejores croquetas de tu casa.\n\nAnimación 3D con voces creadas con IA.\n#ReyesMagos #NocheDeReyes #croquetas #airfryer #freidoradeaire",
+    "instagram": "Cámara de la cocina, noche de Reyes. Mira quién entra a por las croquetas 👑🐪\n\nLas croquetas de jamón, a 200 grados y 8 minutos.\n\n🌐 La receta está en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien hace las mejores croquetas de tu casa.\n\nAnimación 3D con voces creadas con IA.\n#ReyesMagos #NocheDeReyes #croquetas #airfryer #freidoradeaire",
+    "tiktok": "Cámara de la cocina, noche de Reyes. Mira quién entra a por las croquetas 👑🐪\n\nLas croquetas de jamón, a 200 grados y 8 minutos.\n\n🌐 La receta está en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien hace las mejores croquetas de tu casa.\n\nAnimación 3D con voces creadas con IA.\n#ReyesMagos #NocheDeReyes #croquetas #airfryer #freidoradeaire",
+    "telegram": {
+      "texto": "👑 Los Reyes Magos, pillados por la cámara de la cocina\n\nVenían a dejar los regalos y se fueron a por las croquetas.\n\nMándaselo a quien hace las mejores croquetas de tu casa.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=reyes-2027"
+        ]
+      ]
+    }
   }
 ]
