@@ -1894,8 +1894,9 @@
   },
   "video-reyes-recetas": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-24 14:31 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-24 14:31 UTC",
+      "id": "1065276429156555"
     }
   }
 }
