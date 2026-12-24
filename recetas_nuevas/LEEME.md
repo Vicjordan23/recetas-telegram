@@ -1,5 +1,7 @@
 # Recetas nuevas: de dónde salen los tiempos
 
+`fotos_elegidas.txt` es lo que se pasa al flujo «publicar» de la segunda tanda.
+
 Son tiempos contrastados en la web, no cocinados por nosotros. Textos propios. Segunda tanda (24/12/2026):
 
 | Receta | Fuente |
