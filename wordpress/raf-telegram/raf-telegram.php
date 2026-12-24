@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Telegram (invitación al canal)
  * Description: Añade un botón visible al canal de Telegram en recetas, guías y opiniones, y una tarjeta pequeña que sale una vez por visita cuando la persona se va. También pone, al final, un enlace para elegir la web entre las favoritas de Google. No modifica nada guardado: al desactivarlo la web queda como antes.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -57,6 +57,23 @@ add_filter(
 		return is_admin() || is_feed() || ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ? $html : raft_poner( $html ) . raft_google();
 	},
 	50
+);
+
+/** La barra azul de arriba sale de un fragmento de código de la web: aquí solo se le cambia el texto, para que ofrezca recetas. */
+add_action(
+	'template_redirect',
+	function () {
+		ob_start(
+			static function ( $html ) {
+				return str_replace(
+					array( '<span class="raf-tgbar-t">ÚNETE AL CANAL DE TELEGRAM</span>', '<span class="raf-tgbar-s">Las mejores ofertas del día para tu freidora</span>' ),
+					array( '<span class="raf-tgbar-t">RECETAS CADA DÍA EN TELEGRAM</span>', '<span class="raf-tgbar-s">Y las ofertas del día para tu freidora</span>' ),
+					$html
+				);
+			}
+		);
+	},
+	1
 );
 
 add_action(
