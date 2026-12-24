@@ -14,6 +14,11 @@ import urllib.request
 
 from publicar_reels import AQUI, FORMATO, VIGENCIA, Fallo, ahora_madrid, datetime, escribir, leer
 
+# 24/12, decisión de vic: en este TikTok solo salen los reels 3D de humor. TikTok restringió uno del espacio por «baja
+# calidad o no original» y la cuenta estaba a 0 vistas. Los demás siguen en FB, IG, YouTube y Telegram.
+# Para volver a publicarlos todos: SOLO = ("",)
+SOLO = ("video-",)
+
 MUTACION = """mutation($input: CreatePostInput!) { createPost(input: $input) {
  ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }"""
 
@@ -96,6 +101,8 @@ def main(args):
         if desde.date() != ahora.date():  # 18/12: un reel solo sale el día en que se creó (su precio es de ese día); nada de reintentos al día siguiente
             continue
         if (m := __import__("re").search(r"\d{4}-\d{2}-\d{2}", e["id"])) and m.group(0) != e["desde"][:10]:  # su fecha no es la de salida: el vídeo lleva el precio de otro día
+            continue
+        if not e["id"].startswith(SOLO):
             continue
         if e.get("tiktok") and e["id"] not in estado and desde <= ahora <= desde + VIGENCIA:
             canal = canal_tiktok()["id"]
