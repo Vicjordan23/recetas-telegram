@@ -2838,5 +2838,26 @@
       "hablado": "Si pierdes calor al mirar cómo va la comida, mira esto.",
       "pantalla": "¿PIERDES CALOR AL MIRAR?"
     }
+  },
+  {
+    "id": "video-navidad-recetas",
+    "desde": "2026-12-25 12:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-navidad-recetas.mp4",
+    "facebook": "El pavo ha visto el menú de hoy y se ha puesto unos cuernos de reno 🦃🎄\n\nCroquetas, patatas y gambones: hoy cocina él.\n\n🌐 Las recetas están en https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=video-navidad-recetas\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien cocina hoy en tu casa.\n\nAnimación 3D con voces creadas con IA.\n#Navidad #ComidaDeNavidad #pavo #airfryer #freidoradeaire #humor",
+    "instagram": "El pavo ha visto el menú de hoy y se ha puesto unos cuernos de reno 🦃🎄\n\nCroquetas, patatas y gambones: hoy cocina él.\n\n🌐 Las recetas están en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien cocina hoy en tu casa.\n\nAnimación 3D con voces creadas con IA.\n#Navidad #ComidaDeNavidad #pavo #airfryer #freidoradeaire #humor",
+    "tiktok": "El pavo ha visto el menú de hoy y se ha puesto unos cuernos de reno 🦃🎄\n\nCroquetas, patatas y gambones: hoy cocina él.\n\n🌐 Las recetas están en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien cocina hoy en tu casa.\n\nAnimación 3D con voces creadas con IA.\n#Navidad #ComidaDeNavidad #pavo #airfryer #freidoradeaire #humor",
+    "telegram": {
+      "texto": "🦃 El pavo tiene un plan para no ser la comida\n\nSpoiler: hoy se comen croquetas, patatas y gambones.\n\nMándaselo a quien cocina hoy en tu casa.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=%F0%9F%A6%83%20El%20pavo%20tiene%20un%20plan%20para%20no%20ser%20la%20comida"
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=video-navidad-recetas"
+        ]
+      ]
+    }
   }
 ]
