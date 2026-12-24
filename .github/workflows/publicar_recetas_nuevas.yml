@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       ejecuciones:
-        description: "Números de las ejecuciones de fotos, separados por espacios. También «-foto» (dejarla fuera) y «foto=otra» (copiar otra)"
+        description: "Números de las ejecuciones de fotos, separados por espacios. También «-foto» (dejarla fuera) y «foto=otra» (copiar otra) y «foto@ejecución-máquina» (elegir una de varias)"
         required: true
 
 permissions:
@@ -34,10 +34,11 @@ jobs:
           mkdir -p fotos
           for id in $EJECUCIONES; do
             case "$id" in -[a-z]*) rm -f "fotos/${id#-}.jpg"; continue;; esac
+            case "$id" in [a-z]*@[0-9]*-[0-9]*) v="${id#*@}"; cp "bajada-${v%-*}/fotos-${v#*-}/${id%%@*}.jpg" fotos/; continue;; esac
             case "$id" in [a-z]*=[a-z]*) cp "fotos/${id#*=}.jpg" "fotos/${id%%=*}.jpg"; continue;; esac
             case "$id" in *[!0-9]*) echo "::error::número de ejecución no válido"; exit 1;; esac
             gh run download "$id" -R "$GITHUB_REPOSITORY" -D "bajada-$id"
-            cp bajada-"$id"/*/*.jpg fotos/
+            for f in bajada-"$id"/*/*.jpg; do cp "$f" fotos/; done  # de una en una: hay fotos repetidas
           done
           ls fotos | wc -l  # «-nombre» quita una foto: su receta no se publica hasta tenerla; «foto=otra» copia otra
       - name: Publicar

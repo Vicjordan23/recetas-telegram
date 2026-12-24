@@ -2,6 +2,9 @@
 
 # Ingredientes reescritos cuando el texto de la receta no se deja leer solo. Una lista vacía la deja sin tabla.
 REESCRITAS = {
+'flan-de-pistachos-en-freidora-de-aire':['80 g de azúcar','300 ml de leche entera','3 huevos','70 g de azúcar','50 g de pistachos'],
+'rollitos-crujientes-de-tarta-de-queso-y-fresas-en-air-fryer':['225 g de queso crema','60 g de azúcar','200 g de fresas','11 obleas de rollito','Aceite de oliva en spray'],
+'bombas-de-tarta-de-manzana-en-air-fryer':['2 manzanas','20 g de mantequilla','40 g de azúcar moreno','230 g de hojaldre','40 g de mantequilla','60 g de azúcar'],
 'patatas-asadas-en-freidora-de-aire':['950 g de patatas','20 g de aceite','2 dientes de ajo'],
 'granola-en-freidora-de-aire':['150 g de avena en copos','75 g de avellanas','30 g de semillas de chía','70 g de miel','30 ml de aceite'],
 'magdalenas-sin-huevo-en-freidora-de-aire':['230 g de harina','200 ml de bebida de soja','120 g de azúcar','80 ml de aceite'],
@@ -26,10 +29,10 @@ REESCRITAS = {
 'rabo-de-toro-en-freidora-de-aire':[],
 'empanadillas-de-manzana-estilo-americano-en-freidora-de-aire':['2 láminas de hojaldre','3 manzanas','60 g de azúcar','20 g de mantequilla','1 huevo','80 g de azúcar glas'],
 'pretzels-caseros-en-freidora-de-aire-crujientes-y-con-sal-gorda':['500 g de harina','30 g de mantequilla','1 cucharada de azúcar','1 huevo'],
+'pisto-en-freidora-de-aire':['1 calabacín','270 g de berenjena','2 pimientos','1 cebolla','250 g de tomate triturado','3 cucharadas de aceite'],
+'arroz-con-leche-cremoso-en-freidora-de-aire':['100 g de arroz','750 ml de leche','70 g de azúcar'],
 }
 # Versiones, cantidades sin cerrar o platos en los que buena parte no se come: sin tabla
-EXCLUIDAS = {'pato-a-la-naranja-en-freidora-de-aire','torreznos-crujientes-en-freidora-de-aire','bacon-crujiente-freidora-de-aire','ajos-asados-en-freidora-de-aire','pan-sin-gluten-en-freidora-de-aire','costilla-de-ternera-en-freidora-de-aire','redondo-de-ternera-en-freidora-de-aire','muslitos-de-mar-en-freidora-de-aire','salsa-de-tomates-asados-en-freidora-de-aire','perritos-calientes-en-freidora-de-aire','sandwich-cubano-en-freidora-de-aire','codillo-de-cerdo-en-freidora-de-aire','pulpo-en-freidora-de-aire',
-# A estas les faltan ingredientes principales en la lista publicada
-'flan-de-pistachos-en-freidora-de-aire','rollitos-crujientes-de-tarta-de-queso-y-fresas-en-air-fryer','bombas-de-tarta-de-manzana-en-air-fryer','pan-de-ajo-con-tortitas-de-maiz-en-air-fryer'}
+EXCLUIDAS = {'pato-a-la-naranja-en-freidora-de-aire','torreznos-crujientes-en-freidora-de-aire','bacon-crujiente-freidora-de-aire','ajos-asados-en-freidora-de-aire','pan-sin-gluten-en-freidora-de-aire','costilla-de-ternera-en-freidora-de-aire','redondo-de-ternera-en-freidora-de-aire','muslitos-de-mar-en-freidora-de-aire','salsa-de-tomates-asados-en-freidora-de-aire','perritos-calientes-en-freidora-de-aire','sandwich-cubano-en-freidora-de-aire','codillo-de-cerdo-en-freidora-de-aire','pulpo-en-freidora-de-aire'}
 # Raciones cuando la ficha de la receta no las da claras
 RACIONES = {'dorada-en-freidora-de-aire':'2','filetes-rusos-en-freidora-de-aire':'4','brochetas-de-carne-en-freidora-de-aire':'4','presa-iberica-en-freidora-de-aire':'4','secreto-de-cerdo-en-freidora-de-aire':'4'}
