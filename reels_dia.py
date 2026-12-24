@@ -405,7 +405,10 @@ def subir_youtube(cfg, o, hoy, video, desde, red, titulo=None):
     desc.write_text(red["facebook"].replace("utm_source=facebook", "utm_source=youtube") if titulo else  # el de la web no lleva producto
                     f"👉 Ficha con fotos y precio: {web}\n\n" + red["tiktok"].replace(" (enlace en la bio)", "")
                     + f"\nhttps://www.amazon.es/dp/{o['asin']}?tag={cfg['tag_telegram']}\n", encoding="utf-8")
-    titulo = (titulo or f"{o['nombre']} a {euros(o['ahora'])} el {hoy[8:10]}/{hoy[5:7]} #Shorts")[:99]
+    # 24/12: con la pregunta del gancho delante; los títulos «X a 28,39 € solo hoy» se quedaban en 3-14 vistas
+    gancho = (red.get("gancho") or {}).get("hablado", "").strip()
+    titulo = titulo or (f"{gancho} {o['nombre']}" if gancho else f"{o['nombre']} a {euros(o['ahora'])} el {hoy[8:10]}/{hoy[5:7]}")
+    titulo = titulo[:90].rsplit(" ", 1)[0] + " #Shorts" if len(titulo) > 90 else titulo + " #Shorts" * ("#Shorts" not in titulo)
     r = subprocess.run([sys.executable, str(AQUI / "youtube_api.py"), "subir", str(video), "--titulo", titulo,
                         "--descripcion", str(desc), "--publicar-en", cuando, "--promocion", "--ia"])
     if r.returncode:
