@@ -65,6 +65,12 @@
    "id": 16345,
    "url": "https://recetasdeairfryer.com/cecofry-crunch-6500-o-smokin-6500-plus-cual-elegir/",
    "estado": "publish"
+  },
+  "B0D9S9Y16Y|B0FWKR2KGV": {
+   "fecha": "2026-12-24",
+   "id": 16504,
+   "url": "https://recetasdeairfryer.com/philips-airfryer-5000-o-3000-cual-elegir/",
+   "estado": "publish"
   }
  },
  "descartadas": {
@@ -259,6 +265,26 @@
   "B0DGLC3Y3L": {
    "fecha": "2026-12-23",
    "motivo": "Ya tiene análisis publicado."
+  },
+  "B01LXI5HYH|B0CZY23DYB|B0D25YFS8F|B0H1WNK57C": {
+   "fecha": "2026-12-24",
+   "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
+  },
+  "B07WZVCRLM|B0DYP7FWS2|B0FLYNKQKH|B0GT69QK86": {
+   "fecha": "2026-12-24",
+   "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
+  },
+  "B0BPYX2TGJ|B0FBM7X8BY": {
+   "fecha": "2026-12-24",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0CLRWNB7H|B0G7HSS6JP": {
+   "fecha": "2026-12-24",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0BQ1DJ65N|B0DGL96JJZ": {
+   "fecha": "2026-12-24",
+   "motivo": "Ya hay una entrada que los compara."
   }
  },
  "revisados": {
@@ -665,7 +691,8 @@
    "posts": [
     13462,
     14451,
-    15474
+    15474,
+    16504
    ]
   },
   "B0DQV59YSH": {
@@ -770,7 +797,8 @@
     6117,
     5848,
     5378,
-    5354
+    5354,
+    16504
    ]
   },
   "B0F6YV2C32": {
