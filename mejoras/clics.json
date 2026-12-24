@@ -51,8 +51,8 @@
    ""
   ],
   [
-   "<section class=\"raf-section\">\n<h2>Comparación con alternativas</h2>",
-   "<!--raft-aqui--><section class=\"raf-section\">\n<h2>Comparación con alternativas</h2>"
+   "<section class=\"raf-section\"><h2>Comparación con alternativas</h2>",
+   "<!--raft-aqui--><section class=\"raf-section\"><h2>Comparación con alternativas</h2>"
   ],
   [
    "rfryer.com/tefal-vs-cosori/\">Tefal vs Cosori</a>. También tienes la comparativa <a href=\"https://recetasdeairfryer.com/tefal-vs-ninja/\">Tefal vs Ninja</a>.</p>\n</section>",
@@ -79,44 +79,48 @@
  ],
  "mejores-libros-de-recetas-para-freidora-de-aire": [
   [
-   "<th scope=\"row\">Mis mejores recetas en freidora de aire</th>\n<td>",
-   "<th scope=\"row\">Mis mejores recetas en freidora de aire<br><a href=\"https://www.amazon.es/dp/840829413X?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th>\n<td>"
+   "<th scope=\"row\">Mis mejores recetas en freidora de aire</th><td>",
+   "<th scope=\"row\">Mis mejores recetas en freidora de aire<br><a href=\"https://www.amazon.es/dp/840829413X?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th><td>"
   ],
   [
-   "<th scope=\"row\">Mis recetas con freidora de aire (Larousse)</th>\n<td>",
-   "<th scope=\"row\">Mis recetas con freidora de aire (Larousse)<br><a href=\"https://www.amazon.es/dp/8419436585?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th>\n<td>"
+   "<th scope=\"row\">Mis recetas con freidora de aire (Larousse)</th><td>",
+   "<th scope=\"row\">Mis recetas con freidora de aire (Larousse)<br><a href=\"https://www.amazon.es/dp/8419436585?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th><td>"
   ],
   [
-   "<th scope=\"row\">Recetas saludables con Airfryer</th>\n<td>",
-   "<th scope=\"row\">Recetas saludables con Airfryer<br><a href=\"https://www.amazon.es/dp/8441546827?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th>\n<td>"
+   "<th scope=\"row\">Recetas saludables con Airfryer</th><td>",
+   "<th scope=\"row\">Recetas saludables con Airfryer<br><a href=\"https://www.amazon.es/dp/8441546827?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th><td>"
   ],
   [
-   "<th scope=\"row\">SUPERFÁCIL Cocina con 3-6 ingredientes</th>\n<td>",
-   "<th scope=\"row\">SUPERFÁCIL Cocina con 3-6 ingredientes<br><a href=\"https://www.amazon.es/dp/9463596143?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th>\n<td>"
+   "<th scope=\"row\">SUPERFÁCIL Cocina con 3-6 ingredientes</th><td>",
+   "<th scope=\"row\">SUPERFÁCIL Cocina con 3-6 ingredientes<br><a href=\"https://www.amazon.es/dp/9463596143?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th><td>"
   ],
   [
-   "<th scope=\"row\">Freidora de aire</th>\n<td>",
-   "<th scope=\"row\">Freidora de aire<br><a href=\"https://www.amazon.es/dp/B0B6XRPZ31?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th>\n<td>"
+   "<th scope=\"row\">Freidora de aire</th><td>",
+   "<th scope=\"row\">Freidora de aire<br><a href=\"https://www.amazon.es/dp/B0B6XRPZ31?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th><td>"
   ],
   [
-   "<th scope=\"row\">Freidora de aire para principiantes</th>\n<td>",
-   "<th scope=\"row\">Freidora de aire para principiantes<br><a href=\"https://www.amazon.es/dp/B0BK65SGR5?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th>\n<td>"
+   "<th scope=\"row\">Freidora de aire para principiantes</th><td>",
+   "<th scope=\"row\">Freidora de aire para principiantes<br><a href=\"https://www.amazon.es/dp/B0BK65SGR5?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th><td>"
   ],
   [
-   "<th scope=\"row\">Libro de cocina mediterránea con freidora de aire para principiantes</th>\n<td>",
-   "<th scope=\"row\">Libro de cocina mediterránea con freidora de aire para principiantes<br><a href=\"https://www.amazon.es/dp/B0H71LLWH8?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th>\n<td>"
+   "<th scope=\"row\">Libro de cocina mediterránea con freidora de aire para principiantes</th><td>",
+   "<th scope=\"row\">Libro de cocina mediterránea con freidora de aire para principiantes<br><a href=\"https://www.amazon.es/dp/B0H71LLWH8?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th><td>"
   ],
   [
-   "<th scope=\"row\">Postres en freidora de aire: 150 recetas saludables</th>\n<td>",
-   "<th scope=\"row\">Postres en freidora de aire: 150 recetas saludables<br><a href=\"https://www.amazon.es/dp/B0CHL9TNMF?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th>\n<td>"
+   "<th scope=\"row\">Postres en freidora de aire: 150 recetas saludables</th><td>",
+   "<th scope=\"row\">Postres en freidora de aire: 150 recetas saludables<br><a href=\"https://www.amazon.es/dp/B0CHL9TNMF?tag=freidoras002-21\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"display:inline-block!important;margin-top:8px;padding:7px 9px;border-radius:20px;border:1px solid #FF8F00;background:#FFA41C!important;color:#0F1111!important;font:700 12px Arial,sans-serif;white-space:nowrap;text-decoration:none!important\">Ver en Amazon</a></th><td>"
   ],
   [
-   "<section class=\"raf-section raf-libros-refuerzo\">\n<h2>Qué libro elegir según lo que cocinas</h2>",
-   "<!--raft-aqui--><section class=\"raf-section raf-libros-refuerzo\">\n<h2>Qué libro elegir según lo que cocinas</h2>"
+   "<section class=\"raf-section raf-libros-refuerzo\"><h2>Qué libro elegir según lo que cocinas</h2>",
+   "<!--raft-aqui--><section class=\"raf-section raf-libros-refuerzo\"><h2>Qué libro elegir según lo que cocinas</h2>"
   ],
   [
    "seleccionado siete libros",
    "seleccionado ocho libros"
+  ],
+  [
+   "Siete recetarios en español",
+   "Ocho recetarios en español"
   ]
  ]
 }
