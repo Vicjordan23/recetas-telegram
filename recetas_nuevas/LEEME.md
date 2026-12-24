@@ -20,3 +20,21 @@ Son tiempos contrastados en la web, no cocinados por nosotros. Textos propios. S
 | Arroz con leche | infobae.com (170 °C, 25 min), nestlecocina.es (tapado, 30 min) |
 
 El arroz con leche lleva «cremoso» en la dirección porque Rank Math redirige la dirección corta a la portada desde antes.
+
+Tercera tanda (24/12/2026), elegida por el autocompletado de Google España y porque la web no tenía la página:
+
+| Receta | Fuente |
+|---|---|
+| Cachopo | elgourmet.com (190-200 °C, 8-10 + 3-5 min), myrealfood.app (180 °C, 13 min) |
+| Chipirones | freidora-de-aire.es (200 °C, 7 min), freidorasdeairepro.com (8-10 min; rellenos, 14-16 min a 180 °C) |
+| Chistorra | airfryerguia.com, calculadora-airfryer.com, misterfogon.com (180 °C, entre 6 y 12 min) |
+| Butifarra | casanoguera.com, freidora-de-aire.es, disfrutandodelacocina.com (180 °C, 12-15 min) |
+| Calçots | cadena100.es (200 °C, 15 min), cuerpomente.com (romesco: tomate y ajo a 180 °C) |
+| Bonito | moncloa.com (180 °C, 8 min), atipicas.es (180 °C, 8-10 min) y consejo de la AESAN sobre anisakis |
+| Corvina | debocado.net (190 °C, 9 min), recetastico.net (200 °C, 10-12 min) |
+| Careta | recetasfreidorasinaceite.net y misterfogon.com (cruda, 200 °C, 25 min), freidora-de-aire.es (tacos, 200 °C, 12 min) |
+| Milhojas de patata | poramoralhambre.com (180 °C, 20 min tapada), newluxbrand.com (180 °C, 30-40 min) |
+| Rosquillas de anís | debocado.net, recetuquis.com, okdiario.com (180-190 °C, entre 6 y 10 min) |
+| Macarrones | mi-freidora.com (gratinar 3-5 min a 200 °C), okdiario.com (pasta cruda, 195 °C, 40 min) |
+
+Las rosquillas llevan «de-anis» en la dirección porque la corta ya redirige a la portada.
