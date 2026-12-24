@@ -1,0 +1,57 @@
+/* Recuadros de las recetas: mismo panel que la portada (borde y cabecera granate, Fraunces y Nunito). */
+html body.rafich .raf-temperature-card.raf-temperature-card,
+html body.rafich .raf-section>.af-specs.af-specs,
+html body.rafich .raf-section>.raf-table-wrap.raf-table-wrap{--c:#7c1d14;--f:#fbf1f0;--l:#efd9d6;box-sizing:border-box;max-width:none;padding:0;overflow:hidden;background:#fff !important;border:2px solid var(--c) !important;border-radius:20px;box-shadow:none}
+html body.rafich .raf-section>.af-specs.af-specs,
+html body.rafich .raf-section>.raf-table-wrap.raf-table-wrap{margin:18px 0}
+html body.rafich .raf-temperature-card :is(.raf-table-scroll,.raf-table-wrap){margin:0;overflow:visible;background:none;border:0;border-radius:0}
+
+/* Cabecera */
+html body.rafich .raf-temperature-card.raf-temperature-card>h3,
+html body.rafich .raf-section h2.rafich-t.rafich-t{display:flex;align-items:center;gap:14px;box-sizing:border-box;margin:0 !important;padding:14px 20px;background:#7c1d14;color:#fff !important;font-family:'Fraunces',Georgia,serif !important;font-size:26px !important;font-weight:700 !important;line-height:1.2 !important}
+html body.rafich .raf-section h2.rafich-t.rafich-t{border-radius:20px 20px 0 0}
+html body.rafich .raf-section h2.rafich-t.rafich-t::after{display:none}
+html body.rafich .raf-section>h2.rafich-t+:is(.af-specs,.raf-table-wrap).raf-table-wrap,
+html body.rafich .raf-section>h2.rafich-t+.af-specs.af-specs{margin-top:0;border-top:0 !important;border-radius:0 0 20px 20px}
+.rafich-ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;font-size:24px;line-height:1}
+.rafich-ico img.emoji{width:24px !important;height:24px !important;margin:0 !important}
+
+/* Tabla */
+html body.rafich #page table.rafich-tabla.rafich-tabla{width:100% !important;min-width:0 !important;max-width:100%;margin:0;border:0;border-collapse:collapse;border-radius:0;background:#fff !important;table-layout:auto !important}
+html body.rafich #page table.rafich-tabla.rafich-tabla :is(thead,tbody,tr){background:none !important;border:0}
+html body.rafich #page table.rafich-tabla.rafich-tabla :is(th,td){padding:13px 18px !important;background:none !important;border:0 !important;border-top:1px solid var(--l) !important;color:#1c1917 !important;font-family:'Nunito',Inter,system-ui,sans-serif !important;font-size:16px !important;font-weight:500 !important;line-height:1.45;letter-spacing:0;text-align:left !important;text-transform:none;vertical-align:middle;overflow-wrap:break-word}
+html body.rafich #page table.rafich-tabla.rafich-tabla tr>:first-child{background:var(--f) !important;color:#7c1d14 !important;font-weight:800 !important}
+html body.rafich #page table.rafich-tabla.rafich-tabla :is(tr>:first-child,.rafich-cab>*) :is(strong,b){color:inherit !important}
+html body.rafich #page table.rafich-dos.rafich-dos tr>:first-child{width:34%}
+html body.rafich #page table.rafich-tabla.rafich-tabla tr.rafich-cab>*{padding-top:10px !important;padding-bottom:10px !important;background:var(--f) !important;border-top:0 !important;border-bottom:2px solid #d9a441 !important;color:#7c1d14 !important;font-size:15px !important;font-weight:800 !important}
+html body.rafich #page table.rafich-tabla.rafich-tabla :is(thead,tbody):first-of-type>tr:first-child>*{border-top:0 !important}
+html body.rafich #page table.rafich-tabla.rafich-tabla tr.rafich-cab+tr>*,
+html body.rafich #page table.rafich-tabla.rafich-tabla thead+tbody>tr:first-child>*{border-top:0 !important}
+html body.rafich .raf-temperature-card>p,html body.rafich .raf-section>.af-specs>p{margin:0 !important;padding:12px 18px;border-top:1px solid var(--l)}
+
+@media (max-width:768px){
+html body.rafich .raf-temperature-card.raf-temperature-card>h3,
+html body.rafich .raf-section h2.rafich-t.rafich-t{gap:12px;padding:12px 14px;font-size:22px !important}
+.rafich-ico{width:40px;height:40px;font-size:21px}
+html body.rafich #page table.rafich-tabla.rafich-tabla :is(th,td){padding:11px 14px !important}
+/* El tema parte en bloques las tablas de dos columnas: aquí siguen siendo tabla */
+html body.rafich #page table.rafich-dos.rafich-dos{display:table !important;table-layout:fixed !important}
+html body.rafich #page table.rafich-dos.rafich-dos tr>:first-child{width:38% !important}
+html body.rafich #page table.rafich-dos.rafich-dos thead{display:table-header-group !important}
+html body.rafich #page table.rafich-dos.rafich-dos tbody{display:table-row-group !important}
+html body.rafich #page table.rafich-dos.rafich-dos tr{display:table-row !important}
+html body.rafich #page table.rafich-dos.rafich-dos :is(th,td){display:table-cell !important}
+html body.rafich #page table.rafich-dos.rafich-dos tr>:not(:first-child){width:auto !important}
+}
+/* Móvil: cada fila de una tabla de 3 columnas o más es una ficha, sin arrastrar de lado */
+@media (max-width:600px){
+html body.rafich #page table.rafich-ancha.rafich-ancha,
+html body.rafich #page table.rafich-ancha.rafich-ancha :is(thead,tbody,tr,th,td){display:block;width:auto !important}
+html body.rafich #page table.rafich-ancha.rafich-ancha tr{margin:0 !important;padding:0 !important}
+html body.rafich #page table.rafich-ancha.rafich-ancha tr.rafich-cab{display:none !important}
+html body.rafich #page table.rafich-ancha.rafich-ancha tr>:first-child{padding:10px 14px !important;font-size:17px !important}
+html body.rafich #page table.rafich-ancha.rafich-ancha tr>:not(:first-child){display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:8px 14px !important}
+html body.rafich #page table.rafich-ancha.rafich-ancha tr>[data-col]::before{content:attr(data-col);color:#7c1d14;font-weight:800}
+}
+/* El modo oscuro invierte la página: la cabecera recupera su color */
+html.raf2-oscuro body.rafich .raf-temperature-card>h3,html.raf2-oscuro body.rafich h2.rafich-t{filter:invert(1) hue-rotate(180deg)}
