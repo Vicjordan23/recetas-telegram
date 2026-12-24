@@ -30,7 +30,7 @@ REESCRITAS = {
 'empanadillas-de-manzana-estilo-americano-en-freidora-de-aire':['2 láminas de hojaldre','3 manzanas','60 g de azúcar','20 g de mantequilla','1 huevo','80 g de azúcar glas'],
 'pretzels-caseros-en-freidora-de-aire-crujientes-y-con-sal-gorda':['500 g de harina','30 g de mantequilla','1 cucharada de azúcar','1 huevo'],
 'pisto-en-freidora-de-aire':['1 calabacín','270 g de berenjena','2 pimientos','1 cebolla','250 g de tomate triturado','3 cucharadas de aceite'],
-'arroz-con-leche-en-freidora-de-aire':['100 g de arroz','750 ml de leche','70 g de azúcar'],
+'arroz-con-leche-cremoso-en-freidora-de-aire':['100 g de arroz','750 ml de leche','70 g de azúcar'],
 }
 # Versiones, cantidades sin cerrar o platos en los que buena parte no se come: sin tabla
 EXCLUIDAS = {'pato-a-la-naranja-en-freidora-de-aire','torreznos-crujientes-en-freidora-de-aire','bacon-crujiente-freidora-de-aire','ajos-asados-en-freidora-de-aire','pan-sin-gluten-en-freidora-de-aire','costilla-de-ternera-en-freidora-de-aire','redondo-de-ternera-en-freidora-de-aire','muslitos-de-mar-en-freidora-de-aire','salsa-de-tomates-asados-en-freidora-de-aire','perritos-calientes-en-freidora-de-aire','sandwich-cubano-en-freidora-de-aire','codillo-de-cerdo-en-freidora-de-aire','pulpo-en-freidora-de-aire'}

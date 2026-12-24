@@ -18,3 +18,5 @@ Son tiempos contrastados en la web, no cocinados por nosotros. Textos propios. S
 | Pisto | dinnersdonequick.com (200 °C, 20-30 min), philips (200 °C, 15-20 min) |
 | Huevos fritos | las fuentes no coinciden (170-200 °C, 5 min); se da 180 °C con molde caliente y mirar a los 4 min |
 | Arroz con leche | infobae.com (170 °C, 25 min), nestlecocina.es (tapado, 30 min) |
+
+El arroz con leche lleva «cremoso» en la dirección porque Rank Math redirige la dirección corta a la portada desde antes.

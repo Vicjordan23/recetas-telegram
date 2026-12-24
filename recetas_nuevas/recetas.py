@@ -508,7 +508,7 @@ RECETAS = [
  "faq": [("¿Cuántos caben?", "Los moldes que entren sin tocarse, normalmente entre 2 y 4."), ("¿Sirve papel de horno en lugar de molde?", "Solo si haces un borde alto. El aire mueve el papel y el huevo se derrama."), ("¿Hacen puntilla?", "No. Para eso hace falta aceite abundante y muy caliente.")],
  "foto": "Two fried eggs with bright yellow yolks on a white plate, toasted bread, a pinch of salt, breakfast table."},
 
-{"slug": "arroz-con-leche-en-freidora-de-aire", "cat": 221, "cocina": "Española",
+{"slug": "arroz-con-leche-cremoso-en-freidora-de-aire", "cat": 221, "cocina": "Española",
  "titulo": "Arroz con leche en freidora de aire", "sub": "Cremoso y casi sin remover, con limón y canela",
  "extracto": "Arroz con leche en freidora de aire: en un molde tapado a 170 °C, unos 35 minutos con la leche ya caliente. Cómo dejarlo cremoso y no seco.",
  "etiqueta": "CASI SIN REMOVER", "prep": (10, "10 min"), "coc": (35, "30-35 min a 170 °C"), "rac": "4 personas", "dif": "Media",
