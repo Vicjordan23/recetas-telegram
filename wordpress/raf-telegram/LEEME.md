@@ -8,3 +8,4 @@ Plugin de WordPress para recetasdeairfryer.com (pedido de vic, 23/12/2026).
 - Clics: evento `telegram_join` de Google Analytics, solo con cookies aceptadas.
 - La política de cookies añade su párrafo mientras el plugin esté activo.
 - Para quitarlo: WordPress › Plugins › desactivar «RAF Telegram».
+- 1.1.0 (23/12/2026): si la entrada lleva `<!--raft-aqui-->`, el bloque de arriba sale en ese punto.

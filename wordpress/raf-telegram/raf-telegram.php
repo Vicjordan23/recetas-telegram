@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Telegram (invitación al canal)
  * Description: Añade un botón visible al canal de Telegram en recetas, guías y opiniones, y una tarjeta pequeña que sale una vez por visita cuando la persona se va. No modifica nada guardado: al desactivarlo la web queda como antes.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -35,6 +35,9 @@ function raft_poner( $html ) {
 	}
 	// Con los pasos en primer lugar (guías de tiempos) el bloque va después, para no tapar lo que se busca.
 	$arriba = false !== $pasos && $pasos > $primera ? $pasos : strpos( $html, $seccion, $primera + 1 );
+	// Una entrada puede marcar su sitio con <!--raft-aqui--> (p. ej. para no cortar una lista de modelos).
+	$marca  = strpos( $html, '<!--raft-aqui-->' );
+	$arriba = false !== $marca ? $marca : $arriba;
 	$final  = strpos( $html, '<section class="raf-final-text' );
 	if ( false !== $final && ( false === $arriba || $final > $arriba ) ) {
 		$html = substr_replace( $html, raft_bloque( 'final' ), $final, 0 );

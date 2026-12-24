@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Complementos (accesorios en las recetas)
  * Description: En las tarjetas «Lo que necesitas para esta receta» pone los accesorios que usa cada receta (termómetro, molde, papel, aceitera…) en vez de otra freidora. Va aparte de RAF Chollo: al desactivarlo vuelven las tarjetas de antes.
- * Version: 1.0.0
+ * Version: 1.2.0
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -29,6 +29,23 @@ function rafc_catalogo() {
 		'B0D25YFS8F' => array( 'Aceitera 2 en 1: pulveriza y vierte, 470 ml', '41QialnOKlL' ),
 		'B0F8BDDSHD' => array( 'Pulverizador de aceite de vidrio, 100 ml', '' ),
 		'B07MQ2CT98' => array( 'Pinzas de cocina con puntas de silicona', '41FOZT1YflL' ),
+	);
+}
+
+/**
+ * Recetas con los accesorios elegidos a mano (23/12/2026: solo lo que la receta usa de verdad), por slug.
+ * «tras_lista»: las tarjetas bajan de encima de la receta a debajo del apartado «Lo que necesitas» del texto.
+ */
+function rafc_fijos() {
+	return array(
+		'cochinillo-en-freidora-de-aire'         => array( 'asins' => array( 'B01LXI5HYH', 'B07MQ2CT98', 'B0D25YFS8F' ) ),
+		'zamburinas-en-freidora-de-aire'         => array( 'asins' => array( 'B07MQ2CT98' ), 'tras_lista' => true ),
+		'almendras-tostadas-en-freidora-de-aire' => array( 'asins' => array( 'B0D3VCV459', 'B0D25YFS8F' ) ),
+		// 24/12/2026, carnes: el papel solo sale donde la receta lo usa (paletilla).
+		'entrecot-de-ternera-en-freidora-de-aire' => array( 'asins' => array( 'B01LXI5HYH', 'B07MQ2CT98', 'B0D25YFS8F' ) ),
+		'lomo-relleno-en-freidora-de-aire'       => array( 'asins' => array( 'B01LXI5HYH', 'B07MQ2CT98' ) ),
+		'paletilla-de-cordero-en-freidora-de-aire' => array( 'asins' => array( 'B01LXI5HYH', 'B07MQ2CT98', 'B0D3VCV459' ) ),
+		'pierna-de-cordero-en-freidora-de-aire'  => array( 'asins' => array( 'B01LXI5HYH', 'B07MQ2CT98' ) ),
 	);
 }
 
@@ -110,7 +127,7 @@ function rafc_tarjeta( $asin, $dato, $carrito ) {
 }
 
 /** Cambia las tarjetas del bloque «Lo que necesitas»; si el HTML no es el esperado, lo deja igual. */
-function rafc_cambiar( $html, $contenido, $datos ) {
+function rafc_cambiar( $html, $contenido, $datos, $fijo = array() ) {
 	$seccion = strpos( $html, 'id="necesitas"' );
 	$inicio  = false === $seccion ? false : strpos( $html, '<div class="raf2-grid">', $seccion );
 	if ( false === $inicio || $inicio - $seccion > 600 ) {
@@ -127,8 +144,8 @@ function rafc_cambiar( $html, $contenido, $datos ) {
 			break;
 		}
 	}
-	$asins = $fin ? rafc_elegir( $contenido, $datos['p'] ) : array();
-	if ( count( $asins ) < 2 ) {
+	$asins = $fin ? ( $fijo['asins'] ?? rafc_elegir( $contenido, $datos['p'] ) ) : array();
+	if ( count( $asins ) < ( $fijo ? 1 : 2 ) ) {
 		return $html;
 	}
 	$viejo   = substr( $html, $inicio, $fin - $inicio );
@@ -142,7 +159,25 @@ function rafc_cambiar( $html, $contenido, $datos ) {
 		}
 		$nuevo .= rafc_tarjeta( $asin, $dato, $carrito );
 	}
-	return substr_replace( $html, $nuevo . '</div>', $inicio, $fin - $inicio );
+	$nuevo .= '</div>';
+	$bajada = empty( $fijo['tras_lista'] ) ? null : rafc_bajar( $html, $nuevo, $seccion, $fin, count( $asins ) );
+	return $bajada ?? substr_replace( $html, $nuevo, $inicio, $fin - $inicio );
+}
+
+/** Quita el bloque de arriba y pone sus tarjetas debajo del «Lo que necesitas» del texto; null si el HTML no es el esperado. */
+function rafc_bajar( $html, $tarjetas, $seccion, $fin, $cuantas ) {
+	$abre = '<div class="raf2"><div class="raf2-sec" ';
+	$ini  = $seccion - strlen( $abre );
+	if ( $ini < 0 || substr( $html, $ini, strlen( $abre ) ) !== $abre || ! preg_match( '~\G\s*</div>\s*</div>~', $html, $m, 0, $fin ) ) {
+		return null;
+	}
+	$resto = substr( $html, $fin + strlen( $m[0] ) );
+	if ( ! preg_match( '~<h2[^>]*>[^<]*Lo que necesitas\s*</h2>.*?</section>~s', $resto, $lista, PREG_OFFSET_CAPTURE ) ) {
+		return null;
+	}
+	$donde  = $lista[0][1] + strlen( $lista[0][0] );
+	$estilo = 1 === $cuantas ? '<style>#necesitas .raf2-grid{grid-template-columns:minmax(0,320px)!important}</style>' : '';
+	return substr( $html, 0, $ini ) . substr_replace( $resto, $estilo . $abre . 'id="necesitas">' . $tarjetas . '</div></div>', $donde, 0 );
 }
 
 // Misma prioridad que RAF Movimiento, que se carga después y añade «Ahorras X €».
@@ -153,7 +188,7 @@ add_filter(
 			return $html;
 		}
 		$post = get_post();
-		return $post ? rafc_cambiar( $html, $post->post_content, rafc_precios() ) : $html;
+		return $post ? rafc_cambiar( $html, $post->post_content, rafc_precios(), rafc_fijos()[ $post->post_name ] ?? array() ) : $html;
 	},
 	PHP_INT_MAX
 );
