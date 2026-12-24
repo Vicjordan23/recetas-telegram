@@ -167,7 +167,7 @@ def revisar(antes, despues, modo):
     # solo «opiniones» puede cambiar textos que también están en los datos estructurados
     if modo != "opiniones" and re.findall(r"<script.*?</script>", antes, re.S) != re.findall(r"<script.*?</script>", despues, re.S):
         return "cambian los scripts"
-    if len(despues) < len(antes) * 0.98:
+    if len(despues) < len(antes) * (0.95 if modo == "clics" else 0.98):  # «clics» junta enlaces sueltos en una lista
         return "el contenido se queda más corto"
     return ""
 
