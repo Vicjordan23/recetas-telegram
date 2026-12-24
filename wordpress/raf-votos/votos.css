@@ -1,0 +1,12 @@
+.rafvot{margin:24px 0;padding:20px;border:1px solid #DFD2BD;border-radius:18px;background:#FFFAF0;color:#2B241C;text-align:center}
+.rafvot .rafvot-tit{margin:0 0 8px!important;font-size:22px!important}
+.rafvot .rafvot-tit::before,.rafvot .rafvot-tit::after{display:none!important}
+.rafvot-estrellas{display:inline-flex}
+.rafvot .rafvot-estrellas button{width:52px;height:52px;padding:7px;border:0;background:none;cursor:pointer}
+.rafvot-estrellas svg{display:block;width:100%;height:100%;fill:#fff;stroke:#B5451B;stroke-width:1.6;stroke-linejoin:round}
+.rafvot-estrellas .puesta svg{fill:#F2A20C;stroke:#B5451B}
+@media(hover:hover){.rafvot-estrellas:not(.hecho):hover button svg{fill:#F2A20C}.rafvot-estrellas:not(.hecho) button:hover~button svg{fill:#fff}}
+.rafvot-estrellas.hecho button{cursor:default}
+.rafvot .rafvot-nota{margin:6px 0 0;font-size:16px}
+.rafvot .rafvot-nota:empty{display:none}
+.rafvot button:focus-visible{outline:3px solid #1F6FB2;outline-offset:2px}

@@ -10,14 +10,17 @@ Uso:
   python publicar_telegram.py --prueba   muestra lo que publicaria, sin enviar
   python publicar_telegram.py --forzar   ignora la ventana horaria
 """
+import html
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
 from datetime import datetime
 
 from mensajes import cargar, con_utm, elegir, etiqueta
+from titulares import corto
 
 
 def dentro_de_ventana(texto):
@@ -73,20 +76,37 @@ def producto_para(hora):
     return lista[hora % len(lista)] if lista else None
 
 
+def con_titular(m):
+    """23/12 (skill mensajes-telegram): «¡Receta! 🍰🔥 Cremosa…» pasa a titular en negrita y explicación debajo, porque la
+    primera línea es la notificación. La dirección larga con UTM se queda como enlace. Devuelve HTML (mensajes.txt no cambia)."""
+    primera, _, resto = m["texto"].partition("\n")
+    g = re.match(r"¡([^!]{3,90})!\s*([^\w\s¡¿(«]*)\s*(.*)$", primera)
+    if g:
+        icono = re.match(r"[\U0001F000-\U0001FAFF\u2600-\u27BF]\uFE0F?(?:\u200D[\U0001F000-\U0001FAFF\u2600-\u27BF]\uFE0F?)*", g[2])
+        titulo, debajo = f"{icono[0] if icono else '🍽️'} <b>{html.escape(g[1].strip(), quote=False)}</b>", html.escape(g[3], quote=False)
+        texto = titulo + (f"\n{debajo}" if debajo else "")
+    else:
+        titulo, _, debajo = primera.partition(": ")  # «🥟 Samosas en freidora de aire: crujientes…»
+        texto = f"<b>{html.escape(titulo, quote=False)}</b>"
+        if debajo:
+            texto += "\n" + html.escape(debajo[:1].upper() + debajo[1:], quote=False)
+    enlace = f'<a href="{html.escape(m["url"], quote=True)}">Ver la receta completa</a>'
+    return texto + "\n" + html.escape(resto, quote=False).replace(html.escape(m["url"], quote=False), enlace)
+
+
 def con_producto(m, p):
     """Anade al mensaje de receta la web, el producto y sus dos botones de Amazon."""
-    texto = m["texto"]
+    texto = con_titular(m)
     filas = [[{"text": "📖 Ver la receta", "url": m["url"]}]]
     if p:
-        nombre = p["t"] if len(p["t"]) <= 70 else p["t"][:70].rsplit(" ", 1)[0] + "…"
-        texto += f"\n\n🧰 Para prepararla: {nombre}"
+        texto += f"\n\n🧰 Para prepararla: {html.escape(corto(p['t'], 70), quote=False)}"
         filas = [[{"text": "🛒 Ver en Amazon.es", "url": f"https://www.amazon.es/dp/{p['a']}?tag={TAG_TELEGRAM}"}],
                  [{"text": "➕ Añadir a la cesta", "url": "https://www.amazon.es/gp/aws/cart/add.html?"
                    f"AssociateTag={TAG_TELEGRAM}&ASIN.1={p['a']}&Quantity.1=1"}]] + filas
     texto += "\n\n🌐 Más recetas y ofertas: https://recetasdeairfryer.com"
     if p:
         texto += f"\n{AVISO_AFILIADO}"
-    return {**m, "texto": texto, "filas": filas}
+    return {**m, "texto": texto, "filas": filas, "html": True}
 
 
 def preparar(m):
@@ -105,6 +125,8 @@ def enviar(token, chat, m):
         "link_preview_options": {"url": m["url"], "prefer_large_media": True, "show_above_text": False},
         "reply_markup": {"inline_keyboard": m.get("filas") or botones(m)},
     }
+    if m.get("html"):
+        cuerpo["parse_mode"] = "HTML"
     req = urllib.request.Request(
         f"https://api.telegram.org/bot{token}/sendMessage",
         data=json.dumps(cuerpo).encode("utf-8"),

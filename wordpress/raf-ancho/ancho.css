@@ -1,0 +1,71 @@
+/* RAF Ancho: la web ocupa el ancho en ordenador, hasta 1900 px. Por debajo de 1500 px (móvil, tableta y portátil) no cambia nada. */
+@media (min-width:1500px){
+/* Marco general: sin el tope de 1420 px */
+html body.raf2-on.raf2-on .grid-container,html body.raf2-on.raf2-on #page{max-width:none!important}
+body.raf2-on .raf2-cab,body.raf2-on .raf2-tira{max-width:none}
+body.raf2-on .site-content>main.site-main{flex:1 1 0;min-width:0}
+/* Imagen destacada de las páginas: franja a lo ancho en vez de una foto enorme pegada a la izquierda */
+body.raf2-on.page .featured-image.page-header-image{max-width:none!important;width:100%;margin:0}
+body.raf2-on.page .featured-image.page-header-image img{display:block;width:100%!important;max-width:none;height:340px!important;object-fit:cover}
+
+/* Recetas, guías y opiniones */
+html body.raf2-on .raf-modern-recipe,html body.raf2-on.single .af-recipe.raf-modern-recipe{max-width:none!important}
+body.raf2-on .raf-modern-recipe .raf-hero-content{max-width:min(1100px,70%)}
+body.raf2-on .raf-byline,body.raf2-on .raf-sobras,body.raf2-on.separate-containers .raf-comentarios.comments-area{max-width:none}
+body.raf2-on .raf-modern-recipe>.rafk-caja{max-width:none}
+body.raf2-on .raf-modern-recipe .raf-final-text{max-width:1100px}
+body.raf2-on .raf-modern-recipe .raf-layout{grid-template-columns:minmax(0,1fr) clamp(320px,20vw,460px);gap:40px}
+body.raf2-on .raf-modern-recipe .raf-layout>p:empty{display:none}
+body.raf2-on .raf-modern-recipe .raf-layout:not(:has(>.raf-sidebar)){grid-template-columns:minmax(0,1fr)}
+body.raf2-on .raf-modern-recipe.rafs-pagina .raf-layout{max-width:1500px}
+body.raf2-on .raf-modern-recipe .af-faq{max-width:none!important;width:100%;margin-inline:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;align-items:start}
+body.raf2-on .raf-modern-recipe .raf-ingredient-card>ul{columns:2;column-gap:32px}
+body.raf2-on .raf-modern-recipe .raf-ingredient-card>ul>li{break-inside:avoid}
+body.raf2-on .raf-modern-recipe .af-faq>:not(details){grid-column:1/-1}
+body.raf2-on .raf-hero-real{height:420px}
+body.raf2-on .raf-hero-real img{width:100%;height:100%;object-fit:cover}
+/* La columna de la derecha acompaña al bajar, para que no quede vacía; ancho.js ajusta el tope si es más alta que la pantalla */
+body.raf2-on .raf-modern-recipe .raf-sidebar{position:sticky;top:var(--rafanc-tope,16px)}
+body.raf2-on.single .raf-modern-recipe :is(.af-specs,.af-warning,#af-consejo,.af-tip-box,.af-tip,.af-pros-cons,.af-premium-card){max-width:none!important;margin-inline:0!important}
+/* Pasos: tarjetas en fila */
+body.raf2-on .raf-main-content .rafanc-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;align-items:stretch}
+body.raf2-on .raf-main-content .rafanc-pasos>*{grid-column:1/-1;margin-block:0}
+body.raf2-on .raf-main-content .rafanc-pasos>.raf-step{grid-column:auto;margin:0;padding:22px;border:1px solid #ead9d6;border-radius:18px;background:#fff}
+/* Tarjetas de productos: las que quepan */
+body.raf2-on:not(.home) .raf2-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+/* Carrusel de relacionadas */
+body.raf2-on .af-related-recipes-inner{max-width:none}
+
+/* Listados: recetas, categorías, guías, opiniones y comparativas */
+body.raf2-on #af-all-recipes,html body.raf2-on.page #af-reviews,html body.raf2-on.page #ra-comparativas.ra-comparativas-page{max-width:none!important}
+body.raf2-on .ra-cat,body.raf2-on .ra-guides{max-width:none!important;flex:1 1 0;min-width:0;margin:0!important;padding-inline:30px!important}
+body.raf2-on #af-all-recipes .af-recipe-list,body.raf2-on .ra-guides .ra-guides-list,html body.raf2-on.page #ra-comparativas .ra-comp-list,html body.raf2-on.page #af-reviews .af-reviews-list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))!important}
+body.raf2-on .ra-cat .ra-cat-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:16px}
+
+/* Páginas con herramientas y dietas */
+body.raf2-on.page .rh{max-width:none}
+body.raf2-on.page .rh .rafsec-lista,body.raf2-on.page .rh .rv-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+body.raf2-on.page .rafn,body.raf2-on.page .mn{max-width:none}
+/* Páginas de texto: en dos columnas para que las líneas no sean larguísimas */
+body.raf2-on.page .privacy-policy{columns:2;column-gap:56px}
+body.raf2-on.page .privacy-policy :is(h2,h3){break-after:avoid}
+body.raf2-on.page .af-about-hero,body.raf2-on.page .af-about-section,body.raf2-on.page .af-about-list{max-width:1100px}
+body.raf2-on.page .jetpack-contact-form-container{max-width:1100px}
+}
+@media (min-width:1700px){
+/* Bloques cortos del artículo de dos en dos; los marca ancho.js con rafanc-medio */
+body.raf2-on .raf-main-content.rafanc-rejilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;align-items:start}
+body.raf2-on .raf-main-content.rafanc-rejilla>*{grid-column:1/-1;min-width:0}
+body.raf2-on .raf-main-content.rafanc-rejilla>.rafanc-medio{grid-column:auto}
+body.raf2-on .raf-main-content.rafanc-rejilla>.rafanc-medio .af-faq{grid-template-columns:1fr}
+body.raf2-on .raf-main-content>.rafk-caja,body.raf2-on .raf-main-content>.rafvot{max-width:none;width:auto;margin-inline:0}
+body.raf2-on .raf-main-content>p,body.raf2-on .raf-main-content>.raf-section>p{font-size:18px}
+}
+@media (min-width:1950px){
+/* Monitores grandes: menú y contenido centrados en 1900 px, lados en rosado y líneas de texto cómodas de leer.
+   Las clases repetidas suben la prioridad por encima de la regla de la portada. */
+html body.raf2-on.raf2-on.raf2-on.raf2-on{background:#fbf1f0!important}
+html body.raf2-on.raf2-on.raf2-on.raf2-on #page#page{max-width:1900px!important;margin-inline:auto!important;background:#fff!important;box-shadow:0 0 0 1px #ead9d6}
+body.raf2-on .raf2-cab,body.raf2-on .raf2-tira{max-width:1900px!important;margin-inline:auto!important}
+body.raf2-on .raf-main-content>p,body.raf2-on .raf-main-content>.raf-section>p{max-width:900px}
+}

@@ -122,12 +122,13 @@ def rotulo_sprite(r):
         h = 470
         im = caja_redonda((w, h), 40, (14, 15, 18, 236))
         d = ImageDraw.Draw(im)
-        ta = "Antes " + antes
+        ref = r.get("ref", "Antes") + " "  # «PVPR» si la referencia es el precio recomendado
+        ta = ref + antes
         aw = media.getbbox(ta)[2]
         pw = chip.getbbox(pct)[2] + 48
         x = (w - aw - 28 - pw) // 2
         d.text((x, 80), ta, font=media, fill=(190, 192, 198), anchor="lm")
-        d.line([(x + media.getbbox("Antes ")[2] - 6, 84), (x + aw + 6, 84)], fill=(227, 25, 55), width=9)
+        d.line([(x + media.getbbox(ref)[2] - 6, 84), (x + aw + 6, 84)], fill=(227, 25, 55), width=9)
         d.rounded_rectangle([x + aw + 28, 46, x + aw + 28 + pw, 116], 35, fill=(227, 25, 55, 255))
         d.text((x + aw + 28 + pw // 2, 82), pct, font=chip, fill="white", anchor="mm")
         d.text((w // 2, 250), txt, font=grande, fill=AMARILLO, anchor="mm")
