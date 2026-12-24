@@ -9,7 +9,12 @@ on:
     inputs:
       ejecuciones:
         description: "Números de las ejecuciones de fotos, separados por espacios. También «-foto» (dejarla fuera) y «foto=otra» (copiar otra) y «foto@ejecución-máquina» (elegir una de varias)"
-        required: true
+        default: ""
+      portadas:
+        description: "En vez de publicar: «hacer» pone portadas de 1280 px en las recetas que la tienen pequeña; «restaurar» vuelve a las de antes"
+        type: choice
+        options: ["no", hacer, restaurar]
+        default: "no"
 
 permissions:
   contents: read
@@ -25,7 +30,16 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - name: Portadas grandes
+        if: inputs.portadas == 'hacer' || inputs.portadas == 'restaurar'
+        env:
+          WP_USUARIO: ${{ secrets.WP_USUARIO }}
+          WP_CLAVE_APP: ${{ secrets.WP_CLAVE_APP }}
+          MODO: ${{ inputs.portadas }}
+        run: python3 -u recetas_nuevas/portadas.py "$MODO"
       - name: Bajar las fotos
+        if: inputs.portadas != 'hacer' && inputs.portadas != 'restaurar'
         env:
           GH_TOKEN: ${{ github.token }}
           EJECUCIONES: ${{ inputs.ejecuciones }}
@@ -42,6 +56,7 @@ jobs:
           done
           ls fotos | wc -l  # «-nombre» quita una foto: su receta no se publica hasta tenerla; «foto=otra» copia otra
       - name: Publicar
+        if: inputs.portadas != 'hacer' && inputs.portadas != 'restaurar'
         env:
           WP_USUARIO: ${{ secrets.WP_USUARIO }}
           WP_CLAVE_APP: ${{ secrets.WP_CLAVE_APP }}

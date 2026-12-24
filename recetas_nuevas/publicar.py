@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from articulos_auto import TAG, WEB, auth, json_de  # noqa: E402
 from fotos import nombre  # noqa: E402
 from mejoras_recetas import item  # noqa: E402
+from portadas import ampliar  # noqa: E402
 from recetas import RECETAS  # noqa: E402
 
 CATEGORIA = {220: "Desayuno y merienda", 221: "Postre", 222: "Plato principal", 223: "Plato principal", 224: "Plato principal",
@@ -147,7 +148,8 @@ def subir_fotos(r, carpeta, cab):
             if not m["alt_text"]:  # se subió, pero el corte llegó antes de ponerle el texto
                 pedir(f"media/{m['id']}", cab, {"alt_text": alt, "title": f"IA: {alt}"})
         else:
-            m = pedir("media", cab, (carpeta / f"{foto}.jpg").read_bytes(),
+            jpg = (carpeta / f"{foto}.jpg").read_bytes()
+            m = pedir("media", cab, ampliar(jpg) if foto.endswith("-freidora-de-aire") else jpg,
                       **{"Content-Type": "image/jpeg", "Content-Disposition": f'attachment; filename="{foto}.jpg"'})
             pedir(f"media/{m['id']}", cab, {"alt_text": alt, "title": f"IA: {alt}"})
         fotos[foto] = m["source_url"]
