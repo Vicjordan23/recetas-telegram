@@ -77,6 +77,12 @@
    "id": 16881,
    "url": "https://recetasdeairfryer.com/cosori-6l-o-5-7l-cual-elegir/",
    "estado": "publish"
+  },
+  "B0832WLDLC": {
+   "fecha": "2026-12-25",
+   "id": 16916,
+   "url": "https://recetasdeairfryer.com/cosori-freidora-aire-5-7l-review/",
+   "estado": "publish"
   }
  },
  "descartadas": {
@@ -1766,7 +1772,7 @@
   },
   "B0832WLDLC": {
    "fecha": "2026-12-18",
-   "review": false,
+   "review": true,
    "posts": [
     12988,
     12944,
@@ -1774,7 +1780,8 @@
     12940,
     12936,
     15512,
-    16881
+    16881,
+    16916
    ]
   },
   "B0G4N1ZMSN": {
