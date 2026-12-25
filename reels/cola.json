@@ -2964,5 +2964,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-uvas-recetas",
+    "desde": "2026-12-31 12:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-uvas-recetas.mp4",
+    "facebook": "Doce uvas. Una por campanada. Y él se las ha comido todas con los cuartos 🍇🔔\n\n🌐 La cena de esta noche, en https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=video-uvas-recetas\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien siempre se come las uvas antes.\n\nAnimación 3D con voces creadas con IA.\n#nochevieja #uvas #campanadas #airfryer #freidoradeaire #humor",
+    "instagram": "Doce uvas. Una por campanada. Y él se las ha comido todas con los cuartos 🍇🔔\n\n🌐 La cena de esta noche, en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien siempre se come las uvas antes.\n\nAnimación 3D con voces creadas con IA.\n#nochevieja #uvas #campanadas #airfryer #freidoradeaire #humor",
+    "tiktok": "Doce uvas. Una por campanada. Y él se las ha comido todas con los cuartos 🍇🔔\n\n🌐 La cena de esta noche, en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien siempre se come las uvas antes.\n\nAnimación 3D con voces creadas con IA.\n#nochevieja #uvas #campanadas #airfryer #freidoradeaire #humor",
+    "telegram": {
+      "texto": "🍇 Doce uvas, una por campanada\n\nY él se las ha comido con los cuartos. ¡Feliz Nochevieja!\n\nMándaselo a quien siempre se come las uvas antes.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=%F0%9F%8D%87%20Doce%20uvas%2C%20una%20por%20campanada"
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=video-uvas-recetas"
+        ]
+      ]
+    }
   }
 ]
