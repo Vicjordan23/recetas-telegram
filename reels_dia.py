@@ -44,7 +44,7 @@ EXTRA = {"cuantos": 3, "horas": (19, 20, 21), "desde_hora": 16, "minimo": 2000, 
 
 SITIOS = {
     "tesla": {
-        "marca": "tesla", "url": "https://chollesla.es", "campana": "real-", "canal": "t.me/teslaaccesorios",
+        "marca": "tesla", "url": "https://chollesla.es", "campana": "real-", "canal": "t.me/chollesla",
         "tag_telegram": "teslaaccesorios-21", "color": "#E31937",
         "voces": ["Fenrir", "Orus", "Charon", "Puck", "Algenib", "Iapetus"], "edge": ["es-ES-AlvaroNeural"],
         "locutor": "Creador joven de vídeos de coches eléctricos hablando a cámara a un amigo",

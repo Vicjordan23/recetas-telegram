@@ -195,7 +195,7 @@ def panel_cierre(p):
            font=fuente("Montserrat-Black.ttf", 62) if raf else f2, fill="white", anchor="mm")
     ancho = 360 if raf else 420
     d.rounded_rectangle([w // 2 - ancho, 222, w // 2 + ancho, 294], 36, fill=ROJO + (255,))
-    d.text((w // 2, 258), "t.me/recetasdeairfryer_es" if raf else "Telegram: t.me/teslaaccesorios", font=fuente("Montserrat-Bold.ttf", 40), fill="white", anchor="mm")
+    d.text((w // 2, 258), "t.me/recetasdeairfryer_es" if raf else "Telegram: t.me/chollesla", font=fuente("Montserrat-Bold.ttf", 40), fill="white", anchor="mm")
     pie = ("%s en Amazon el %s · Enlace de afiliado" % (p["precio"], p["fecha_precio"][:5])
            if p.get("precio") else
            ("Enlace de afiliado de Amazon" if MARCA == "recetas" else "Accesorios Tesla en Amazon · Enlaces de afiliado"))
@@ -617,10 +617,10 @@ def textos_promo(g, p):
         r = red.lower()
         cuerpo = ["## " + red, "TITULO: " + g["titulo"], g["resumen"]]
         if red in ("YouTube", "Pinterest", "Facebook"):
-            cuerpo += ["Web: " + web(r), "Telegram: https://t.me/teslaaccesorios"]
+            cuerpo += ["Web: " + web(r), "Telegram: https://t.me/chollesla"]
         else:
-            cuerpo += ["Web: chollesla.es · Telegram: t.me/teslaaccesorios (enlaces en la bio)."]
-        cuerpo += [aviso, ia, etiquetas, "ENLACE: " + (web(r) if red != "TikTok" and red != "Instagram" else "https://t.me/teslaaccesorios"), ""]
+            cuerpo += ["Web: chollesla.es · Telegram: t.me/chollesla (enlaces en la bio)."]
+        cuerpo += [aviso, ia, etiquetas, "ENLACE: " + (web(r) if red != "TikTok" and red != "Instagram" else "https://t.me/chollesla"), ""]
         bloques.append("\n".join(cuerpo))
     fuentes = ["## Notas (no publicar)", "Fotos: " + g["fotos_origen"],
                "Al publicar: marca «contenido de marca» (hay enlaces de afiliado) y «contenido generado por IA» (la voz es de IA).", ""]
@@ -699,9 +699,9 @@ def textos(g, nombre):
             # 08/12 (objetivo 200 €/mes): los enlaces, arriba del todo, que es lo que se ve sin desplegar; Facebook no tiene enlace en la bio
             # 22/12 (Vic): la web, primero: los reels tienen que llevar visitas a la web
             cuerpo += ["👉 Más fotos y compatibilidad: " + web(r), "🛒 %s en Amazon: %s" % (precio, amazon + tag),
-                       "📢 Chollos cada día en Telegram: https://t.me/teslaaccesorios", "", resumen + " (precio del %s)." % fecha]
+                       "📢 Chollos cada día en Telegram: https://t.me/chollesla", "", resumen + " (precio del %s)." % fecha]
         else:
-            cuerpo += [resumen, linea_precio, "👉 Ficha, fotos y compatibilidad en chollesla.es (enlace en la bio)", "📢 Telegram: t.me/teslaaccesorios"]
+            cuerpo += [resumen, linea_precio, "👉 Ficha, fotos y compatibilidad en chollesla.es (enlace en la bio)", "📢 Telegram: t.me/chollesla"]
         cuerpo += [aviso, ia, etiquetas, "ENLACE: " + (web(r) if red in ("YouTube", "Pinterest") else amazon + tag), ""]
         bloques.append("\n".join(cuerpo))
     fuentes = ["## Fuentes y notas (no publicar)", "Fotos: " + g["fotos_origen"]]
