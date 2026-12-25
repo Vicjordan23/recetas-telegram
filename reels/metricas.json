@@ -1,24 +1,22 @@
 {
- "generado": "2026-12-25T11:01:08Z",
+ "generado": "2026-12-25T12:36:42Z",
  "dias": 7,
  "facebook": {
   "pagina": "Recetas de airfryer",
   "seguidores": 8,
   "me_gusta": 8,
-  "reels": 16,
-  "reels_leidos": 14,
-  "vistas": 204
+  "reels": 15,
+  "reels_leidos": 15,
+  "vistas": 317
  },
  "instagram": {
   "usuario": "recetasdeairfryer_es",
   "seguidores": 2,
-  "publicaciones": 148,
+  "publicaciones": 149,
   "reels": 16,
   "reels_leidos": 16,
-  "vistas": 1769
+  "vistas": 1896
  },
  "error": null,
- "avisos": {
-  "facebook": "Meta 100: (#100) Tried accessing nonexisting field (video_insights)"
- }
+ "avisos": null
 }
