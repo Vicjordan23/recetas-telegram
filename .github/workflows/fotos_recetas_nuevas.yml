@@ -77,6 +77,7 @@ jobs:
     timeout-minutes: 170
     strategy:
       fail-fast: false
+      max-parallel: 3  # la cuenta tiene 20 máquinas a la vez: hay que dejar libres las de publicar
       matrix:
         parte: ${{ fromJSON(needs.preparar.outputs.partes) }}
     steps:
