@@ -307,6 +307,19 @@ def ahora_madrid():
         return datetime.now()
 
 
+def bajar_video(url, intentos=4, espera=15):
+    """Baja el vídeo; GitHub a veces responde 503 unos segundos, así que reintenta."""
+    for i in range(intentos):
+        try:
+            with urllib.request.urlopen(url, timeout=180) as resp:
+                return resp.read()
+        except OSError as e:
+            if getattr(e, "code", 0) == 404 or i == intentos - 1:
+                raise
+            print(f"Reintento {i + 1} de la descarga: {e}")
+            time.sleep(espera * (i + 1))
+
+
 def main(args):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -329,8 +342,7 @@ def main(args):
     for entrada in entradas:
         try:
             if entrada["video"].startswith("http"):  # los reels del día viven en la rama «medios»
-                with urllib.request.urlopen(entrada["video"], timeout=180) as resp:
-                    video = resp.read()
+                video = bajar_video(entrada["video"])
             else:
                 video = (AQUI / entrada["video"]).read_bytes()
         except OSError as e:
