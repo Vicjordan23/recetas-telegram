@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Aparatos (olla lenta y Ninja Creami)
  * Description: Añade al menú lateral el grupo «Otros aparatos» y a la portada un recuadro con recetas de olla lenta y de Ninja Creami. Solo enseña lo que esté publicado. No modifica nada guardado: al desactivarlo, el menú y la portada vuelven a ser los de antes.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -94,6 +94,10 @@ add_action(
 add_action(
 	'wp_head',
 	function () {
+		// En estas recetas no pintan nada los recuadros que hablan de la freidora del lector.
+		if ( is_single() && in_category( array_keys( rafap_aparatos() ) ) ) {
+			echo '<style>#mi-freidora,#minutos-reales,.rafat-estreno{display:none !important}</style>';
+		}
 		if ( is_front_page() ) {
 			echo '<style>.home .raf2 #otros-aparatos{--c:#5b3a8c;--f:#f5f1fb}.rafap-guias{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}.rafap-guias a{padding:9px 16px;border:2px solid #5b3a8c;border-radius:99px;background:#fff;color:#5b3a8c !important;font-weight:700;text-decoration:none}.rafap-guias a:hover,.rafap-guias a:focus-visible{background:#5b3a8c;color:#fff !important}</style>';
 		}
