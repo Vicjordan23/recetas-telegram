@@ -3062,5 +3062,26 @@
       "hablado": "Si cenas tarde porque el horno tarda, mira esto.",
       "pantalla": "¿CENAS TARDE POR EL HORNO?"
     }
+  },
+  {
+    "id": "video-churros-recetas",
+    "desde": "2027-01-01 12:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-churros-recetas.mp4",
+    "facebook": "«Este año, nada de fritos» 🙅\n\n—¿Churros?\n—Eso es frito.\n—Es freidora de aire.\n—Ah. Entonces, ponme doce.\n\n🌐 Los churros en https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=video-churros-recetas\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien ha empezado hoy la dieta.\n\nAnimación 3D con voces creadas con IA.\n#añonuevo #churros #propositos #airfryer #freidoradeaire #humor",
+    "instagram": "«Este año, nada de fritos» 🙅\n\n—¿Churros?\n—Eso es frito.\n—Es freidora de aire.\n—Ah. Entonces, ponme doce.\n\n🌐 Los churros en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien ha empezado hoy la dieta.\n\nAnimación 3D con voces creadas con IA.\n#añonuevo #churros #propositos #airfryer #freidoradeaire #humor",
+    "tiktok": "«Este año, nada de fritos» 🙅\n\n—¿Churros?\n—Eso es frito.\n—Es freidora de aire.\n—Ah. Entonces, ponme doce.\n\n🌐 Los churros en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien ha empezado hoy la dieta.\n\nAnimación 3D con voces creadas con IA.\n#añonuevo #churros #propositos #airfryer #freidoradeaire #humor",
+    "telegram": {
+      "texto": "🍩 «Este año, nada de fritos»\n\nLe ha durado hasta los churros.\n\nMándaselo a quien ha empezado hoy la dieta.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=%F0%9F%8D%A9%20%C2%ABEste%20a%C3%B1o%2C%20nada%20de%20fritos%C2%BB"
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=video-churros-recetas"
+        ]
+      ]
+    }
   }
 ]
