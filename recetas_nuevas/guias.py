@@ -85,7 +85,7 @@ GUIAS = [
  "datos": [("👤", "Para 1 o 2", "2 a 3,5 litros"), ("👨‍👩‍👧", "Para 4", "4,7 litros"), ("🎉", "Para 8 o más", "6,5 a 7,5 litros")],
  "cta": "Ver los modelos ↓",
  "rapida": "Para cuatro, la Crockpot de 4,7 litros programable (SCCPRC507B): al acabar pasa sola a mantener caliente. Para dos, una de 3,5. Si odias manchar la sartén, la Sizzle & Stew, que se puede poner al fuego.",
- "foto": "Three slow cookers of different sizes, black, cream and steel, lined up on a bright kitchen counter, no brand logos.",
+ "foto": "Three low oval slow cookers with clear glass lids, small, medium and large, black, cream and silver, on a bright kitchen counter, no brand logos.",
  "cuerpo": p("En una <strong>olla lenta</strong> hay menos que comparar de lo que parece: todas tienen baja, alta y mantener caliente. Lo que cambia de verdad es el tamaño, si lleva reloj y si la cubeta se puede poner al fuego.")
  + seccion("Los 6 modelos, comparados", tabla(["Modelo", "Litros", "Con reloj", "Lo que la distingue", "Para"], [
      ["Russell Hobbs Compact Home", "2", "No", "La más pequeña, 145 W", "1 o 2"],
@@ -118,7 +118,7 @@ GUIAS = [
  "datos": [("❄️", "Congelar", "24 horas"), ("⏱️", "Procesar", "Unos minutos"), ("🔁", "Si sale en polvo", "Re-Spin")],
  "cta": "Ver los pasos ↓",
  "rapida": "Llenas la tarrina, la congelas 24 horas en plano y la máquina ralla ese bloque hasta hacerlo cremoso. Si sale en polvo, pulsa Re-Spin. Si sigue seco, una cucharada de leche y otra vez.",
- "foto": "A modern countertop ice cream machine in silver and black next to three clear tubs of vanilla, strawberry and chocolate ice cream, bright kitchen, no brand logos.",
+ "foto": "Three clear plastic pint tubs of vanilla, strawberry and chocolate ice cream in a row on a bright kitchen counter, a metal ice cream scoop beside.",
  "cuerpo": p("La <strong>Ninja Creami</strong> no es una heladera corriente. No enfría nada. Congelas tú la mezcla en su tarrina y ella la raspa a mucha velocidad con una cuchilla que baja. Por eso puede sacar textura de helado de un simple batido, y por eso hay que pensar en el postre el día antes.")
  + seccion("Cómo se usa, paso a paso", "<ol>" + "".join(f"<li>{x}</li>" for x in (
      "<strong>Mezcla la base</strong> y viértela en la tarrina sin pasar la línea MAX FILL.",
@@ -157,7 +157,7 @@ GUIAS = [
  "datos": [("👍", "Lo mejor", "La textura"), ("👎", "Lo peor", "Ruido y espera"), ("🍦", "Modelos", "Original, Deluxe y Swirl")],
  "cta": "Ver los modelos ↓",
  "rapida": "Compensa si vas a hacer helado cada semana, sobre todo proteico o sin lactosa. No compensa si quieres helado hoy, si te molesta el ruido o si solo la usarás en agosto. Para empezar, la original.",
- "foto": "A silver and black countertop frozen dessert machine on a kitchen counter beside a bowl of creamy ice cream with a spoon, no brand logos.",
+ "foto": "A white bowl with two scoops of creamy vanilla ice cream and a spoon, beside a clear plastic pint tub of ice cream, bright kitchen counter.",
  "cuerpo": p("La <strong>Ninja Creami</strong> tiene muy buenas opiniones y también quejas que se repiten mucho. Hemos leído pruebas de medios y resúmenes de compradores, sobre todo en inglés, para contarte las dos partes. No la hemos probado.")
  + seccion("Lo que más gusta", lista("<strong>La textura</strong>, cuando la base está equilibrada. Es el motivo por el que se recomienda.", "<strong>Controlas lo que lleva:</strong> helados sin lactosa, con proteína o con menos azúcar.", "<strong>Es fácil:</strong> mezclar, congelar y pulsar un botón."))
  + seccion("Las quejas que se repiten", lista(
