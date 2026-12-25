@@ -67,7 +67,7 @@ def montar(r, fotos):
     portada, ap = fotos[foto_portada(r)], APARATOS.get(r.get("aparato"), FREIDORA)
     dato = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>\n' for a, b in zip(ap["dato"], r["dato"]))
     info = "".join(f'<div class="raf-info-item"><span class="raf-info-icon">{i}</span><div><small>{a}</small><strong>{b}</strong></div></div>\n'
-                   for i, a, b in (("⏱️", "Preparación", r["prep"][1]), ("🔥", "Cocción", r["coc"][1]), ("🍽️", "Raciones", r["rac"]),
+                   for i, a, b in (("⏱️", "Preparación", r["prep"][1]), *((("🍦", "Programa", r["coc"][1]),) if r.get("aparato") == "creami" else (("🔥", "Cocción", r["coc"][1]),)), ("🍽️", "Raciones", r["rac"]),
                                    ("📊", "Dificultad", r["dif"])))
     pasos = "".join(
         f'<div class="raf-step"><div class="raf-step-number">{i}</div><h3>{t}</h3><img class="af-recipe-image" loading="lazy" '
@@ -95,7 +95,7 @@ def montar(r, fotos):
 <div class="raf-layout"><main class="raf-main-content">
 <div class="raf-tip-modern"><div class="raf-tip-icon">💡</div><div><h3>Respuesta rápida</h3><p>{r['rapida']}</p></div></div>
 <p>{enlaces(r['intro'])}</p>
-<div class="raf-temperature-card"><h3>🌡️ Dato rápido de cocción</h3><table class="af-specs-table"><tbody>
+<div class="raf-temperature-card"><h3>🌡️ Dato rápido{"" if r.get("aparato") == "creami" else " de cocción"}</h3><table class="af-specs-table"><tbody>
 {dato}</tbody></table></div>
 <section class="raf-section"><h2>🛒 Ingredientes</h2><div class="raf-ingredient-card"><ul>
 {''.join(f'<li>{x}</li>' + chr(10) for x in r['ing'])}</ul></div></section>
@@ -147,7 +147,7 @@ def montar_guia(g, fotos):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plano(a)}} for q, a in g["faq"]]}
     cuerpo = enlaces(g["cuerpo"]).replace("{RECETAS}", tarjetas(g["aparato"], fotos) if "{RECETAS}" in g["cuerpo"] else "")
     return f"""<!-- wp:html -->
-<article class="af-recipe raf-modern-recipe raf-stock"><section class="raf-hero-modern"><div class="raf-hero-image raf-hero-stock"><img src="{fotos[f"{g['slug']}-guia"]}" alt="{escape(g['titulo'])}"><div class="raf-hero-overlay"></div><div class="raf-hero-content"><span class="raf-verified">{g['etiqueta']}</span><h1 class="af-hero-title">{g['titulo']}</h1><p class="raf-hero-subtitle">{g['sub']}</p></div></div><div class="raf-hero-info">{info}</div><a href="#af-pasos" class="raf-main-cta">{g['cta']}</a></section>
+<article class="af-recipe raf-modern-recipe"><section class="raf-hero-modern"><div class="raf-hero-image"><img src="{fotos[f"{g['slug']}-guia"]}" alt="{escape(g['titulo'])}"><div class="raf-hero-overlay"></div><div class="raf-hero-content"><span class="raf-verified">{g['etiqueta']}</span><h1 class="af-hero-title">{g['titulo']}</h1><p class="raf-hero-subtitle">{g['sub']}</p></div></div><div class="raf-hero-info">{info}</div><a href="#af-pasos" class="raf-main-cta">{g['cta']}</a></section>
 <div class="raf-layout"><main class="raf-main-content"><div class="raf-tip-modern"><div class="raf-tip-icon">💡</div><div><h3>Respuesta rápida</h3><p>{g['rapida']}</p></div></div>
 {cuerpo}<section class="af-faq raf-faq-modern"><h2>Preguntas frecuentes</h2>{faq}</section></main></div>
 <script type="application/ld+json">{json.dumps(datos, ensure_ascii=False)}</script></article>
