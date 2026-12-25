@@ -317,6 +317,10 @@
   "B0FKNK31DG|B0HHN8SJPF": {
    "fecha": "2026-12-25",
    "motivo": "Ya hay una entrada que los compara."
+  },
+  "B09FQBKFQ6|B0CG6C26QW": {
+   "fecha": "2026-12-25",
+   "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
   }
  },
  "revisados": {
@@ -2663,6 +2667,155 @@
    "posts": [
     12448,
     9659
+   ]
+  },
+  "B0HD8ZJ46J": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    16893
+   ]
+  },
+  "B0FXGFZYHC": {
+   "fecha": "2026-12-25",
+   "review": false,
+   "posts": [
+    16902
+   ]
+  },
+  "B0FM8MXZ9V": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    16903
+   ]
+  },
+  "B0H2H3JY3X": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    16892
+   ]
+  },
+  "B0FX9QVMK1": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    16898
+   ]
+  },
+  "B0GZVXVW78": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    16902,
+    16901,
+    16890
+   ]
+  },
+  "B0HFN79PLV": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    16890,
+    16888,
+    16885
+   ]
+  },
+  "B0HRKX2PP6": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    16897,
+    16896,
+    16890
+   ]
+  },
+  "B0HS4CSDZK": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    16894
+   ]
+  },
+  "B0HHMVKJ2C": {
+   "fecha": "2026-12-25",
+   "review": false,
+   "posts": [
+    16897
+   ]
+  },
+  "B09ZLJGLC5": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    9659,
+    7711
+   ]
+  },
+  "B0H25Y44GL": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    16890,
+    16888,
+    16886
+   ]
+  },
+  "B0FZC6KBF6": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    16895,
+    16894
+   ]
+  },
+  "B0HSSJ7D87": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    16884
+   ]
+  },
+  "B0H6FRHT61": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    16889
+   ]
+  },
+  "B0H26GZ5QC": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    16887
+   ]
+  },
+  "B0HSSMVLNY": {
+   "fecha": "2026-12-25",
+   "review": false,
+   "posts": []
+  },
+  "B0H1NB737B": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    16900,
+    16899
+   ]
+  },
+  "B0H1N29NSB": {
+   "fecha": "2026-12-25",
+   "review": true,
+   "posts": [
+    16899
+   ]
+  },
+  "B0FTYQCQD3": {
+   "fecha": "2026-12-25",
+   "review": false,
+   "posts": [
+    16900
    ]
   }
  }
