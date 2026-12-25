@@ -21,12 +21,17 @@ def nombre(slug):
     return slug.replace("-en-freidora-de-aire", "")
 
 
+def portada(r):
+    """Nombre de la foto de portada: el aparato de la sección nueva ya va en la dirección de la receta."""
+    return nombre(r["slug"]) + ("-receta" if r.get("aparato") else "-freidora-de-aire")
+
+
 def fotos():
     """{nombre: (indicaciones, ancho, alto)}: portada «<receta>-freidora-de-aire» y «<receta>-paso-N»."""
     todas = {}
     for r in RECETAS:
         n = nombre(r["slug"])
-        todas[f"{n}-freidora-de-aire"] = (r["foto"] + ESTILO, 1024, 688)
+        todas[portada(r)] = (r["foto"] + ESTILO, 1024, 688)
         for i, paso in enumerate(r["pasos"], 1):
             todas[f"{n}-paso-{i}"] = (paso[3].replace("{F}", CESTA) + ESTILO, 640, 432)
     # las portadas tardan más: van primero para que se repartan por igual entre las máquinas
