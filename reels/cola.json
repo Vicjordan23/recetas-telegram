@@ -2901,5 +2901,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-guisante-recetas",
+    "desde": "2026-12-28 12:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-guisante-recetas.mp4",
+    "facebook": "Primer día de dieta: un guisante. Con guarnición, dos 🫛\n\nMenos mal que hoy es 28 de diciembre.\n\n🌐 Las recetas de verdad en https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=video-guisante-recetas\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien empieza hoy la dieta.\n\nAnimación 3D con voces creadas con IA.\n#SantosInocentes #28dediciembre #dieta #airfryer #freidoradeaire #humor",
+    "instagram": "Primer día de dieta: un guisante. Con guarnición, dos 🫛\n\nMenos mal que hoy es 28 de diciembre.\n\n🌐 Las recetas de verdad en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien empieza hoy la dieta.\n\nAnimación 3D con voces creadas con IA.\n#SantosInocentes #28dediciembre #dieta #airfryer #freidoradeaire #humor",
+    "tiktok": "Primer día de dieta: un guisante. Con guarnición, dos 🫛\n\nMenos mal que hoy es 28 de diciembre.\n\n🌐 Las recetas de verdad en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien empieza hoy la dieta.\n\nAnimación 3D con voces creadas con IA.\n#SantosInocentes #28dediciembre #dieta #airfryer #freidoradeaire #humor",
+    "telegram": {
+      "texto": "🫛 Menú de dieta: un guisante. Con guarnición, dos\n\nFeliz Día de los Inocentes.\n\nMándaselo a quien empieza hoy la dieta.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=%F0%9F%AB%9B%20Men%C3%BA%20de%20dieta%3A%20un%20guisante.%20Con%20guarnici%C3%B3n%2C%20dos"
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=video-guisante-recetas"
+        ]
+      ]
+    }
   }
 ]
