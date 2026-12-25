@@ -2922,5 +2922,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-igual-recetas",
+    "desde": "2026-12-29 12:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-igual-recetas.mp4",
+    "facebook": "—¿Qué quieres cenar?\n—Me da igual.\n—¿Pescado?\n—No.\n\nY así todas las noches 🍽️\n\n🌐 Ideas para la cena en https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=video-igual-recetas\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien siempre dice «me da igual».\n\nAnimación 3D con voces creadas con IA.\n#quecenohoy #medaigual #croquetas #airfryer #freidoradeaire #humor",
+    "instagram": "—¿Qué quieres cenar?\n—Me da igual.\n—¿Pescado?\n—No.\n\nY así todas las noches 🍽️\n\n🌐 Ideas para la cena en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien siempre dice «me da igual».\n\nAnimación 3D con voces creadas con IA.\n#quecenohoy #medaigual #croquetas #airfryer #freidoradeaire #humor",
+    "tiktok": "—¿Qué quieres cenar?\n—Me da igual.\n—¿Pescado?\n—No.\n\nY así todas las noches 🍽️\n\n🌐 Ideas para la cena en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien siempre dice «me da igual».\n\nAnimación 3D con voces creadas con IA.\n#quecenohoy #medaigual #croquetas #airfryer #freidoradeaire #humor",
+    "telegram": {
+      "texto": "🍽️ «¿Qué quieres cenar?» «Me da igual»\n\nPescado no. Ensalada, uf. Tortilla, otra vez no. ¿Te suena?\n\nMándaselo a quien siempre dice «me da igual».\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=%F0%9F%8D%BD%EF%B8%8F%20%C2%AB%C2%BFQu%C3%A9%20quieres%20cenar%3F%C2%BB%20%C2%ABMe%20da%20igual%C2%BB"
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=video-igual-recetas"
+        ]
+      ]
+    }
   }
 ]
