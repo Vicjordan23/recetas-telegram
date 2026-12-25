@@ -1990,8 +1990,9 @@
       "comentario": "ok"
     },
     "telegram": {
-      "estado": "revisar",
-      "fecha": "2026-12-25 18:03 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-25 18:03 UTC",
+      "id": "1346"
     }
   }
 }
