@@ -46,3 +46,17 @@ Carnaval y Semana Santa (24/12/2026; Carnaval es el 9/2/2027 y Pascua el 28/3/20
 | Orejas de Carnaval | eroski.es (200 °C, 5-6 min), deia.eus (200 °C, 5 min con una vuelta), claudiaandjulia.com (200 °C, 4-6 min) |
 | Hornazo | No hay receta publicada en freidora. Tiempo de una empanada de 16 cm: freidora-de-aire.es (180 °C, 28 min). Horno: directoalpaladar.com. Lomo pasado antes por la sartén y centro a 75 °C |
 | Mona de Pascua | pequerecetas.com (165 °C, 20 min), newluxbrand.com (160 °C, 15 + 10 min), misterfogon.com (175 °C, 12 min + 160 °C, 3 min) |
+
+Sección de olla lenta y Ninja Creami (25/12/2026), en `seccion.py` y `guias.py`. Las publica el mismo flujo, en las categorías `olla-lenta` y `ninja-creami`:
+
+| Receta | Fuente |
+|---|---|
+| Carrilleras, lentejas, costillas, rabo de toro, estofado, fabada | directoalpaladar.com (7 h; 7 h; 8 h o 4 en alta; 8 h; 6 h o 4 en alta; 7 h, en baja) |
+| Pulled pork | extension.oregonstate.edu (7-9 h), directoalpaladar.com (12 h), food.com (8-10 h) |
+| Cocido | crockpotting.es y coccionlenta.com (2 h de carnes y 8 h en alta con los garbanzos) |
+| Pollo con patatas | hsnstore.com (4 h en alta o 5 h y media en baja) |
+| Hervor previo de las alubias | extension.illinois.edu, k-state.edu |
+| Helados de vainilla, chocolate, fresa, pistacho y sorbete de limón | recetario oficial de la Ninja NC300EU en español |
+| Helado proteico | skinnytaste.com, weightwatchers.com (Lite Ice Cream y Re-Spin) |
+
+Los tiempos en alta marcados como orientativos son una equivalencia, sin receta que los confirme. Codillo descartado: sin fuente de olla lenta.

@@ -54,7 +54,7 @@ GUIAS = [
      ["Muslos de pollo con patatas", "6 h", "4 h", "[pollo-con-patatas-en-olla-lenta|Con limón]"],
      ["Lentejas remojadas", "7 h", "3 h y media*", "[lentejas-en-olla-lenta|Con chorizo]"],
      ["Fabes, ya hervidas 10 min", "7 h", "4 h*", "[fabada-en-olla-lenta|Fabada]"],
-     ["Garbanzos remojados", "No recomendado", "8 h", "[cocido-madrileno-en-olla-lenta|Cocido]"]]),
+     ["Garbanzos remojados", "Mejor no", "8 h", "[cocido-madrileno-en-olla-lenta|Cocido]"]]),
      p("Los tiempos con asterisco son una equivalencia orientativa, sin receta publicada que los confirme: empieza a mirar media hora antes. El resto sale de recetas de olla lenta publicadas. Cada olla calienta distinto; la primera vez, apunta lo que tarda la tuya."), ancla="af-pasos")
  + seccion("¿Alta o baja?", p("Las dos acaban con la comida muy caliente. Lo que cambia es lo que tardan en llegar. <strong>Baja</strong> es para carnes con colágeno y para dejarla sola todo el día. <strong>Alta</strong> es para garbanzos, para el pollo y para cuando vas justo de tiempo."),
      p("La tercera posición, <strong>mantener caliente</strong> (WARM), no cocina. Sirve para que el guiso espere a que llegues."))
@@ -84,16 +84,16 @@ GUIAS = [
  "extracto": "Qué olla lenta comprar según los que sois: 6 modelos de Crockpot, Swan, Jata y Russell Hobbs de 2 a 7,5 litros, comparados con los datos de su ficha.",
  "datos": [("👤", "Para 1 o 2", "2 a 3,5 litros"), ("👨‍👩‍👧", "Para 4", "4,7 litros"), ("🎉", "Para 8 o más", "6,5 a 7,5 litros")],
  "cta": "Ver los modelos ↓",
- "rapida": "Para cuatro, la Crockpot de 4,7 litros programable (SCCPRC507B): se apaga sola y mantiene caliente. Para dos, una de 3,5. Si odias manchar la sartén, la Sizzle & Stew, que se puede poner al fuego.",
+ "rapida": "Para cuatro, la Crockpot de 4,7 litros programable (SCCPRC507B): al acabar pasa sola a mantener caliente. Para dos, una de 3,5. Si odias manchar la sartén, la Sizzle & Stew, que se puede poner al fuego.",
  "foto": "Three slow cookers of different sizes, black, cream and steel, lined up on a bright kitchen counter, no brand logos.",
- "cuerpo": p("En una <strong>olla lenta</strong> hay menos que comparar de lo que parece: todas tienen baja, alta y mantener caliente. Lo que cambia de verdad es el tamaño, si se apaga sola y si la cubeta se puede poner al fuego.")
- + seccion("Los 6 modelos, comparados", tabla(["Modelo", "Litros", "Programable", "Lo que la distingue", "Para"], [
+ "cuerpo": p("En una <strong>olla lenta</strong> hay menos que comparar de lo que parece: todas tienen baja, alta y mantener caliente. Lo que cambia de verdad es el tamaño, si lleva reloj y si la cubeta se puede poner al fuego.")
+ + seccion("Los 6 modelos, comparados", tabla(["Modelo", "Litros", "Con reloj", "Lo que la distingue", "Para"], [
      ["Russell Hobbs Compact Home", "2", "No", "La más pequeña, 145 W", "1 o 2"],
      ["Jata JEOL2135", "3,5", "No", "Cubeta ovalada de terracota, apta para horno", "2 o 3"],
      ["Swan Retro 3,5 L", "3,5", "No", "Cerámica antiadherente, 200 W", "2 o 3"],
-     ["Crockpot SCCPRC507B", "4,7", "Sí, de 30 min a 20 h", "La más equilibrada", "4 o 5"],
-     ["Crock-Pot Sizzle & Stew", "6,5", "Sí, de 30 min a 20 h", "La cubeta va a gas, vitro e inducción", "6 a 8"],
-     ["Crockpot CSC063X", "7,5", "Sí, de 30 min a 20 h", "La más grande", "8 a 10"]]),
+     ["Crockpot SCCPRC507B", "4,7", "Sí, 30 min a 20 h", "La más equilibrada", "4 o 5"],
+     ["Crock-Pot Sizzle & Stew", "6,5", "Sí, 30 min a 20 h", "La cubeta va a gas, vitro e inducción", "6 a 8"],
+     ["Crockpot CSC063X", "7,5", "Sí, 30 min a 20 h", "La más grande", "8 a 10"]]),
      p("Datos de las fichas de Amazon.es. Las personas son las que anuncia la marca; si quieres que sobre para otro día, sube un tamaño."), ancla="af-pasos")
  + seccion("Cuál elegir",
      modelo("Crockpot SCCPRC507B: para una familia de cuatro", "B007XEJ4G2", "Crockpot de 4,7 litros", "Pones las horas y, al acabar, pasa sola a mantener caliente. La cubeta y la tapa van al lavavajillas y la cubeta también al horno. Es la que recomendamos si dudas."),
@@ -165,7 +165,7 @@ GUIAS = [
      "<strong>Hay que esperar 24 horas.</strong> Para tener dos sabores a la vez necesitas más tarrinas y sitio en el congelador.",
      "<strong>A menudo sale seco a la primera.</strong> Se arregla con Re-Spin, pero hay que contar con ello.",
      "<strong>La limpieza de la tapa.</strong> Tiene huecos donde se queda mezcla. Hay que desmontar la pala y aclararla en el momento."), p("Si ya la tienes y te sale en polvo, aquí está [ninja-creami-como-funciona-y-recetas|cómo arreglarlo]."))
- + seccion("Original, Deluxe o Swirl", tabla(["Modelo", "Tarrina", "Programas", "Lo que añade"], [
+ + seccion("Original, Deluxe o Swirl", tabla(["Modelo", "Tarrina", "Modos", "Lo que añade"], [
      ["Original (NC300 y NC302)", "Unos 470 ml en la NC300", "7", "Lo básico: helado, gelato, sorbete, batidos y extras"],
      ["Deluxe (NC501 y NC502)", "Unos 700 ml", "10", "Yogur helado, granizados y dos sabores en una tarrina"],
      ["Scoop &amp; Swirl (NC701)", "480 ml", "13", "Sirve helado suave, como el de máquina"]]),
