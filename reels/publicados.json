@@ -2013,8 +2013,9 @@
       "id": "17950765959384528"
     },
     "telegram": {
-      "estado": "revisar",
-      "fecha": "2026-12-25 19:03 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-25 19:03 UTC",
+      "id": "1349"
     }
   }
 }
