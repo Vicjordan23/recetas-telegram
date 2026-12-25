@@ -7,6 +7,14 @@ En la olla, `dato` es nivel, tiempo y clave; en la Creami, programa, congelació
 OLLA = "the oval black ceramic pot of a slow cooker"
 TARRINA = "a clear plastic pint tub"
 
+# código => (ASIN, nombre, para qué); se usan en «Lo que necesitas»
+PRODUCTOS_SECCION = {
+    "Olla": ("B007XEJ4G2", "Olla lenta Crockpot de 4,7 litros", "para cuatro o cinco personas; se apaga sola y mantiene caliente, según su ficha."),
+    "Garras": ("B09DX1LSNB", "Garras para desmenuzar carne", "con dos tenedores también sale, pero con más trabajo."),
+    "Creami": ("B0G26N7D9N", "Ninja CREAMi", "la máquina para la que está pensada la receta."),
+    "Tarrinas": ("B0H5VZTR9D", "Juego de 4 tarrinas", "para tener varios sabores congelándose. Según su ficha valen para la NC300 y la NC301, no para la Deluxe ni la Swirl."),
+}
+
 SECCION = [
 {"slug": "carrilleras-en-olla-lenta", "aparato": "olla", "cocina": "Española",
  "titulo": "Carrilleras en olla lenta (Crockpot) al vino tinto", "sub": "Se hacen solas en 7 horas y la salsa se liga al final",
