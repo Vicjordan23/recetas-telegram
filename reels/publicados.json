@@ -1966,8 +1966,9 @@
   },
   "video-navidad-recetas": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-25 11:31 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-25 11:31 UTC",
+      "id": "1711593623654732"
     }
   }
 }
