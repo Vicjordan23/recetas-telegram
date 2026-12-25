@@ -67,7 +67,7 @@ def montar(r, fotos):
     portada, ap = fotos[foto_portada(r)], APARATOS.get(r.get("aparato"), FREIDORA)
     dato = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>\n' for a, b in zip(ap["dato"], r["dato"]))
     info = "".join(f'<div class="raf-info-item"><span class="raf-info-icon">{i}</span><div><small>{a}</small><strong>{b}</strong></div></div>\n'
-                   for i, a, b in (("⏱️", "Preparación", r["prep"][1]), *((("🍦", "Programa", r["coc"][1]),) if r.get("aparato") == "creami" else (("🔥", "Cocción", r["coc"][1]),)), ("🍽️", "Raciones", r["rac"]),
+                   for i, a, b in (("⏱️", "Preparación", r["prep"][1]), *((("🍦", "Programa", r["coc"][1].removeprefix("Programa ")),) if r.get("aparato") == "creami" else (("🔥", "Cocción", r["coc"][1]),)), ("🍽️", "Raciones", r["rac"]),
                                    ("📊", "Dificultad", r["dif"])))
     pasos = "".join(
         f'<div class="raf-step"><div class="raf-step-number">{i}</div><h3>{t}</h3><img class="af-recipe-image" loading="lazy" '
