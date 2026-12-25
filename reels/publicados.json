@@ -1963,5 +1963,23 @@
       "fecha": "2026-12-24 20:31 UTC",
       "id": "18207102238385135"
     }
+  },
+  "video-navidad-recetas": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2026-12-25 11:31 UTC",
+      "id": "1711593623654732",
+      "comentario": "ok"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2026-12-25 11:32 UTC",
+      "id": "18167081686507524"
+    },
+    "telegram": {
+      "estado": "publicado",
+      "fecha": "2026-12-25 11:33 UTC",
+      "id": "1332"
+    }
   }
 }
