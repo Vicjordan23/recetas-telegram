@@ -1,5 +1,7 @@
 """Recetas que se buscan y el blog no tenía (diciembre de 2026). El formato se explica en publicar.py."""
 
+from seccion import SECCION
+
 RECETAS = [
 {"slug": "fajitas-de-pollo-en-freidora-de-aire", "cat": 222, "cocina": "Mexicana",
  "titulo": "Fajitas de pollo en freidora de aire", "sub": "Pollo, pimientos y cebolla en una sola tanda, listos para la tortilla",
@@ -838,3 +840,5 @@ RECETAS = [
  "faq": [("¿El huevo va crudo o cocido?", "Cocido. Puedes hacerlo también en la freidora: mira los [huevos-cocidos-freidora-de-aire|huevos cocidos]."), ("¿Puedo levar la masa en la freidora?", "Si baja a 30-40 °C, sí, unos 60 minutos. Con más calor, no: a partir de unos 50 °C la levadura muere."), ("¿Vale harina normal?", "Sube menos y queda más compacta. Mejor de fuerza.")],
  "foto": "A golden glossy braided Spanish Easter bun with a whole red dyed egg in the center, sugar and colored sprinkles, on a linen cloth, orange beside."},
 ]
+
+RECETAS += SECCION  # olla lenta y Ninja Creami

@@ -10,7 +10,9 @@ import sys
 import time
 from pathlib import Path
 
-from recetas import RECETAS
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # guias.py usa la etiqueta de articulos_auto.py
+from guias import GUIAS  # noqa: E402
+from recetas import RECETAS  # noqa: E402
 
 ESTILO = (" Realistic food photograph, 50mm lens, soft natural window light, shallow depth of field, home kitchen, warm tones, "
           "appetizing texture, no text, no people's faces.")
@@ -21,14 +23,21 @@ def nombre(slug):
     return slug.replace("-en-freidora-de-aire", "")
 
 
+def portada(r):
+    """Nombre de la foto de portada: el aparato de la sección nueva ya va en la dirección de la receta."""
+    return nombre(r["slug"]) + ("-receta" if r.get("aparato") else "-freidora-de-aire")
+
+
 def fotos():
     """{nombre: (indicaciones, ancho, alto)}: portada «<receta>-freidora-de-aire» y «<receta>-paso-N»."""
     todas = {}
     for r in RECETAS:
         n = nombre(r["slug"])
-        todas[f"{n}-freidora-de-aire"] = (r["foto"] + ESTILO, 1024, 688)
+        todas[portada(r)] = (r["foto"] + ESTILO, 1024, 688)
         for i, paso in enumerate(r["pasos"], 1):
             todas[f"{n}-paso-{i}"] = (paso[3].replace("{F}", CESTA) + ESTILO, 640, 432)
+    for g in GUIAS:
+        todas[f"{g['slug']}-guia"] = (g["foto"] + ESTILO, 1024, 688)
     # las portadas tardan más: van primero para que se repartan por igual entre las máquinas
     return dict(sorted(todas.items(), key=lambda f: -f[1][1]))
 
