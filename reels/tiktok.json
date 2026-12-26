@@ -402,5 +402,8 @@
   "video-navidad-recetas": {
     "estado": "enviado",
     "id": "6b2e4d29b153ef714d207ae2"
+  },
+  "video-bascula-recetas": {
+    "estado": "revisar"
   }
 }
