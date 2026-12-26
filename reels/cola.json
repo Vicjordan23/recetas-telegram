@@ -3202,5 +3202,26 @@
       "hablado": "¿Encender el horno grande para dos raciones?",
       "pantalla": "¿EL HORNO PARA DOS RACIONES?"
     }
+  },
+  {
+    "id": "video-quema-recetas",
+    "desde": "2027-01-04 12:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-quema-recetas.mp4",
+    "facebook": "—¿Ya está?\n—Ya está. Espera, que quema 🔥\n\nNo ha esperado.\n\n🌐 Ideas para cenar en https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=video-quema-recetas\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien nunca espera.\n\nAnimación 3D con voces creadas con IA.\n#croquetas #airfryer #humor #airfryer #freidoradeaire #humor",
+    "instagram": "—¿Ya está?\n—Ya está. Espera, que quema 🔥\n\nNo ha esperado.\n\n🌐 Ideas para cenar en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien nunca espera.\n\nAnimación 3D con voces creadas con IA.\n#croquetas #airfryer #humor #airfryer #freidoradeaire #humor",
+    "tiktok": "—¿Ya está?\n—Ya está. Espera, que quema 🔥\n\nNo ha esperado.\n\n🌐 Ideas para cenar en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien nunca espera.\n\nAnimación 3D con voces creadas con IA.\n#croquetas #airfryer #humor #airfryer #freidoradeaire #humor",
+    "telegram": {
+      "texto": "🔥 «Espera, que quema»\n\nNo ha esperado. Y ahora dice que no quema.\n\nMándaselo a quien nunca espera.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=%F0%9F%94%A5%20%C2%ABEspera%2C%20que%20quema%C2%BB"
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=video-quema-recetas"
+        ]
+      ]
+    }
   }
 ]
