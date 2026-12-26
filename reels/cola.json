@@ -3083,5 +3083,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-nevera-recetas",
+    "desde": "2027-01-02 12:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-nevera-recetas.mp4",
+    "facebook": "Abrir la nevera. No hay nada. Cerrarla. Y volver a abrirla por si ha cambiado algo 🍋\n\nA la tercera, sí.\n\n🌐 Ideas para cenar en https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=video-nevera-recetas\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien abre la nevera cada diez minutos.\n\nAnimación 3D con voces creadas con IA.\n#nevera #quecenohoy #hambre #airfryer #freidoradeaire #humor",
+    "instagram": "Abrir la nevera. No hay nada. Cerrarla. Y volver a abrirla por si ha cambiado algo 🍋\n\nA la tercera, sí.\n\n🌐 Ideas para cenar en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien abre la nevera cada diez minutos.\n\nAnimación 3D con voces creadas con IA.\n#nevera #quecenohoy #hambre #airfryer #freidoradeaire #humor",
+    "tiktok": "Abrir la nevera. No hay nada. Cerrarla. Y volver a abrirla por si ha cambiado algo 🍋\n\nA la tercera, sí.\n\n🌐 Ideas para cenar en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien abre la nevera cada diez minutos.\n\nAnimación 3D con voces creadas con IA.\n#nevera #quecenohoy #hambre #airfryer #freidoradeaire #humor",
+    "telegram": {
+      "texto": "🍋 Abrir la nevera tres veces por si ha cambiado algo\n\nA la tercera, sí.\n\nMándaselo a quien abre la nevera cada diez minutos.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=%F0%9F%8D%8B%20Abrir%20la%20nevera%20tres%20veces%20por%20si%20ha%20cambiado%20algo"
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=video-nevera-recetas"
+        ]
+      ]
+    }
   }
 ]
