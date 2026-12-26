@@ -63,6 +63,9 @@ Casquería y otros huecos (26/12/2026), preparadas por los agentes de Muse y rev
 | Calzone | airfryeruniverse.com (190 °C, 10-12 min), lacocinadeinma.com (mini), piloncilloyvainilla.com (masa casera) |
 | Tostones | micocinadominicana.com (200 °C, 8 + 8 min), cocinadominicana.com, dinnerspice.com |
 | Varitas de merluza | sabordeaire.com (200 °C, 8-10 min), lallimona.es (200 °C, 10-12 min), recetasdequinoa.com (caseras) |
+| Champiñones al ajillo | friturasana.com (195 °C, 6 + 3-4 min, y 2 min a 190 °C); 5recetas.es da 180 °C, 8 + 3 min |
+| Croquetas de bacalao | recetasparahoy.es (200 °C, 8-10 min), FSIS (pescado, 63 °C) |
+| Pizza congelada | cocinaenairfryer.com (masa fina, 190 °C, 6-8 min); recetasfreidorasinaceite.net da 180 °C, 8-10 min |
 
 Sección de olla lenta y Ninja Creami (25/12/2026), en `seccion.py` y `guias.py`. Las publica el mismo flujo, en las categorías `olla-lenta` y `ninja-creami`:
 
