@@ -2038,8 +2038,9 @@
   },
   "video-bascula-recetas": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-26 11:02 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-26 11:02 UTC",
+      "id": "1684102983195920"
     }
   }
 }
