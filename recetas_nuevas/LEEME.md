@@ -58,7 +58,6 @@ Casquería y otros huecos (26/12/2026), preparadas por los agentes de Muse y rev
 | Habas congeladas | mataderossalamanca.es (180 °C, 15-20 min) y una segunda vía a 200 °C, 18-20 min. Con congeladas directas a 180 °C es una adaptación |
 | Porras congeladas | freidora.net (200 °C, 10-12 min), freidora-de-aire.es (190 °C, 10-12 min) |
 | Guisantes congelados | mataderossalamanca.es (180 °C: sofrito 5 min, jamón 3-4, guisantes 6-8), dinnersdonequick.com (175 °C) |
-| Manitas de cerdo | 1080recetas.com (ya cocidas, 200 °C, 12-15 min), chefairfryer.es (180 °C, 25 min), cookpad.com (con patatas, 205 °C, 15 min) |
 | Riñones | airfryeruniverse.com (200 °C, 8-12 min), croustillo.com (200 °C, 8 min), fsis.usda.gov (71 °C) |
 | Calzone | airfryeruniverse.com (190 °C, 10-12 min), lacocinadeinma.com (mini), piloncilloyvainilla.com (masa casera) |
 | Tostones | micocinadominicana.com (200 °C, 8 + 8 min), cocinadominicana.com, dinnerspice.com |
@@ -80,3 +79,5 @@ Sección de olla lenta y Ninja Creami (25/12/2026), en `seccion.py` y `guias.py`
 | Helado proteico | skinnytaste.com, weightwatchers.com (Lite Ice Cream y Re-Spin) |
 
 Los tiempos en alta marcados como orientativos son una equivalencia, sin receta que los confirme. Codillo descartado: sin fuente de olla lenta.
+
+Manitas de cerdo, descartada el 26/12/2026: la IA de fotos no sabe dibujarlas. El texto está en el historial (PR 71).
