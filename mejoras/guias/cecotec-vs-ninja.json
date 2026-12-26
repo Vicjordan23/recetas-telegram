@@ -1,0 +1,103 @@
+{
+ "bloques": [
+  {
+   "despues_de": "🔀 Duelo 1: dos platos a la vez, apilados o en horizontal",
+   "titulo": "Potencia: qué pide al enchufe",
+   "parrafos": [
+    "La Ninja Foodi MAX AF400EU declara 2.470 W y 11 A: enchúfala directa a la pared, sin compartir regleta con microondas o hervidor. La Cecotec Full InoxBlack 5500 Pro declara 1.700 W, más fácil de compaginar si tu instalación va justa. Más vatios no garantizan mejor dorado; ayudan a recuperar temperatura con comida fría."
+   ]
+  },
+  {
+   "despues_de": "🥘 Duelo 2: cesta o cajón único de 5,5 a 6,5 L",
+   "titulo": "Compara kilos, no litros",
+   "parrafos": [
+    "Cecotec declara hasta 600 g por tanda en su cubeta de 5,5 L. Ninja declara en cada cajón de 4,75 L hasta 1,4 kg de patatas o un pollo de 2 kg. Para principal y guarnición a la vez, el doble cajón evita tandas; para dos personas y una receta, basta la cesta única. No amontones: en una capa circula el aire y queda crujiente."
+   ],
+   "tabla": {
+    "cabeceras": [
+     "Modelo",
+     "Por tanda"
+    ],
+    "filas": [
+     [
+      "Cecotec 5500 Pro, 5,5 L",
+      "Hasta 600 g"
+     ],
+     [
+      "Ninja AF400EU, 2 × 4,75 L",
+      "1,4 kg patatas o pollo de 2 kg por cajón"
+     ]
+    ]
+   }
+  },
+  {
+   "despues_de": "✅ Cuándo elegir cada marca",
+   "titulo": "Garantía y limpieza",
+   "parrafos": [
+    "Ambas anuncian 3 años en España, Ninja como garantía limitada. Ninja declara piezas aptas para lavavajillas; la ficha Cecotec no especifica recubrimiento ni lavavajillas. Si friegas a máquina, Ninja da menos dudas. Si eliges Cecotec, confirma antes cubeta al lavavajillas y repuesto para tu referencia."
+   ]
+  },
+  {
+   "despues_de": "🚫 Cuándo NO comprar",
+   "titulo": "Hueco real y ventilación",
+   "parrafos": [
+    "El manual Ninja de doble zona pide 15 cm libres encima y alrededor: no la encajes bajo un mueble alto. Cecotec da dos medidas distintas para la 5500 Pro, 26 × 31,6 × 30,5 cm y 35 × 27 × 30,5 cm; si el hueco es justo, confirma la real antes de comprar."
+   ]
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿La cubeta Cecotec va al lavavajillas?",
+   "respuesta": "Su ficha oficial no lo especifica, ni el recubrimiento. Confírmalo con Cecotec o elige Ninja, que sí declara piezas aptas."
+  },
+  {
+   "pregunta": "¿Ninja necesita enchufe propio?",
+   "respuesta": "Declara 2.470 W y 11 A. Directa a la pared y sin regleta compartida con microondas o hervidor."
+  },
+  {
+   "pregunta": "¿Para cuántas personas sirve cada una?",
+   "respuesta": "Ninja presenta la de 9,5 L para 6-8 personas. Cecotec declara 600 g por tanda única."
+  }
+ ],
+ "consulta": "26/12/2026",
+ "fuentes": [
+  {
+   "texto": "ficha de la Cecotec Full InoxBlack 5500 Pro",
+   "url": "https://cecotec.es/es/freidoras-sin-aceite/cecofry-full-lnoxblack-5500-pro"
+  },
+  {
+   "texto": "ficha de la Ninja AF400EU",
+   "url": "https://ninjakitchen.es/productos/freidora-de-aire-6-en-1-con-compartimento-doble-ninja-foodi-max-dual-zone-9-5-l-af400eu-zidAF400EU"
+  },
+  {
+   "texto": "manual de la Ninja DZ400EU",
+   "url": "https://www.manual.do/ninja/foodi-max-dual-zone-dz400eu/manual?p=35"
+  }
+ ],
+ "reemplazos": [
+  [
+   "<td>9,6 L (2 cajones)</td><td>Cajones en horizontal</td><td>no consta</td>",
+   "<td>9,5 L (2 x 4,75 L)</td><td>Cajones en horizontal</td><td>2.470 W</td>"
+  ],
+  [
+   "<td>5,5 L</td><td>1.700 W</td><td>no consta</td>",
+   "<td>5,5 L</td><td>1.700 W</td><td>200 °C (rango 80–200 °C)</td>"
+  ],
+  [
+   "Solo Cecotec detalla la potencia en sus fichas (de 1.400 W en la Fantastik 4000 a 2.800 W en la Duoheat 10000); en Ninja no consta en las viñetas, así que no se puede comparar.",
+   "En los modelos con dato, de 1.400 W en la Cecotec Fantastik 4000 a 2.800 W en la Cecotec Duoheat 10000; la Ninja Foodi MAX declara 2.470 W. Es la potencia máxima, no lo que gastan en cada receta."
+  ],
+  [
+   "<li>No consta el rango de temperatura</li>",
+   "<li>Llega a 200 °C, menos que los 240 °C de la Ninja MAX PRO</li>"
+  ],
+  [
+   "<td>Ninja Foodi MAX 9,6 L</td>",
+   "<td>Ninja Foodi MAX 9,5 L</td>"
+  ],
+  [
+   "Ninja Foodi MAX 9,6 L</h3>",
+   "Ninja Foodi MAX 9,5 L</h3>"
+  ]
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "bloques": [
+  {
+   "despues_de": "🔍 Qué mirar antes de comprar una de cristal",
+   "titulo": "Cuenta el recipiente grande, no la suma",
+   "parrafos": [
+    "Casi todas traen dos recipientes y un cabezal: cocinas en uno cada vez. Una de 3,8 + 1,4 L hace 3,8 L por tanda, no 5,2 L. Moulinex presenta 1,4 L para hasta 2 personas y 3,8 L para hasta 4; en uso diario calcula 3,8 L para 2-3. Para cuatro a diario, mira 5,7 L o doble zona real."
+   ],
+   "tabla": {
+    "cabeceras": [
+     "Recipiente",
+     "Para quién"
+    ],
+    "filas": [
+     [
+      "3,8 L",
+      "2-3 personas"
+     ],
+     [
+      "5,7-6 L",
+      "Familias; lleno pesa, cógelo con las dos manos"
+     ],
+     [
+      "Dos zonas de 3,8 L",
+      "Dos platos a la vez"
+     ]
+    ]
+   }
+  },
+  {
+   "despues_de": "🎯 Cuál elegir según tu caso",
+   "titulo": "Revisa la rejilla, no solo el bol",
+   "parrafos": [
+    "El bol de borosilicato no se descascarilla ni retiene olores, y sirve para servir y guardar. Pero la rejilla interior suele llevar antiadherente, cerámico en Ninja CRISPi. Si evitas recubrimientos del todo, comprueba esa pieza. Lleno pesa y caliente pide manoplas, a menudo dos manos."
+   ]
+  },
+  {
+   "despues_de": "🥇 Ninja CRISPi 3,8 L",
+   "titulo": "Temperatura máxima y ajuste",
+   "parrafos": [
+    "No todas llegan a 200 °C ni se ajustan grado a grado: la Ninja CRISPi funciona con cuatro modos. La Moulinex Crisp&Go declara 180 °C reales, que según la marca cocinan como 200 °C, y la COSTWAY llega a 220 °C según su ficha. Si gratinas mucho, fíjate en los grados reales, no en la equivalencia."
+   ]
+  },
+  {
+   "despues_de": "📝 Conclusión",
+   "titulo": "Si se rompe el cristal",
+   "parrafos": [
+    "Sin recipiente no cocina: antes de comprar, mira si venden boles sueltos. Moulinex anuncia que la Crisp&Go se puede reparar durante 15 años. Deja templar el cristal antes de meterlo en la nevera y no mojes nunca el cabezal."
+   ]
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿Cocina en los dos recipientes a la vez?",
+   "respuesta": "Solo la doble zona real. En el resto, un cabezal se coloca sobre el recipiente en uso."
+  },
+  {
+   "pregunta": "¿La rejilla también es de cristal?",
+   "respuesta": "No suele: el bol es vidrio y la rejilla o placa suele llevar antiadherente."
+  },
+  {
+   "pregunta": "¿Directo a la nevera tras cocinar?",
+   "respuesta": "Déjalo templar unos minutos antes, aunque el borosilicato aguante cambios de temperatura."
+  },
+  {
+   "pregunta": "¿Frente a cesta con ventana?",
+   "respuesta": "Ver sin abrir y guardar en el mismo bol; a cambio pesa más y da menos capacidad útil."
+  }
+ ],
+ "consulta": "26/12/2026",
+ "fuentes": [
+  {
+   "texto": "ficha de la Moulinex Crisp&Go",
+   "url": "https://www.moulinex.es/p/crisp-go-freidora-de-aire-de-cristal-pure-resist-apilable-y-portatil-1-power-lid-2-recipientes-de-14-l-y-38-l-4-modos-de-coccion-y-ajuste-manual-temperatura-tiempo-1700-w-diseno-compacto-eucalipto/7211420294"
+  },
+  {
+   "texto": "guías de CualElijo y Biersal"
+  }
+ ],
+ "reemplazos": []
+}

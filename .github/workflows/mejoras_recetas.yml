@@ -8,7 +8,7 @@ on:
     inputs:
       modo:
         type: choice
-        options: [opiniones, juntar, accesorios, papel, clics, restaurar]
+        options: [opiniones, juntar, accesorios, papel, clics, guias, restaurar]
         default: opiniones
       prueba:
         description: "Solo comprobar, sin guardar nada"
