@@ -11,16 +11,20 @@
   20-24 cm) que sí se vende. Si la entrada habla del papel viejo, el JSON trae sus textos nuevos; si va vacía, solo se
   cambia el enlace.
 - clics: cambia los textos de mejoras/clics.json (tablas, botones y enlaces de las entradas más vistas, 23/12/2026).
+- guias: mete en las guías de compra los apartados y preguntas de mejoras/guias/<slug>.json (los preparan los agentes de
+  Muse, 26/12/2026). Cada bloque va al final del apartado cuyo <h2> dice «despues_de»; «reemplazos» corrige textos que lo
+  nuevo deja mal.
 
 Antes de tocar una entrada guarda su contenido en respaldo/<id>.json (el workflow lo sube como artefacto) y repetirlo no
 hace nada: lo ya cambiado se salta. --restaurar deja las entradas de respaldo/ como estaban, salvo las que se hayan
 editado después.
 
-Uso: python3 mejoras_recetas.py opiniones|juntar|accesorios|papel|clics|--restaurar [--prueba] [--maximo N] [--solo slug,slug]
+Uso: python3 mejoras_recetas.py opiniones|juntar|accesorios|papel|clics|guias|--restaurar [--prueba] [--maximo N] [--solo slug,slug]
   --prueba lee la web pública y no necesita claves.
 """
 import argparse
 import hashlib
+import html as _html
 import json
 import re
 import sys
@@ -154,9 +158,64 @@ def poner_accesorios(codigos, html):
     return html[:sitio] + "\n" + bloque + html[sitio:]
 
 
+def plano(t):
+    return re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", t))).strip()
+
+
+def poner_guia(slug, html):
+    ficha = json.loads((DATOS / "guias" / f"{slug}.json").read_text(encoding="utf-8"))
+
+    def e(t):
+        return _html.escape(t, quote=False)
+
+    def apartado(titulo):
+        """Dónde acaba el apartado con ese <h2>."""
+        sitios = [m.end() for m in re.finditer(r"<h2[^>]*>(.*?)</h2>", html, re.S) if plano(m[1]) == titulo]
+        if len(sitios) != 1:
+            raise ValueError(f"el título «{titulo}» aparece {len(sitios)} veces")
+        fin = html.find("</section>", sitios[0])
+        if fin < 0 or re.search(r"<section|<h2", html[sitios[0]:fin]):
+            raise ValueError(f"no veo dónde acaba «{titulo}»")
+        return fin
+
+    titulos = [f"<h3>{e(b['titulo'])}</h3>" for b in ficha["bloques"]]
+    if all(t in html for t in titulos):
+        return None
+    # primero las correcciones: entre etiquetas valen los saltos de línea que tenga la entrada
+    for viejo, nuevo in ficha.get("reemplazos", []):
+        html, n = re.subn(re.escape(viejo).replace("><", r">\s*<"), lambda _: nuevo, html)
+        if n != 1:
+            raise ValueError(f"«{viejo[:50]}» aparece {n} veces")
+    for b, titulo in zip(ficha["bloques"], titulos):
+        trozo = [titulo] + [f"<p>{e(x)}</p>" for x in b.get("parrafos", [])]
+        if b.get("lista"):
+            trozo.append("<ul>" + "".join(f"<li>{e(x)}</li>" for x in b["lista"]) + "</ul>")
+        if b.get("tabla"):
+            cab = "".join(f"<th>{e(x)}</th>" for x in b["tabla"]["cabeceras"])
+            filas = "".join("<tr>" + "".join(f"<td>{e(x)}</td>" for x in f) + "</tr>" for f in b["tabla"]["filas"])
+            trozo.append(f'<div class="raf-table-wrap"><table class="af-specs-table"><thead><tr>{cab}</tr></thead>'
+                         f"<tbody>{filas}</tbody></table></div>")
+        i = apartado(b["despues_de"])
+        html = html[:i] + "\n".join(trozo) + "\n" + html[i:]
+    preguntas = "".join(f'\n<details class="af-faq-item"><summary>{e(p["pregunta"])}</summary>'
+                        f"<p>{e(p['respuesta'])}</p></details>" for p in ficha["preguntas"])
+    faq = html.find('<section class="af-faq')
+    fin = html.rfind("</details>", faq, html.find("</section>", faq)) if faq >= 0 else -1
+    if fin < 0:
+        raise ValueError("no encuentro las preguntas frecuentes")
+    fin += len("</details>")
+    html = html[:fin] + preguntas + html[fin:]
+    nombres = [f'<a href="{_html.escape(f["url"])}" rel="nofollow noopener" target="_blank">{e(f["texto"])}</a>' if f.get("url")
+               else e(f["texto"]) for f in ficha["fuentes"]]
+    fuentes = f"<p>Otras fuentes, consultadas el {ficha['consulta']}: " + "; ".join(nombres) + ".</p>\n"
+    hay = any(plano(x) == "Fuentes consultadas" for x in re.findall(r"<h2[^>]*>(.*?)</h2>", html, re.S))
+    i = apartado("Fuentes consultadas" if hay else ficha["bloques"][-1]["despues_de"])
+    return html[:i] + fuentes + html[i:]
+
+
 def revisar(antes, despues, modo):
     """Fallos que impiden guardar."""
-    for etiqueta in ("section", "main", "article", "div", "ul", "script", "table", "aside"):
+    for etiqueta in ("details", "section", "main", "article", "div", "ul", "script", "table", "aside"):
         d = [len(re.findall(rf"<{etiqueta}[\s>]", x)) - x.count(f"</{etiqueta}>") for x in (antes, despues)]
         if d[0] != d[1]:
             return f"etiquetas <{etiqueta}> descuadradas"
@@ -214,7 +273,7 @@ def restaurar(cab, prueba):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("modo", nargs="?", choices=["opiniones", "juntar", "accesorios", "papel", "clics"])
+    ap.add_argument("modo", nargs="?", choices=["opiniones", "juntar", "accesorios", "papel", "clics", "guias"])
     ap.add_argument("--restaurar", action="store_true")
     ap.add_argument("--prueba", action="store_true")
     ap.add_argument("--maximo", type=int, default=0)
@@ -228,7 +287,7 @@ def main():
     RESPALDO.mkdir(exist_ok=True)
     if o.modo == "accesorios":
         plan = json.loads((DATOS / "accesorios.json").read_text(encoding="utf-8"))
-    elif o.modo in ("opiniones", "juntar"):
+    elif o.modo in ("opiniones", "juntar", "guias"):
         plan = {f.stem: None for f in (DATOS / o.modo).glob("*.json")}
     else:
         plan = json.loads((DATOS / f"{o.modo}.json").read_text(encoding="utf-8"))
@@ -244,6 +303,7 @@ def main():
             despues = {"opiniones": lambda: poner_opiniones(slug, antes),
                        "juntar": lambda: poner_opiniones(slug, antes, "juntar"),
                        "accesorios": lambda: poner_accesorios(plan[slug], antes),
+                       "guias": lambda: poner_guia(slug, antes),
                        "papel": lambda: poner_papel(plan[slug], antes),
                        "clics": lambda: poner_papel(plan[slug], antes)}[o.modo]()
             if despues is None or despues == antes:
