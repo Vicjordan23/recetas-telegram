@@ -57,6 +57,9 @@ Casquería y otros huecos (26/12/2026), preparadas por los agentes de Muse y rev
 | Hígado de ternera y de pollo | emagrepro.com (180 °C, cebolla 3 min + filetes 6), airfryeruniverse.com (higadillos, 200 °C, 8-10 min), forktospoon.com (empanados, 205 °C, 8-10 min), fsis.usda.gov (71 y 74 °C) |
 | Habas congeladas | mataderossalamanca.es (180 °C, 15-20 min) y una segunda vía a 200 °C, 18-20 min. Con congeladas directas a 180 °C es una adaptación |
 | Porras congeladas | freidora.net (200 °C, 10-12 min), freidora-de-aire.es (190 °C, 10-12 min) |
+| Guisantes congelados | mataderossalamanca.es (180 °C: sofrito 5 min, jamón 3-4, guisantes 6-8), dinnersdonequick.com (175 °C) |
+| Manitas de cerdo | 1080recetas.com (ya cocidas, 200 °C, 12-15 min), chefairfryer.es (180 °C, 25 min), cookpad.com (con patatas, 205 °C, 15 min) |
+| Riñones | airfryeruniverse.com (200 °C, 8-12 min), croustillo.com (200 °C, 8 min), fsis.usda.gov (71 °C) |
 
 Sección de olla lenta y Ninja Creami (25/12/2026), en `seccion.py` y `guias.py`. Las publica el mismo flujo, en las categorías `olla-lenta` y `ninja-creami`:
 
