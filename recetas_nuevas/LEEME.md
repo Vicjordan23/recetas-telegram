@@ -47,6 +47,14 @@ Carnaval y Semana Santa (24/12/2026; Carnaval es el 9/2/2027 y Pascua el 28/3/20
 | Hornazo | No hay receta publicada en freidora. Tiempo de una empanada de 16 cm: freidora-de-aire.es (180 °C, 28 min). Horno: directoalpaladar.com. Lomo pasado antes por la sartén y centro a 75 °C |
 | Mona de Pascua | pequerecetas.com (165 °C, 20 min), newluxbrand.com (160 °C, 15 + 10 min), misterfogon.com (175 °C, 12 min + 160 °C, 3 min) |
 
+Casquería y otros huecos (26/12/2026), preparadas por los agentes de Muse y revisadas aquí:
+
+| Receta | Fuente |
+|---|---|
+| Mollejas de pollo | airfryerbaking.com y kelvinskitchen.com (cocer 45-75 min + 205 °C, 10-14 min; en crudo, 193 °C, 18-20 min) |
+| Ventresca | malloryskitchen.com (205 °C; 1 cm, 4-6 min; 2,5 cm, 6-8; 4 cm, 9-12), larotisserie.es (aliño y cantidades). Con bonito no hay fuente con grados: mismo programa, comprobando antes |
+| Chicharrones | mydominicankitchen.com (hervir 10-12 min + 200 °C, 14 min), asassyspoon.com (en crudo, 150 °C 20 min + 205 °C 5-10 min), airfryerbite.com (piel sola y recalentar) |
+
 Sección de olla lenta y Ninja Creami (25/12/2026), en `seccion.py` y `guias.py`. Las publica el mismo flujo, en las categorías `olla-lenta` y `ninja-creami`:
 
 | Receta | Fuente |
