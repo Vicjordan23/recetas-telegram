@@ -3104,5 +3104,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-pida-recetas",
+    "desde": "2027-01-03 12:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-pida-recetas.mp4",
+    "facebook": "Receta de la abuela: «Harina, la que pida» 👵\n\nÉl ha acercado la oreja. Y la masa le ha contestado.\n\n🌐 Con las cantidades, en https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=video-pida-recetas\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien cocina con las recetas de la abuela.\n\nAnimación 3D con voces creadas con IA.\n#recetasdelaabuela #harina #cocina #airfryer #freidoradeaire #humor",
+    "instagram": "Receta de la abuela: «Harina, la que pida» 👵\n\nÉl ha acercado la oreja. Y la masa le ha contestado.\n\n🌐 Con las cantidades, en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien cocina con las recetas de la abuela.\n\nAnimación 3D con voces creadas con IA.\n#recetasdelaabuela #harina #cocina #airfryer #freidoradeaire #humor",
+    "tiktok": "Receta de la abuela: «Harina, la que pida» 👵\n\nÉl ha acercado la oreja. Y la masa le ha contestado.\n\n🌐 Con las cantidades, en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien cocina con las recetas de la abuela.\n\nAnimación 3D con voces creadas con IA.\n#recetasdelaabuela #harina #cocina #airfryer #freidoradeaire #humor",
+    "telegram": {
+      "texto": "👵 «Harina, la que pida»\n\nHa acercado la oreja a la masa. Y alguien le ha dicho: «Más».\n\nMándaselo a quien cocina con las recetas de la abuela.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=%F0%9F%91%B5%20%C2%ABHarina%2C%20la%20que%20pida%C2%BB"
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=video-pida-recetas"
+        ]
+      ]
+    }
   }
 ]
