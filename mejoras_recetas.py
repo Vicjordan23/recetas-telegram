@@ -183,8 +183,10 @@ def poner_guia(slug, html):
         return None
     # primero las correcciones: entre etiquetas valen los saltos de línea que tenga la entrada
     for viejo, nuevo in ficha.get("reemplazos", []):
+        # una pregunta frecuente sale dos veces: en la página y en los datos para Google
+        datos = sum(viejo in x for x in re.findall(r"<script[^>]*ld\+json.*?</script>", html, re.S))
         html, n = re.subn(re.escape(viejo).replace("><", r">\s*<"), lambda _: nuevo, html)
-        if n != 1:
+        if n != 1 + datos:
             raise ValueError(f"«{viejo[:50]}» aparece {n} veces")
     for b, titulo in zip(ficha["bloques"], titulos):
         trozo = [titulo] + [f"<p>{e(x)}</p>" for x in b.get("parrafos", [])]
@@ -223,8 +225,18 @@ def revisar(antes, despues, modo):
     for a in re.findall(r"<a [^>]*amazon\.es[^>]*>", despues):
         if a not in viejas and (not re.search(rf"tag=({TAG}|freidorasguia-21)\b", a) or "sponsored" not in a):
             return f"enlace de Amazon sin etiqueta: {a[:120]}"
-    # solo «opiniones» puede cambiar textos que también están en los datos estructurados
-    if modo != "opiniones" and re.findall(r"<script.*?</script>", antes, re.S) != re.findall(r"<script.*?</script>", despues, re.S):
+    # solo «opiniones» y «guias» pueden cambiar textos que también están en los datos estructurados
+    guiones = [re.findall(r"<script.*?</script>", x, re.S) for x in (antes, despues)]
+    if modo == "guias" and len(guiones[0]) == len(guiones[1]):  # los datos para Google cambian, pero siguen siendo JSON
+        for viejo, nuevo in zip(*guiones):
+            if viejo != nuevo:
+                if "ld+json" not in nuevo[:80]:
+                    return "cambian los scripts"
+                try:
+                    json.loads(re.sub(r"^<script[^>]*>|</script>$", "", nuevo))
+                except ValueError:
+                    return "los datos para Google quedan rotos"
+    elif modo != "opiniones" and guiones[0] != guiones[1]:
         return "cambian los scripts"
     if len(despues) < len(antes) * (0.95 if modo == "clics" else 0.98):  # «clics» junta enlaces sueltos en una lista
         return "el contenido se queda más corto"

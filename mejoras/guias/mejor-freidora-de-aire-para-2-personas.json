@@ -1,0 +1,94 @@
+{
+ "bloques": [
+  {
+   "despues_de": "¿Qué capacidad necesitas para dos personas?",
+   "parrafos": [
+    "Para dos manda lo que cabe en una capa, no el litro de la caja. El manual de la Bosch de 4 L pone 400 g de patatas congeladas y 4 muslos de 125 g, y el de la Philips de 4,2 L recomienda tandas de patatas caseras de hasta 500 g. Eso cubre la guarnición o el principal de dos, no ambas cosas amontonadas.",
+    "Si tu cena es principal más guarnición en la misma cesta, sube de tamaño o haz dos tandas. Una de 5 L o más, para dos, solo compensa si tienes invitados a menudo o cocinas también para mañana."
+   ],
+   "tabla": {
+    "cabeceras": [
+     "Modelo de la guía",
+     "Tanda de referencia declarada"
+    ],
+    "filas": [
+     [
+      "Bosch Serie 2 MAF24AB0, 4 L",
+      "400 g de patatas congeladas; 4 muslos de 125 g"
+     ],
+     [
+      "Philips Airfryer NA221, 4,2 L",
+      "Hasta 500 g de patatas caseras por tanda"
+     ],
+     [
+      "Moulinex Easy Fry Max, 5 L",
+      "Su prueba de ahorro usa 800 g de patatas fritas"
+     ]
+    ]
+   },
+   "titulo": "Litros no: gramos por tanda"
+  },
+  {
+   "despues_de": "Los modelos, uno a uno",
+   "parrafos": [
+    "La Bosch es la estrecha, con 20,9 cm de ancho, pero mide 38,5 cm de fondo y su manual pide 10 cm libres hasta paredes y objetos: reserva unos 48,5 cm de fondo útil. Pesa 3,7 kg y su cable llega a 1 m.",
+    "La Philips NA221 mide 27,3 cm de ancho, 36,8 de fondo y 29,3 de alto, con 4,45 kg y cable de 0,8 m. Si el enchufe queda lejos, la Bosch da 20 cm más de margen. Mide ancho, fondo con su aire y alto bajo el mueble, en ese orden."
+   ],
+   "titulo": "Hueco real: fondo, cable y aire"
+  },
+  {
+   "despues_de": "Cómo elegir bien",
+   "parrafos": [
+    "En la Philips van al lavavajillas cubeta e inserto, sin metal ni estropajos abrasivos sobre el antiadherente. Moulinex declara su cesta apta para lavavajillas y 15 años de reparabilidad con recambios. Si la cesta se raya, eso pesa más que un programa extra.",
+    "De consumo, la cuenta máxima: 1.500 W durante 20 minutos son 0,5 kWh como mucho, y menos en la práctica porque la resistencia se enciende y se apaga para mantener la temperatura. Con la misma cuenta, una de 1.300 W gastaría como mucho unos 0,43 kWh y una de 1.700 W unos 0,57 kWh en esos 20 minutos."
+   ],
+   "titulo": "Lavavajillas, recambios y consumo"
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿Cuántas patatas caben para dos personas?",
+   "respuesta": "En las de 4-4,2 L de la guía, la referencia de manual es 400 g de congeladas en la Bosch y hasta 500 g de caseras en la Philips por tanda."
+  },
+  {
+   "pregunta": "¿Cabe un pollo entero en una freidora para dos?",
+   "respuesta": "En las de 4-4,2 L piensa en muslos o piezas, no en pollo entero. Si lo haces a menudo, mira una de más de 5 L y mide el ancho de la cesta."
+  },
+  {
+   "pregunta": "¿Cuánto fondo necesito en la encimera?",
+   "respuesta": "Suma el fondo del aparato y su aire: la Bosch mide 38,5 cm de fondo y pide 10 cm libres, unos 48,5 cm útiles en total."
+  },
+  {
+   "pregunta": "¿Cuánto consume una tanda de 20 minutos?",
+   "respuesta": "Una de 1.500 W consume como máximo 0,5 kWh en 20 minutos a plena potencia; el gasto real es menor porque el termostato corta la resistencia."
+  }
+ ],
+ "consulta": "27/12/2026",
+ "fuentes": [
+  {
+   "texto": "manual Bosch MAF24AB0GB",
+   "url": "https://www.manual.gt/bosch/maf24ab0gb/manual?p=10"
+  },
+  {
+   "texto": "manual Philips Airfryer NA221",
+   "url": "https://www.manual.do/philips/airfryer-na221/manual?p=13"
+  },
+  {
+   "texto": "ficha Philips NA221/00",
+   "url": "https://manuals.plus/m/04a31fbbd6ce3a44d4bdfeb21dd6cd4200689cc3fcd090e73d383eefb6a02d5c"
+  },
+  {
+   "texto": "ficha oficial Bosch MAF24AB0",
+   "url": "https://media3.bsh-group.com/Documents/specsheet/es-ES/MAF24AB0.pdf"
+  },
+  {
+   "texto": "manual Bosch MAF24AB0",
+   "url": "https://www.manual.pe/bosch/maf24ab0/manual?p=17"
+  },
+  {
+   "texto": "Moulinex oficial Easy Fry Max",
+   "url": "https://www.moulinex.es/tienda-de-accesorios/coccion-electrica/freidora-sin-aceite/esy-fry-max-freidora-de-aire-5l/csp/7211419122"
+  }
+ ],
+ "reemplazos": []
+}
