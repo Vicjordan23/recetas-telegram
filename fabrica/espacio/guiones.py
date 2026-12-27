@@ -10,6 +10,9 @@ AMBIENTES = ("dia", "noche", "tarde", "dia", "lluvia", "tarde", "noche")
 AMBIENTES_INVIERNO = ("noche", "nieve", "dia", "tarde", "nieve", "noche", "lluvia")
 GAGS = ("astronauta", "oso", "salchichas", "platillo", "abuela", "globos", "patinete", "palomas", "perro")
 
+# Repetir los textos de un día que funcionó, con la plaza que toque: el 26/12 (Plaza Mayor, «¿Dónde caeremos?») tuvo 3.241 vistas en TikTok
+REPITE = {("chollesla", "2026-12-30"): "2026-12-26"}
+
 
 def del_dia(clave, marca, fecha):
     """-> guion (rótulo, viaje, tienda y cierre) y escena para esa marca y esa fecha."""
@@ -19,6 +22,8 @@ def del_dia(clave, marca, fecha):
     toca = lambda lista, salto: lista[(n + k * salto) % len(lista)]
     viaje = toca(marca["viajes"], 1)
     guion = {"rotulo": viaje["rotulo"], "viaje": viaje["texto"], "tienda": toca(marca["tiendas"], 1), "cierre": toca(marca["cierres"], 1)}
+    if (clave, fecha.isoformat()) in REPITE:
+        guion = del_dia(clave, marca, datetime.date.fromisoformat(REPITE[clave, fecha.isoformat()]))[0]
     escena = {"lugar": toca(LUGARES, 1), "ambiente": toca(AMBIENTES_INVIERNO if invierno else AMBIENTES, 2), "gag": toca(GAGS, 2),
               "navidad": navidad, "semilla": (n * 7 + k * 31) % 997, "musica": (n // 2 + k) % 3}
     return guion, escena
