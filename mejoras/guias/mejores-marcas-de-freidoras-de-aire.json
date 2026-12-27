@@ -1,0 +1,125 @@
+{
+ "bloques": [
+  {
+   "despues_de": "📋 Las marcas de un vistazo",
+   "titulo": "Garantía y recambios: lo que sí cambia entre marcas",
+   "parrafos": [
+    "No elijas marca por los años de garantía. Si compras nueva en una tienda de España, la garantía legal es de 3 años y responde la tienda, sea la marca que sea. Guarda el tique: marca el inicio.",
+    "Lo que cambia es el después: quién vende la cesta de recambio y quién la repara, modelo a modelo."
+   ],
+   "tabla": {
+    "cabeceras": [
+     "Marca",
+     "Garantía del fabricante",
+     "Recambios y servicio"
+    ],
+    "filas": [
+     [
+      "Cosori",
+      "Limitada de 3 años si compras a un distribuidor autorizado; la Iconic Single declara 5 en la unidad principal",
+      "Atención al cliente de VeSync; cesta según modelo"
+     ],
+     [
+      "Cecotec",
+      "3 años para España en sus fichas",
+      "Pide recambio por referencia exacta"
+     ],
+     [
+      "Philips",
+      "Versuni: 3 años en España, 2 en reacondicionados",
+      "Confirma la garantía del modelo concreto"
+     ],
+     [
+      "Tefal y Moulinex",
+      "La legal de 3 años de la tienda",
+      "Piezas 15 años en casi todos, etiqueta por producto"
+     ],
+     [
+      "Bosch",
+      "Del fabricante, 3 años en España",
+      "Servicio oficial Bosch"
+     ]
+    ]
+   }
+  },
+  {
+   "despues_de": "Cómo elegir marca según lo que buscas",
+   "titulo": "App, ventana y ruido van por modelo, no por marca",
+   "parrafos": [
+    "Que una marca tenga app no significa que tu modelo se controle desde el móvil. En Xiaomi, el control va con cuenta Xiaomi Home según su ficha oficial.",
+    "El ruido solo se compara si el fabricante da decibelios y con la misma norma: Cosori declara 27 dB en la Turbo Blaze. No son medidas comparables entre marcas."
+   ]
+  },
+  {
+   "despues_de": "Cómo elegir marca según lo que buscas",
+   "titulo": "Para quién no es cada marca",
+   "parrafos": [
+    "Descarta primero por lo que no te conviene."
+   ],
+   "lista": [
+    "Cosori: no si compras a un vendedor no autorizado. Su garantía limitada exige distribuidor autorizado.",
+    "Cecotec: no si te pierdes con los nombres. Manda la referencia exacta, no el apellido Cecofry.",
+    "Xiaomi: no si no quieres cuenta ni app para controlar el modelo y ver recetas."
+   ]
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿Qué marca de freidora de aire tiene más garantía?",
+   "respuesta": "En España, todas parten de 3 años de garantía legal si compras nueva en una tienda. La del fabricante suma, pero no sustituye a la de la tienda. Elige por recambios y servicio, no por años."
+  },
+  {
+   "pregunta": "¿Se puede comprar una cesta de recambio?",
+   "respuesta": "En Tefal y Moulinex, Groupe SEB promete piezas durante 15 años en casi todos sus productos, con etiqueta por producto. En el resto, busca por la referencia exacta de la etiqueta."
+  }
+ ],
+ "consulta": "27/12/2026",
+ "fuentes": [
+  {
+   "texto": "OCU, garantía de productos nuevos",
+   "url": "https://www.ocu.org/consumo-familia/derechos-consumidor/informe/garantia-productos-y-reparaciones"
+  },
+  {
+   "texto": "Garantía limitada de Cosori España",
+   "url": "https://cosori.es/pages/garantia-limitada-del-producto-cosori"
+  },
+  {
+   "texto": "Tefal España, compromiso de reparabilidad",
+   "url": "https://www.tefal.es/reparabilidad"
+  },
+  {
+   "texto": "Ficha de Cecotec de la Cecofry Bombastik 6000",
+   "url": "https://cecotec.es/es/freidoras-de-aire/cecofry-bombastik-6000"
+  },
+  {
+   "texto": "Moulinex España, Easy Fry Silence Vision 7L",
+   "url": "https://www.moulinex.es/p/easy-fry-silence-vision-freidora-de-aire-7l-tecnologia-silenciosa-compacta-panel-frontal-desmontable-ventana-visualizacion-gris/7211419841"
+  },
+  {
+   "texto": "Condiciones de garantía del fabricante Bosch España",
+   "url": "https://www.bosch-home.es/servicio-oficial/garantias/garantia-del-fabricante"
+  },
+  {
+   "texto": "Garantía Versuni para Philips en España",
+   "url": "https://www.home.id/en-ES/warranty"
+  },
+  {
+   "texto": "Xiaomi España, Smart Air Fryer 6.5L y app Xiaomi Home",
+   "url": "https://www.mi.com/es/product/xiaomi-smart-air-fryer-6-5-liter/"
+  },
+  {
+   "texto": "Guía de Cosori España, TurboBlaze 6L y ruido",
+   "url": "https://cosori.es/blogs/guias/freidora-aire-doble-cesta-vs-una-cesta"
+  },
+  {
+   "texto": "Cosori España, Iconic Single",
+   "url": "https://cosori.es/products/iconic-single-air-fryer"
+  }
+ ],
+ "reemplazos": [
+  [
+   "No revisar qué incluye la ficha (accesorios, programas, tipo de cesta) ni la garantía que indica el vendedor: es un dato que no consta en esta guía.",
+   "No revisar qué incluye la ficha ni la garantía: en España la legal es de 3 años y responde la tienda; la del fabricante suma, no sustituye."
+  ]
+ ]
+}
