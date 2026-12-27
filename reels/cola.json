@@ -3223,5 +3223,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-haba-recetas",
+    "desde": "2027-01-05 12:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-haba-recetas.mp4",
+    "facebook": "«Quien encuentre el haba, paga el roscón» 👑\n\n—¿A quién le ha tocado?\n—A mí, no.\n\n🌐 El roscón, en https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=video-haba-recetas\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien esconde el haba para no pagar.\n\nAnimación 3D con voces creadas con IA.\n#roscondereyes #haba #airfryer #airfryer #freidoradeaire #humor",
+    "instagram": "«Quien encuentre el haba, paga el roscón» 👑\n\n—¿A quién le ha tocado?\n—A mí, no.\n\n🌐 El roscón, en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien esconde el haba para no pagar.\n\nAnimación 3D con voces creadas con IA.\n#roscondereyes #haba #airfryer #airfryer #freidoradeaire #humor",
+    "tiktok": "«Quien encuentre el haba, paga el roscón» 👑\n\n—¿A quién le ha tocado?\n—A mí, no.\n\n🌐 El roscón, en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien esconde el haba para no pagar.\n\nAnimación 3D con voces creadas con IA.\n#roscondereyes #haba #airfryer #airfryer #freidoradeaire #humor",
+    "telegram": {
+      "texto": "👑 «Quien encuentre el haba, paga el roscón»\n\nSe la ha tragado para no pagar. Pero el haba siempre vuelve.\n\nMándaselo a quien esconde el haba para no pagar.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=%F0%9F%91%91%20%C2%ABQuien%20encuentre%20el%20haba%2C%20paga%20el%20rosc%C3%B3n%C2%BB"
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=video-haba-recetas"
+        ]
+      ]
+    }
   }
 ]
