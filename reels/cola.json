@@ -3321,5 +3321,26 @@
       "hablado": "¿Encender el horno grande para dos raciones?",
       "pantalla": "¿EL HORNO PARA DOS RACIONES?"
     }
+  },
+  {
+    "id": "video-hoja-recetas",
+    "desde": "2027-01-06 12:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-hoja-recetas.mp4",
+    "facebook": "—¿Y el resto?\n—Eso es el resto 🥬\n\nHa empezado la dieta de enero.\n\n🌐 Ideas para cenar en https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=video-hoja-recetas\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien ha empezado la dieta hoy.\n\nAnimación 3D con voces creadas con IA.\n#dieta #enero #humor #airfryer #freidoradeaire #humor",
+    "instagram": "—¿Y el resto?\n—Eso es el resto 🥬\n\nHa empezado la dieta de enero.\n\n🌐 Ideas para cenar en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien ha empezado la dieta hoy.\n\nAnimación 3D con voces creadas con IA.\n#dieta #enero #humor #airfryer #freidoradeaire #humor",
+    "tiktok": "—¿Y el resto?\n—Eso es el resto 🥬\n\nHa empezado la dieta de enero.\n\n🌐 Ideas para cenar en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien ha empezado la dieta hoy.\n\nAnimación 3D con voces creadas con IA.\n#dieta #enero #humor #airfryer #freidoradeaire #humor",
+    "telegram": {
+      "texto": "🥬 «¿Y el resto?» «Eso es el resto»\n\nDieta de enero, día uno. El plato no ha sobrevivido.\n\nMándaselo a quien ha empezado la dieta hoy.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=%F0%9F%A5%AC%20%C2%AB%C2%BFY%20el%20resto%3F%C2%BB%20%C2%ABEso%20es%20el%20resto%C2%BB"
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=video-hoja-recetas"
+        ]
+      ]
+    }
   }
 ]
