@@ -1,0 +1,106 @@
+{
+ "bloques": [
+  {
+   "despues_de": "⚔️ Las diferencias de un vistazo",
+   "parrafos": [
+    "Los cuatro modelos de arriba son de una cesta. Si cocinas principal y guarnición a la vez, mira las dobles: la Cosori TwinFry es una cesta de 10 L divisible en dos zonas de 5 L, y la Moulinex Dual Easy Fry & Grill reparte 8,3 L en cubetas fijas de 5,2 y 3,1 L.",
+    "En la Cosori las zonas son iguales y sin divisor cabe una pieza grande; en la Moulinex la cubeta grande es para asados, la pequeña para la guarnición, y suma grill. SYNC y MATCH coordinan la TwinFry para terminar a la vez."
+   ],
+   "tabla": {
+    "cabeceras": [
+     "Doble de cada marca",
+     "Reparto",
+     "Temperatura"
+    ],
+    "filas": [
+     [
+      "Cosori Dual Blaze TwinFry 10 L",
+      "10 L o 5 + 5 L con divisor",
+      "40 a 240 °C"
+     ],
+     [
+      "Moulinex Dual Easy Fry & Grill 8,3 L",
+      "5,2 + 3,1 L fijas, con grill",
+      "70 a 200 °C"
+     ]
+    ]
+   },
+   "titulo": "Si quieres dos platos a la vez"
+  },
+  {
+   "despues_de": "🥊 Modelo a modelo",
+   "parrafos": [
+    "En Cosori, las freidoras inteligentes se conectan por wifi a VeSync y permiten ver y ajustar tiempo y temperatura de forma remota. La TwinFry se controla desde el móvil con VeSync, con recetas guiadas y tablas. Ojo con la Dual Blaze de una cesta: la de 6,4 L figura sin wifi en la guía de Cosori, y la referencia inteligente que lista es la CAF-P583S-KEU/KUK.",
+    "En Moulinex, la Dual incluye acceso gratuito a su app, con recetas para preparar con la freidora. Si quieres controlar desde el móvil, mira la TwinFry; si buscas recetas en el móvil, las dos marcas las ofrecen en su app."
+   ],
+   "titulo": "App y wifi no son lo mismo"
+  },
+  {
+   "despues_de": "⚖️ Comparación con alternativas",
+   "parrafos": [
+    "En garantía parten parejas: 3 años en las dos marcas, y en Moulinex la duración en España es de 3 años para compras a partir del 01/01/2022. La de Cosori es limitada, solo para el comprador original y sin cubrir el desgaste normal; para reclamarla piden copia de la factura: guárdala.",
+    "En repuestos, Moulinex se compromete a proporcionar repuestos técnicos para casi todos sus productos durante 15 años tras la compra. Si la quieres para muchos años, ese compromiso pesa."
+   ],
+   "titulo": "Garantía y repuestos"
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿Moulinex o Cosori para dos platos a la vez?",
+   "respuesta": "Cosori TwinFry si quieres dos zonas iguales de 5 L o una cesta de 10 L. Moulinex Dual si te encaja cubeta grande de 5,2 L, otra de 3,1 L y grill."
+  },
+  {
+   "pregunta": "¿Se pueden controlar desde el móvil?",
+   "respuesta": "La Cosori TwinFry se controla desde el móvil con VeSync. En una Dual Blaze de una cesta, la de 6,4 L figura sin wifi y la referencia inteligente que lista Cosori es la CAF-P583S-KEU/KUK. La app de Moulinex ofrece recetas."
+  },
+  {
+   "pregunta": "¿Cuánta garantía tienen?",
+   "respuesta": "3 años en las dos marcas; en Moulinex, en España, para las compras a partir del 01/01/2022, y cubre el uso doméstico y privado. La de Cosori es limitada y solo para el comprador original."
+  },
+  {
+   "pregunta": "¿Qué compromiso de repuestos hay a largo plazo?",
+   "respuesta": "Moulinex se compromete a proporcionar repuestos técnicos para casi todos sus productos durante 15 años después de la compra."
+  }
+ ],
+ "consulta": "27/12/2026",
+ "fuentes": [
+  {
+   "texto": "Cosori España, guía de doble cesta frente a una cesta",
+   "url": "https://cosori.es/blogs/guias/freidora-aire-doble-cesta-vs-una-cesta"
+  },
+  {
+   "texto": "Moulinex España, ficha de la Dual Easy Fry & Grill 8,3 L",
+   "url": "https://www.moulinex.es/p/dual-easy-fry-grill-freidora-de-aire-y-grill-83-l-negro/1510002425"
+  },
+  {
+   "texto": "Cosori España, preguntas y respuestas",
+   "url": "https://cosori.es/pages/preguntas-y-respuestas"
+  },
+  {
+   "texto": "Cosori España, ficha de la Dual Blaze TwinFry 10 L",
+   "url": "https://cosori.es/products/freidora-de-aire-dual-blaze-twinfry-10l"
+  },
+  {
+   "texto": "Cosori España, guía de compra con tabla de especificaciones",
+   "url": "https://cosori.es/blogs/guias/mejor-freidora-de-aire"
+  },
+  {
+   "texto": "Moulinex España, garantía",
+   "url": "https://www.moulinex.es/garantia"
+  },
+  {
+   "texto": "Cosori España, garantía limitada de 3 años",
+   "url": "https://cosori.es/pages/garantia-limitada-del-producto-cosori"
+  },
+  {
+   "texto": "Moulinex España, compromiso de reparabilidad de 15 años con repuestos para casi todos sus productos",
+   "url": "https://www.moulinex.es/reparabilidad"
+  }
+ ],
+ "reemplazos": [
+  [
+   "Una cesta, doble resistencia, wifi",
+   "Una cesta, doble resistencia"
+  ]
+ ]
+}

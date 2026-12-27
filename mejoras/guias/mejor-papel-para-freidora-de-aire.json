@@ -1,0 +1,85 @@
+{
+ "bloques": [
+  {
+   "despues_de": "✅ Errores habituales con el papel",
+   "titulo": "El error que quema el papel: precalentar con él dentro",
+   "parrafos": [
+    "Precalienta siempre sin papel. Una hoja suelta en la cesta vacía se levanta con el ventilador, toca la resistencia y puede humear o prenderse. Monta papel y comida a la vez, con peso encima desde el primer segundo.",
+    "Deja la hoja 1 o 2 cm más pequeña que la base y que ningún borde suba hacia la resistencia. Si un borde se oscurece, sobresale demasiado."
+   ]
+  },
+  {
+   "despues_de": "📄 Los tipos de papel y cuál sirve",
+   "titulo": "Mira el límite del envase y el manual de tu marca",
+   "parrafos": [
+    "La mayoría del papel de horno estándar resiste hasta unos 200 °C. Si tu programa va a 220 o 240 °C, ese papel no vale aunque la freidora sí llegue: usa un liner específico que declare esa temperatura o un molde de silicona alimentaria.",
+    "Y manda tu manual: algunos fabricantes desaconsejan expresamente el papel y otros lo permiten con condiciones, como Cosori. El papel reduce la circulación de aire, así que cuenta con algo más de tiempo."
+   ],
+   "tabla": {
+    "cabeceras": [
+     "Formato",
+     "Para qué",
+     "Ojo con"
+    ],
+    "filas": [
+     [
+      "Hoja perforada",
+      "Proteger la cesta sin frenar tanto el aire",
+      "Necesita comida encima"
+     ],
+     [
+      "Molde desechable con paredes",
+      "Salsas, quesos y comida que gotea",
+      "Tapa más el aire: suma minutos"
+     ],
+     [
+      "Papel vegetal recortado",
+      "Lo que ya tienes en casa",
+      "Recorta y perfora antes de usar"
+     ],
+     [
+      "Molde de silicona",
+      "Uso diario sin gastar hojas",
+      "Deja aire libre alrededor"
+     ]
+    ]
+   }
+  },
+  {
+   "despues_de": "Cómo elegir tamaño y cuánto papel",
+   "titulo": "Cuándo no usar papel",
+   "parrafos": [
+    "El papel ahorra limpieza, pero cobra en crujiente."
+   ],
+   "lista": [
+    "Patatas y alitas muy grasas: el papel retiene la grasa y la cara de abajo sale blanda.",
+    "Comida ligera y suelta, como kale o una galleta sola: no pesa bastante para sujetar la hoja.",
+    "Programas por encima del límite impreso en el envase del papel.",
+    "Si el manual de tu modelo lo desaconseja: rejilla engrasada o molde, y a otra cosa.",
+    "Hoja empapada, oscura o quebradiza de un uso anterior: a la basura, no se reutiliza."
+   ]
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿Papel o molde de silicona?",
+   "respuesta": "Si cocinas a diario, la silicona alimentaria sale a cuenta y aguanta más temperatura. El papel gana con salsas y quesos que se pegan, porque lo tiras y listo."
+  },
+  {
+   "pregunta": "¿Cuántas hojas compro?",
+   "respuesta": "Cuenta tus usos por semana: con papel a diario, un pack de 200 dura unos seis meses. Si lo usas dos veces por semana, con 100 tienes para casi un año."
+  }
+ ],
+ "consulta": "27/12/2026",
+ "fuentes": [
+  {
+   "texto": "Guía oficial de Cosori España sobre papel de horno en freidora de aire",
+   "url": "https://cosori.es/blogs/consejos/papel-horno-freidora-aire"
+  },
+  {
+   "texto": "Guía oficial de Cosori España, temperatura del papel estándar",
+   "url": "https://cosori.es/blogs/consejos/como-funciona-una-freidora-de-aire"
+  }
+ ],
+ "reemplazos": []
+}

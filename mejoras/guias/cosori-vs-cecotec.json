@@ -1,0 +1,124 @@
+{
+ "bloques": [
+  {
+   "despues_de": "🔥 Duelo 2: modelos de 10 L",
+   "parrafos": [
+    "En 10 L, cocinar dos platos a la vez ya no decide la marca. La TwinFry se divide con un divisor en dos zonas de 5 L, y la Duoheat 10000 también: su pared divisoria móvil deja una cubeta de 10 L o dos de 5 + 5 o 4 + 6 L, con tiempos y temperaturas independientes. Las tres tienen Sync y Match.",
+    "Las dos Cecotec de 10 L llevan ventana para controlar la cocción sin abrir: panorámica en la Duoheat y superior en la DuoLevel. En temperatura, la TwinFry va de 40 a 240 °C y se controla también desde la app VeSync; la Duoheat regula de 40 a 200 °C y la DuoLevel de 80 a 200 °C.",
+    "Mide antes de decidir: la TwinFry es la más ancha y baja, la DuoLevel la más estrecha y alta, y la Duoheat la que más fondo pide."
+   ],
+   "tabla": {
+    "cabeceras": [
+     "Modelo de 10 L",
+     "Ancho × fondo × alto",
+     "Zonas"
+    ],
+    "filas": [
+     [
+      "Cosori Dual Blaze TwinFry",
+      "51,8 × 33,8 × 31,3 cm",
+      "10 L o 5 + 5 L"
+     ],
+     [
+      "Cecotec Cecofry&Grill Duoheat 10000",
+      "41 × 43 × 40 cm",
+      "10 L, 5 + 5 o 4 + 6 L"
+     ],
+     [
+      "Cecotec Cecofry DuoLevel 10000 DuoSize Window",
+      "28 × 40 × 43,5 cm",
+      "3,5 + 6,5 L superpuestas"
+     ]
+    ]
+   },
+   "titulo": "Las dos se dividen: medidas y ventana"
+  },
+  {
+   "despues_de": "✅ Cuándo elegir cada marca",
+   "parrafos": [
+    "El plazo coincide, la vía no. En España la garantía legal mínima es de tres años desde el 1 de enero de 2022, y responde el vendedor si el producto está defectuoso o no corresponde a lo anunciado. Cecotec anuncia garantía de 3 años para España en la ficha de la Duoheat. Cosori ofrece además una garantía limitada de 3 años desde la compra original, solo para el comprador original y con vendedor autorizado.",
+    "Guarda la factura. Cecotec recomienda conservarla y permite tramitar incidencias, garantía legal y asistencia técnica desde CecoCare. Cosori pide copia de la factura y contactar con atención al cliente; con distribuidor no autorizado, su garantía limitada queda fuera."
+   ],
+   "titulo": "Garantía: tres años, vías distintas"
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿La Cecotec de 10 L también cocina dos platos a la vez?",
+   "respuesta": "Sí. La Duoheat 10000 se divide en 5 + 5 o 4 + 6 L con tiempos y temperaturas independientes, y la DuoLevel lleva dos cubetas superpuestas de 3,5 y 6,5 L. Las tres tienen Sync y Match."
+  },
+  {
+   "pregunta": "¿Cuál de las de 10 L ocupa menos encimera?",
+   "respuesta": "De ancho, la DuoLevel: 28 cm, frente a 41 cm de la Duoheat y 51,8 cm de la TwinFry. A cambio es la más alta, con 43,5 cm: comprueba el hueco bajo el mueble."
+  },
+  {
+   "pregunta": "¿Se puede mirar la comida sin abrir?",
+   "respuesta": "En las dos Cecotec de 10 L, sí: ventana panorámica en la Duoheat y superior en la DuoLevel, para controlar el punto sin abrir."
+  },
+  {
+   "pregunta": "¿Cuánta garantía tienen Cosori y Cecotec en España?",
+   "respuesta": "Tres años de garantía legal mínima en España. Guarda la factura: Cecotec tramita incidencias desde CecoCare y la garantía limitada de Cosori es para el comprador original con vendedor autorizado."
+  }
+ ],
+ "consulta": "27/12/2026",
+ "fuentes": [
+  {
+   "texto": "Cecotec España, ficha de la Cecofry&Grill Duoheat 10000",
+   "url": "https://cecotec.es/es/freidoras-sin-aceite/cecofrygrill-duoheat-10000-a90-eu01-100842"
+  },
+  {
+   "texto": "Cecotec España, ficha de la Cecofry DuoLevel 10000 DuoSize Window",
+   "url": "https://cecotec.es/es/freidoras-sin-aceite/cecofry-duolevel-10000-duosize-window-a90-eu01-109328"
+  },
+  {
+   "texto": "Cosori España, guía de doble cesta frente a una cesta, apartado TwinFry 10L",
+   "url": "https://cosori.es/blogs/guias/freidora-aire-doble-cesta-vs-una-cesta"
+  },
+  {
+   "texto": "Cosori España, garantía limitada del producto",
+   "url": "https://cosori.es/pages/garantia-limitada-del-producto-cosori"
+  },
+  {
+   "texto": "Cecotec España, condiciones generales",
+   "url": "https://cecotec.es/es/information/general-conditions"
+  },
+  {
+   "texto": "Centro Europeo del Consumidor en España, Ministerio de Consumo, garantías",
+   "url": "https://portal-cec.consumo.gob.es/es/informacion-general/compras-online/garantias"
+  }
+ ],
+ "reemplazos": [
+  [
+   "Cesta única 3 en 1",
+   "Cubeta divisible 5 + 5 o 4 + 6 L, 3 en 1"
+  ],
+  [
+   "Las medidas exactas no constan en las viñetas de ninguna de las tres: mide tu hueco antes de comprar.",
+   "Mide tu hueco antes de comprar con las medidas exteriores de la tabla de esta guía."
+  ],
+  [
+   "si tu encimera es pequeña y no sabes las medidas: la ficha que hemos consultado no las da.",
+   "si tu encimera es pequeña: mide el hueco y compáralo con sus 51,8 × 33,8 × 31,3 cm."
+  ],
+  [
+   "Medidas: no constan en las viñetas",
+   "Mide el hueco: 41 × 43 × 40 cm"
+  ],
+  [
+   "Medidas: no constan",
+   "Mide el hueco: 51,8 × 33,8 × 31,3 cm"
+  ],
+  [
+   "(3,5 + 6,5 L), 2.500 W y ventana",
+   "(3,5 + 6,5 L), 2.000 W y ventana"
+  ],
+  [
+   "<td>10 L (3,5 + 6,5 L)</td><td>2.500 W</td>",
+   "<td>10 L (3,5 + 6,5 L)</td><td>2.000 W</td>"
+  ],
+  [
+   "la DuoLevel 2.500 W",
+   "la DuoLevel 2.000 W"
+  ]
+ ]
+}

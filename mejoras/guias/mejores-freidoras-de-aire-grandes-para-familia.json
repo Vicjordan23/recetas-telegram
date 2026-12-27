@@ -1,0 +1,109 @@
+{
+ "bloques": [
+  {
+   "despues_de": "Las fichas no se ponen de acuerdo en «cuántas personas»",
+   "parrafos": [
+    "Cosori orienta: 3 o 4 personas, 5 a 6 litros o doble cesta de 8,6 L; 5 o más, 6,5 litros o más, o doble cesta. Para hogares grandes o invitados frecuentes señala 10 L o más de capacidad total.",
+    "El total no lo dice todo: 10 L en dos zonas de 5 L no admiten la misma pieza que 10 L de una pieza. Para piezas enteras mira la zona mayor; para principal y guarnición a la vez, que haya dos zonas."
+   ],
+   "tabla": {
+    "cabeceras": [
+     "En casa",
+     "Capacidad que orienta Cosori",
+     "Formato"
+    ],
+    "filas": [
+     [
+      "3 o 4 personas",
+      "5 a 6 L, o doble cesta de 8,6 L",
+      "Una cesta o doble"
+     ],
+     [
+      "5 o más personas",
+      "6,5 L o más, o doble cesta",
+      "Doble cesta o divisor"
+     ],
+     [
+      "Hogar grande o invitados",
+      "10 L o más de capacidad total",
+      "Megazona o dos cubetas"
+     ]
+    ]
+   },
+   "titulo": "Litros según cuántos sois"
+  },
+  {
+   "despues_de": "Comparativa de los cinco modelos",
+   "parrafos": [
+    "Mide ancho, fondo y alto antes de decidir: la Cosori TwinFry pide 51,8 cm de ancho y la Cecotec DuoLevel solo 28 cm, pero sube a 48,5 cm de alto y puede chocar con el mueble de arriba.",
+    "Cosori recomienda dejar al menos 10 a 13 cm libres alrededor para la ventilación. Suma ese margen al hueco y deja sitio delante para sacar la cesta."
+   ],
+   "tabla": {
+    "cabeceras": [
+     "Modelo",
+     "Medidas exteriores",
+     "Potencia"
+    ],
+    "filas": [
+     [
+      "Cosori TwinFry 10 L",
+      "51,8 de ancho × 33,8 de fondo × 31,3 de alto",
+      "2.800 W"
+     ],
+     [
+      "Cecotec DuoLevel 12000 Window 12 L",
+      "28 de ancho × 45 de fondo × 48,5 de alto",
+      "2.900 W"
+     ]
+    ]
+   },
+   "titulo": "Medidas de encimera"
+  },
+  {
+   "despues_de": "Antes de comprar una freidora grande",
+   "parrafos": [
+    "La TwinFry calienta por arriba y por abajo con cuatro resistencias, sin necesidad de precalentar ni de dar la vuelta, según Cosori. Interior de acero inoxidable, materiales en contacto con alimentos sin BPA y piezas aptas para lavavajillas.",
+    "Con el papel manda el manual de tu aparato. En una Cosori nunca lo metas al precalentar ni lo dejes vacío: el aire puede levantarlo hasta la resistencia. Ponlo con comida encima y sin cubrir toda la base."
+   ],
+   "titulo": "Doble resistencia y el papel"
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿Cuántos litros necesita una familia de 6?",
+   "respuesta": "Cosori sitúa a 5 o más en 6,5 litros o más, o doble cesta, y hogares grandes o con invitados en 10 L o más. Para piezas enteras mira la zona mayor."
+  },
+  {
+   "pregunta": "¿Cabe bajo el mueble de la cocina?",
+   "respuesta": "Mide el hueco y suma el margen de ventilación. La Cecotec es la alta, con 48,5 cm; la Cosori mide 31,3 cm de alto, pero pide 51,8 cm de ancho."
+  },
+  {
+   "pregunta": "¿Hay que dar la vuelta a la comida?",
+   "respuesta": "En la TwinFry, Cosori dice que no hace falta, porque calienta por arriba y por abajo con cuatro resistencias. En otro modelo, sigue lo que diga su manual."
+  },
+  {
+   "pregunta": "¿Puedo precalentar con papel de horno dentro?",
+   "respuesta": "En una Cosori, no: el papel entra después de precalentar y con la comida encima, sin cubrir toda la base. En otra marca, manda su manual."
+  }
+ ],
+ "consulta": "27/12/2026",
+ "fuentes": [
+  {
+   "texto": "Cosori España, cómo elegir una freidora de aire",
+   "url": "https://cosori.es/blogs/guias/como-elegir-una-freidora-de-aire"
+  },
+  {
+   "texto": "Cosori España, doble cesta frente a una cesta",
+   "url": "https://cosori.es/blogs/guias/freidora-aire-doble-cesta-vs-una-cesta"
+  },
+  {
+   "texto": "Cecotec España, ficha de la Cecofry DuoLevel 12000 Window",
+   "url": "https://cecotec.es/es/freidoras-sin-aceite/cecofry-duolevel-12000-window-a90-eu01-109325"
+  },
+  {
+   "texto": "Cosori España, papel de horno en la freidora de aire",
+   "url": "https://cosori.es/blogs/consejos/papel-horno-freidora-aire"
+  }
+ ],
+ "reemplazos": []
+}

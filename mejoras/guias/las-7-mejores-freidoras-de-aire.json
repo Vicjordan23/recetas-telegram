@@ -1,0 +1,94 @@
+{
+ "bloques": [
+  {
+   "despues_de": "Comparativa rápida: ¿cuál destaca en qué?",
+   "titulo": "Material de la cesta y limpieza",
+   "parrafos": [
+    "Si quieres evitar los PFAS, mira el revestimiento. La Cosori Turbo Blaze lleva revestimiento cerámico sin PFAS y es apta para lavavajillas. La TwinFry tiene interior de acero inoxidable, materiales en contacto con alimentos sin BPA y revestimiento antiadherente, con piezas aptas para lavavajillas.",
+    "La Philips 5000 SteamFry se limpia con SteamClean automático y su cesta se usa como Megabasket de unos 10 L o en dos cestas de 3 y 6 L. En la Cecofry Bombastik, cestillo y rejilla son antiadherentes y su manual indica limpiarlos con agua caliente, detergente y esponja no abrasiva. Las dos Ninja tienen piezas o accesorios aptos para lavavajillas y rejillas antiadherentes. La Xiaomi Smart es antiadherente apta para uso alimenticio, y canasta, placa y parrilla van al lavavajillas."
+   ]
+  },
+  {
+   "despues_de": "¿Cómo elegir una freidora de aire?",
+   "titulo": "Temperatura baja y doble resistencia",
+   "parrafos": [
+    "Que baje a 30 o 40 °C sirve para fermentar y deshidratar, no para freír. La Turbo Blaze cubre de 30 a 230 °C e incluye fermentar y deshidratar. La Xiaomi Smart va de 40 a 220 °C y con su mínima puede deshidratar fruta, descongelar y fermentar. La TwinFry regula de 40 a 240 °C. Si el mínimo es 80 °C, como en la Cecofry Bombastik, de 80 a 200 °C, ese rango bajo desaparece.",
+    "La doble resistencia calienta por arriba y por abajo: en la TwinFry son cuatro, sin necesidad de precalentar ni de dar la vuelta a los alimentos."
+   ]
+  },
+  {
+   "despues_de": "Errores que conviene evitar al comprar una freidora de aire",
+   "titulo": "Ruido y consumo de luz",
+   "parrafos": [
+    "El ruido varía: Cosori pone 27 dB para la Turbo Blaze y 60 dB o menos para la TwinFry en sus fichas. Compara solo cifras de ficha: el programa y el ventilador cambian lo que se oye.",
+    "El consumo sale de multiplicar la potencia en kW por las horas de encendido. La Turbo Blaze, de 1.725 W, a tope en 20 minutos gasta como máximo 0,58 kWh; la TwinFry, de 2.800 W, 0,93 kWh. Es un techo teórico: el consumo real depende de la potencia, del programa y del tiempo de cocción."
+   ]
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿Se puede meter la cesta en el lavavajillas?",
+   "respuesta": "En la Turbo Blaze y la TwinFry, las piezas aptas van al lavavajillas; también las de las dos Ninja y la canasta, placa y parrilla de la Xiaomi Smart. En la Cecofry, su manual indica agua caliente, detergente y esponja no abrasiva."
+  },
+  {
+   "pregunta": "¿Hay freidoras de aire sin PFAS en esta lista?",
+   "respuesta": "La Cosori Turbo Blaze lleva revestimiento cerámico sin PFAS. La TwinFry tiene interior de acero inoxidable y materiales en contacto con alimentos sin BPA, con revestimiento antiadherente."
+  },
+  {
+   "pregunta": "¿Cuánto gasta una freidora de aire en 20 minutos?",
+   "respuesta": "Como máximo, 0,58 kWh si es de 1.725 W, como la Turbo Blaze, y 0,93 kWh si es de 2.800 W, como la TwinFry. Multiplica esos kWh por lo que pagues por kWh."
+  },
+  {
+   "pregunta": "¿Para qué sirve que una freidora baje a 30 °C?",
+   "respuesta": "Para fermentar masa y deshidratar con aire templado durante horas, como hace la Turbo Blaze. Para freír usarás la parte alta del rango."
+  }
+ ],
+ "consulta": "27/12/2026",
+ "fuentes": [
+  {
+   "texto": "Cosori España, guía de doble cesta frente a una cesta",
+   "url": "https://cosori.es/blogs/guias/freidora-aire-doble-cesta-vs-una-cesta"
+  },
+  {
+   "texto": "Cosori España, guía de compra",
+   "url": "https://cosori.es/blogs/guias/guia-compra-black-friday-cyber-monday"
+  },
+  {
+   "texto": "Cosori España, ficha de la Turbo Blaze 6L",
+   "url": "https://cosori.es/products/freidora-de-aire-turbo-blaze-6l"
+  },
+  {
+   "texto": "Cosori España, ficha de la Dual Blaze TwinFry 10L",
+   "url": "https://cosori.es/products/freidora-de-aire-dual-blaze-twinfry-10l"
+  },
+  {
+   "texto": "Philips España, ficha de la Airfryer serie 5000 Megabasket con vapor NA565/02",
+   "url": "https://www.philips.es/c-p/NA565_02/philips-airfryer-5000-series-megabasket-with-steam"
+  },
+  {
+   "texto": "Cecotec, manual de la Cecofry Bombastik 6000",
+   "url": "https://cdn.cecotec.cloud/media/files/cecofry-bombastik-6000_user_manual.pdf"
+  },
+  {
+   "texto": "Cecotec España, ficha de la Cecofry Bombastik 6000",
+   "url": "https://cecotec.es/es/freidoras-de-aire/cecofry-bombastik-6000"
+  },
+  {
+   "texto": "Ninja España, ficha de la Foodi MAX Dual Zone AF400EU",
+   "url": "https://ninjakitchen.es/productos/freidora-de-aire-6-en-1-con-compartimento-doble-ninja-foodi-max-dual-zone-9-5-l-af400eu-zidAF400EU"
+  },
+  {
+   "texto": "SharkNinja España, ficha de la Double Stack XL SL400EU",
+   "url": "https://www.sharkninja.es/freidora-de-aire-vertical-ninja-double-stack-xl-95-l-6-funciones-gris/SL400EU.html"
+  },
+  {
+   "texto": "Xiaomi España, preguntas frecuentes de la Smart Air Fryer 6,5L",
+   "url": "https://www.mi.com/es/support/faq/details/KA-65096/"
+  },
+  {
+   "texto": "Consumópolis (consumo.gob.es), consumo de energía de los aparatos eléctricos",
+   "url": "https://consumopolis.consumo.gob.es/node/490"
+  }
+ ],
+ "reemplazos": []
+}
