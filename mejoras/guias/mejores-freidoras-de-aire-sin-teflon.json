@@ -1,0 +1,135 @@
+{
+ "bloques": [
+  {
+   "despues_de": "Comparativa de los cuatro modelos",
+   "titulo": "Qué toca la comida, pieza a pieza",
+   "parrafos": [
+    "Mira cesta, placa y rejilla por separado, también en los modelos de cristal. En la Cosori Iconic Single, el interior de la cesta es cerámica negra sin PFAS, la placa Crisp se declara libre de PTFE y PFAS y el exterior lleva esmalte transparente. En la Moulinex Crisp&Go, los boles son de borosilicato, e incluye dos rejillas: pregunta su material antes de comprar. En la Ninja CRISPi Pro, los recipientes son de cristal sin PFAS y la rejilla es antiadherente. Bol de cristal no significa cero antiadherente."
+   ],
+   "tabla": {
+    "cabeceras": [
+     "Modelo",
+     "Superficie principal",
+     "Revisa también"
+    ],
+    "filas": [
+     [
+      "Cosori Iconic Single 6,2 L",
+      "Cerámica sin PFAS en cesta y placa",
+      "Garantía de la cesta: 1 año"
+     ],
+     [
+      "Moulinex Crisp&Go",
+      "Boles de borosilicato",
+      "Material de las 2 rejillas"
+     ],
+     [
+      "Ninja CRISPi Pro",
+      "Cristal sin PFAS",
+      "Rejilla antiadherente"
+     ]
+    ]
+   }
+  },
+  {
+   "despues_de": "Qué significa «sin teflón» y qué no",
+   "titulo": "Sin PFOA no es sin PFAS",
+   "parrafos": [
+    "El PFOA es solo uno de los cuatro PFAS que la EFSA evaluó de cerca, con una ingesta semanal tolerable de grupo de 4,4 nanogramos por kilo de peso corporal. La EFSA sitúa la exposición alimentaria sobre todo en agua potable, pescados, frutas y huevos: una cesta no es toda tu exposición, pero la etiqueta corta tampoco es la completa. «Sin PFOA» no dice si hay PTFE; busca «sin PFAS» en las superficies que tocan la comida. «Sin BPA» habla de plásticos, no de PFAS."
+   ]
+  },
+  {
+   "despues_de": "Los cuatro modelos, uno a uno",
+   "titulo": "Lavavajillas no significa indestructible",
+   "parrafos": [
+    "Cosori declara aptas para lavavajillas las superficies de la Iconic Single, con 5 años de garantía en la unidad principal y solo 1 año en cesta, placa Crisp y tope de silicona. En la Cosori de 2 L, el manual permite lavavajillas o esponja no abrasiva y pide evitar utensilios de metal y limpieza abrasiva. Los boles de la Moulinex también van al lavavajillas y Moulinex declara reparabilidad durante 15 años. Pregunta si venden cesta o bol de recambio para tu referencia: es la pieza que antes se raya o se golpea."
+   ]
+  },
+  {
+   "despues_de": "Cómo elegir si priorizas materiales",
+   "titulo": "Temperatura y formato también deciden",
+   "parrafos": [
+    "La Iconic Single baja a 30 °C y sube a 230 °C, útil para fermentar, deshidratar o gratinar fuerte. La Cosori de 2 L va de 75 a 205 °C. La Moulinex Crisp&Go declara máxima de 180 °C, aunque anuncia nivel de cocción de 200° con solo 180°: si tus recetas piden 200 °C reales, tenlo en cuenta. La cerámica mantiene el formato cesta y su antiadherencia; el cristal deja ver la comida y guardar sobras en el bol, a cambio de peso y cuidado con los golpes."
+   ],
+   "tabla": {
+    "cabeceras": [
+     "Modelo",
+     "Temperatura declarada"
+    ],
+    "filas": [
+     [
+      "Cosori Iconic Single",
+      "30-230 °C"
+     ],
+     [
+      "Cosori 2 L",
+      "75-205 °C"
+     ],
+     [
+      "Moulinex Crisp&Go",
+      "Máxima 180 °C"
+     ]
+    ]
+   }
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿Basta con que diga sin PFOA?",
+   "respuesta": "No. El PFOA es uno de los cuatro PFAS evaluados por la EFSA; busca sin PFAS en las superficies que tocan la comida."
+  },
+  {
+   "pregunta": "¿Una de cristal lleva cero antiadherente?",
+   "respuesta": "No siempre: la Ninja CRISPi Pro tiene rejilla antiadherente y en la Moulinex conviene preguntar el material de las rejillas."
+  },
+  {
+   "pregunta": "¿La cesta cerámica va al lavavajillas?",
+   "respuesta": "En la Iconic Single y la Cosori de 2 L, sí. En la de 2 L, el manual pide esponja no abrasiva y nada de utensilios de metal."
+  },
+  {
+   "pregunta": "¿Qué garantía tiene la cesta?",
+   "respuesta": "En la Iconic Single, 1 año para cesta y placa, frente a 5 años de la unidad principal."
+  }
+ ],
+ "consulta": "27/12/2026",
+ "fuentes": [
+  {
+   "texto": "Cosori Iconic Single oficial",
+   "url": "https://cosori.es/products/iconic-single-air-fryer"
+  },
+  {
+   "texto": "Moulinex Crisp&Go oficial",
+   "url": "https://www.moulinex.es/p/crisp-go-freidora-de-aire-de-cristal-pure-resist-apilable-y-portatil-1-power-lid-2-recipientes-de-14-l-y-38-l-4-modos-de-coccion-y-ajuste-manual-temperatura-tiempo-1700-w-diseno-compacto-beige/7211420293"
+  },
+  {
+   "texto": "Ninja CRISPi Pro oficial",
+   "url": "https://www.sharkninja.es/freidora-de-aire-de-cristal-xl-ninja-crispi-pro-7-funciones---lila-2-recipientes/AS101EUPU4.html"
+  },
+  {
+   "texto": "EFSA",
+   "url": "https://www.efsa.europa.eu/es/news/pfas-food-efsa-assesses-risks-and-sets-tolerable-intake"
+  },
+  {
+   "texto": "manual Cosori CAF-LI211",
+   "url": "https://manuals.plus/es/cosori/caf-li211-small-air-fryer-oven-manual"
+  }
+ ],
+ "reemplazos": [
+  [
+   "tiene app con recetario",
+   "tiene app con recetario, 1.725 W y rango de 30 a 230 °C"
+  ],
+  [
+   "Según las fichas consultadas, la Cosori Iconic Dual de 8,6 L con dos cestas.",
+   "Entre los cuatro modelos principales, la Cosori Iconic Dual de 8,6 L con dos cestas."
+  ],
+  [
+   "Solo 855 valoraciones frente a las 20.657 de la Single</li>\n<li>No consta la potencia en lo consultado",
+   "Solo 855 valoraciones frente a las 20.657 de la Single</li>\n<li>Dos cestas que limpiar en vez de una"
+  ],
+  [
+   "128 valoraciones, menos respaldo que las Cosori</li>\n<li>No consta la potencia en lo consultado",
+   "128 valoraciones, menos respaldo que las Cosori</li>"
+  ]
+ ]
+}

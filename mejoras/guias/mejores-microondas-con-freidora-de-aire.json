@@ -1,0 +1,79 @@
+{
+ "bloques": [
+  {
+   "despues_de": "Comparativa de los 8 microondas con función freidora de aire",
+   "parrafos": [
+    "El Panasonic NN-CT57 mide 52 cm de ancho, 39,1 de fondo y 31 de alto, y pesa 16,3 kg. En el Toshiba MW3-AC26SFI, su manual pide 30 cm libres encima y 20 cm hasta la pared lateral, con la trasera contra la pared. Si tu hueco es justo, mide fondo y altura útil antes que los litros."
+   ],
+   "titulo": "Mide el fondo y deja aire"
+  },
+  {
+   "despues_de": "Los 8 microondas con Air Fry, uno a uno",
+   "parrafos": [
+    "Panasonic limita su Air Fry a 180-220 °C y declara hasta 800 g de patatas fritas congeladas en la cesta de 31,6 cm de ancho. Severin declara hasta 230 °C en su combinación 4 en 1, con placa antiadherente y plato de pizza de unos 28 cm. Para tanda de patatas congeladas, Panasonic da la cifra más clara; para pizza, Severin trae la bandeja pensada para ello."
+   ],
+   "tabla": {
+    "cabeceras": [
+     "Modelo",
+     "Air Fry"
+    ],
+    "filas": [
+     [
+      "Panasonic NN-CT57",
+      "180-220 °C; hasta 800 g patatas congeladas"
+     ],
+     [
+      "Severin Crispy Wave",
+      "Hasta 230 °C; plato pizza aprox. Ø 28 cm"
+     ]
+    ]
+   },
+   "titulo": "Temperatura y tanda real"
+  },
+  {
+   "despues_de": "Cómo elegir un microondas con freidora de aire",
+   "parrafos": [
+    "Panasonic declara cesta y bandeja esmaltada aptas para lavavajillas, ventaja si fríes a menudo. En convección, Toshiba declara una entrada de 1.950-2.100 W, dato a mirar si tu instalación va justa. Antes de comprar, confirma recambio de cesta o placa para tu referencia exacta."
+   ],
+   "titulo": "Limpieza y enchufe"
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿Cabe bajo un mueble alto?",
+   "respuesta": "Mide primero. En el Toshiba de la guía, el manual pide 30 cm libres encima y 20 cm laterales."
+  },
+  {
+   "pregunta": "¿Cuántas patatas caben de una vez?",
+   "respuesta": "Panasonic declara hasta 800 g de patatas fritas congeladas en su cesta."
+  },
+  {
+   "pregunta": "¿La cesta va al lavavajillas?",
+   "respuesta": "En el Panasonic NN-CT57, cesta y bandeja esmaltada sí, según Panasonic."
+  }
+ ],
+ "consulta": "27/12/2026",
+ "fuentes": [
+  {
+   "texto": "Panasonic NN-CT57",
+   "url": "https://www.panasonic.com/es/consumer/electrodomesticos/hornos-microondas/nn-ct57rm.html"
+  },
+  {
+   "texto": "manual Toshiba MW3-AC26SFI",
+   "url": "https://www.manualsLib.com/manual/3681205/Toshiba-Mw3-Ac26sfi-Mg.html?page=191"
+  },
+  {
+   "texto": "Severin MW 7982"
+  },
+  {
+   "texto": "manual Toshiba MW3-AC26SFI",
+   "url": "https://www.manualsLib.com/manual/3681205/Toshiba-Mw3-Ac26sfi-Mg.html?page=176"
+  }
+ ],
+ "reemplazos": [
+  [
+   "No constan peso ni medidas exteriores en los datos leídos",
+   "Panasonic declara 52 × 39,1 × 31 cm y 16,3 kg"
+  ]
+ ]
+}

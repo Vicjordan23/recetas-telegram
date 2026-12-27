@@ -1,0 +1,126 @@
+{
+ "bloques": [
+  {
+   "despues_de": "Comparativa de los 4 modelos con vapor o pulverizador",
+   "titulo": "Vapor de verdad o pulverizador",
+   "parrafos": [
+    "No todo lo que lleva agua cocina al vapor. En la Create y la Cecotec, el agua se pulveriza sobre la comida mientras el aire caliente cocina: ayuda a que no se seque, pero no sustituye a una vaporera. En las dos Philips sí hay modo de vapor, además de freír con aire y de combinar ambos. Si quieres verduras o marisco solo al vapor, mira las Philips; si solo buscas jugosidad, un pulverizador puede bastarte."
+   ],
+   "tabla": {
+    "cabeceras": [
+     "Modelo",
+     "Qué hace el agua"
+    ],
+    "filas": [
+     [
+      "Create Studio Crystal 4,2 L",
+      "Pulveriza agua a intervalos"
+     ],
+     [
+      "Cecotec Cecofry Neon 5000",
+      "Pulveriza agua según el menú"
+     ],
+     [
+      "Philips 5000 SteamFry 9 L",
+      "Vapor, aire o ambos; depósito 0,8 L"
+     ],
+     [
+      "Philips NA565 Megabasket 9,5 L",
+      "Vapor puro, Steamfry o aire"
+     ]
+    ]
+   }
+  },
+  {
+   "despues_de": "Los modelos con vapor o pulverizador, uno a uno",
+   "titulo": "Qué cocinarás con cada modo",
+   "parrafos": [
+    "El vapor puro de la NA565 está pensado para verduras y marisco, con cocción suave. Su modo Steamfry combina aire caliente y vapor y Philips lo recomienda para pan casero, pizza casera y pescado, donde interesa dorar sin resecar. En la Create, el botón de vapor se activa antes de empezar y solo en los programas que lo admiten: muslos y alitas de pollo, pescado, carne y verduras figuran en su tabla; patatas fritas, hornear y recalentar, no. Para patatas congeladas y rebozados, el aire caliente solo ya hace el trabajo."
+   ]
+  },
+  {
+   "despues_de": "Cuál elegir según tu cocina",
+   "titulo": "Hueco y enchufe",
+   "parrafos": [
+    "Las Philips grandes piden sitio y enchufe con margen. La de 9 L mide 35,1 × 38,2 × 44,3 cm y pesa 8,75 kg. El manual de la NA565 pide 20 cm libres detrás, a los lados y encima, y avisa de no usar otros aparatos potentes en el mismo circuito. En la de 9 L, al limpiar con vapor o descalcificar sale más vapor por detrás: deja esa salida lejos del enchufe y de la pared. En la Create, el manual pide 10 cm de aire alrededor. Mide el fondo útil antes que los litros."
+   ]
+  },
+  {
+   "despues_de": "Cuál elegir según tu cocina",
+   "titulo": "Mantenimiento y cal",
+   "parrafos": [
+    "El vapor añade una tarea: la cal. En la Philips de 9 L, el aviso de descalcificación parpadea cada 10 horas de modo vapor y el programa dura unos 50 minutos; con agua dura puede tocar antes. Su depósito es de 0,8 L y en cocciones de más de 50 minutos quizá tengas que rellenarlo. El manual prohíbe descalcificadores con ácido sulfúrico, clorhídrico, sulfámico o acético: nada de vinagre. Tras descalcificar hay que vaciar el agua sucia y lavar cesta y bandeja, que en la Philips de 9 L van al lavavajillas; su limpieza con vapor ayuda con la cesta grande. Si no quieres rellenar, vaciar y descalcificar, elige una clásica sin agua."
+   ]
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿Puedo cocinar solo al vapor en todas?",
+   "respuesta": "No. Solo las dos Philips tienen modo de vapor; la Create y la Cecotec pulverizan agua mientras cocinan con aire caliente."
+  },
+  {
+   "pregunta": "¿Cada cuánto hay que descalcificar?",
+   "respuesta": "En la Philips de 9 L, el aviso salta cada 10 horas de modo vapor y el programa dura unos 50 minutos. Con agua dura puede hacer falta antes."
+  },
+  {
+   "pregunta": "¿Puedo descalcificar con vinagre?",
+   "respuesta": "En la Philips de 9 L, no: su manual prohíbe los descalcificadores con ácido acético, el del vinagre, porque pueden dañar el circuito de agua."
+  },
+  {
+   "pregunta": "¿El vapor sirve para las patatas fritas?",
+   "respuesta": "Para patatas y rebozados basta el aire caliente. El vapor aporta en verduras, marisco, pescado y pan."
+  }
+ ],
+ "consulta": "27/12/2026",
+ "fuentes": [
+  {
+   "texto": "manual Create Air Fryer Studio Crystal Mist"
+  },
+  {
+   "texto": "Electromarket",
+   "url": "https://www.electromarket.com/noticia/28339/cecotec-amplia-su-gama-cecofry-con-innovadoras-freidoras-de-aire-para.html&description=Cecotec"
+  },
+  {
+   "texto": "Philips NA550/00",
+   "url": "https://www.home-appliances.philips/es/es/p/NA550_00"
+  },
+  {
+   "texto": "manual Philips NA550",
+   "url": "https://www.manuales.mx/philips/na550/manual?p=38"
+  },
+  {
+   "texto": "manual Philips NA550",
+   "url": "https://www.manuales.com.co/philips/na550/manual?p=47"
+  },
+  {
+   "texto": "manual Philips NA550",
+   "url": "https://www.manual.ec/philips/na550/manual?p=49"
+  },
+  {
+   "texto": "manual Philips NA565",
+   "url": "https://www.manual.gt/philips/na565/manual?p=21"
+  },
+  {
+   "texto": "manual Philips NA565",
+   "url": "https://www.manual.gt/philips/na565/manual?p=5"
+  }
+ ],
+ "reemplazos": [
+  [
+   "En los modelos analizados no consta ninguno de doble cesta.",
+   "Sí hay doble cesta: la Philips 5000 SteamFry de 9 L tiene dos cestas, de 6 y 3 L."
+  ],
+  [
+   "La ficha no da el rango de temperatura ni el número de programas",
+   "Philips declara 40-200 °C y 12 programas"
+  ],
+  [
+   "Pesa 8,8 kg y mide 44,4 cm de fondo",
+   "Pesa 8,75 kg y mide 35,1 × 38,2 × 44,3 cm"
+  ],
+  [
+   "<small>Doble cesta</small><strong>Ninguno</strong>",
+   "<small>Doble cesta</small><strong>Philips SteamFry 9 L</strong>"
+  ]
+ ]
+}
