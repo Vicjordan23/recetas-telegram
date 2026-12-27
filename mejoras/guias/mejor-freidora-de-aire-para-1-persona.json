@@ -1,0 +1,63 @@
+{
+ "bloques": [
+  {
+   "despues_de": "Los modelos de un vistazo",
+   "titulo": "Mide el armario antes que los litros",
+   "parrafos": [
+    "Si la vas a guardar cada día, manda el fondo con el asa y el peso, no los litros. Mide el alto libre del armario antes de elegir.",
+    "De las que declaran ficha completa, la Ninja CRISPi mide 29,6 × 26,5 × 29,1 cm y pesa 4,38 kg. La Cosori de 2 L y la cesta y la placa de la Xiaomi van al lavavajillas."
+   ]
+  },
+  {
+   "despues_de": "¿Qué capacidad necesitas si cocinas para una persona?",
+   "titulo": "Tu ración en gramos",
+   "parrafos": [
+    "Piensa en gramos por tanda. La Easy Fry Compact de 3 L se prueba con 300 g de patatas fritas congeladas: esa es una ración generosa para ti solo, con sitio para que el aire pase.",
+    "La Xiaomi de 3,5 L da para 12 alitas de pollo, seis por parrilla, o 2 filetes, uno por parrilla. Si cocinas 150 a 200 g de proteína y 200 g de patatas, vas sobrado en 3 L.",
+    "La temperatura mínima separa dos grupos: Xiaomi baja a 40 °C para yogur, fermentar y deshidratar; la Compact trabaja de 70 a 200 °C, para freír y asar."
+   ]
+  },
+  {
+   "despues_de": "Cómo elegir bien",
+   "titulo": "Para quién no es cada una",
+   "parrafos": [
+    "Descarta primero por tu cocina y tu forma de cocinar."
+   ],
+   "lista": [
+    "Cosori 2 L: no si cocinas para dos a menudo o quieres piezas grandes.",
+    "Xiaomi Smart 3,5 L: no si no quieres cuenta ni app para controlar el modelo.",
+    "Ninja CRISPi: no si quieres cesta metálica clásica para agitar patatas; aquí cocinas en vidrio."
+   ]
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿Sirve una de 2 L para dos personas?",
+   "respuesta": "Para una guarnición o unas alitas, sí. Para plato y acompañamiento a la vez, te faltará sitio: mira una de 3,5 L."
+  },
+  {
+   "pregunta": "¿Necesito bajar a 40 °C?",
+   "respuesta": "Solo si vas a fermentar, hacer yogur o deshidratar. Para freír y asar no aporta nada."
+  }
+ ],
+ "consulta": "27/12/2026",
+ "fuentes": [
+  {
+   "texto": "Ficha oficial Cosori España, compacta 2 L",
+   "url": "https://cosori.es/products/cosori-freidora-de-aire-2l-compacta-con-pantalla-tactil"
+  },
+  {
+   "texto": "Ficha oficial Moulinex España, Easy Fry Compact 3 L",
+   "url": "https://www.moulinex.es/tienda-de-accesorios/coccion-electrica/freidora-sin-aceite/easy-fry-compact-freidora-de-aire-3l-negra/csp/7211419103"
+  },
+  {
+   "texto": "Ficha oficial Xiaomi España, Mi Smart Air Fryer 3,5 L",
+   "url": "https://www.mi.com/es/product/mi-smart-air-fryer-3.5l/"
+  },
+  {
+   "texto": "Ficha oficial SharkNinja, Ninja CRISPi FN101",
+   "url": "https://sharkninja.sg/products/ninja-crispi-fn101"
+  }
+ ],
+ "reemplazos": []
+}

@@ -1,0 +1,171 @@
+{
+ "bloques": [
+  {
+   "despues_de": "Comparativa de los cinco modelos",
+   "parrafos": [
+    "Los litros no dicen si tu molde entra. La tabla recoge solo lo que publica cada fabricante; donde no lo publica, la casilla lo dice así.",
+    "El Aigostar de 12 L no está en la tabla porque su fabricante no publica ninguno de estos datos."
+   ],
+   "tabla": {
+    "cabeceras": [
+     "Modelo",
+     "Por fuera (ancho × fondo × alto)",
+     "Útil dentro / rejilla",
+     "Temperatura",
+     "Vatios",
+     "A la pared (manual)"
+    ],
+    "filas": [
+     [
+      "Tristar FR-9065, 12 L",
+      "no lo publica",
+      "no lo publica",
+      "50 a 200 °C",
+      "1.800 W",
+      "no lo publica"
+     ],
+     [
+      "Tower Xpress Pro T17039, 11 L",
+      "32,4 × 33,9 × 38,2 cm",
+      "no lo publica",
+      "30 a 200 °C",
+      "2.000 W",
+      "10 cm detrás, a los lados y encima"
+     ],
+     [
+      "Ariete 4619, 11 L",
+      "34 × 32,5 × 38,5 cm",
+      "Interior 26 × 24,40 × 17,50 cm; rejilla 25,60 × 22 cm",
+      "80 a 200 °C",
+      "2.000 W",
+      "Mínimo 10 cm de paredes y muebles"
+     ],
+     [
+      "Princess 182075, 11 L",
+      "no lo publica",
+      "no lo publica",
+      "65 a 200 °C; deshidratar a 30 °C",
+      "1.800 W",
+      "10 cm libres alrededor, nada encima"
+     ]
+    ]
+   },
+   "titulo": "Medidas, temperatura, vatios y aire alrededor"
+  },
+  {
+   "despues_de": "Antes de comprar un horno freidora",
+   "parrafos": [
+    "Deja el aire que pide el manual de tu modelo, nada encima y sitio delante para abrir la puerta y sacar la bandeja con grasa caliente.",
+    "No pegues la comida a la resistencia superior: el manual de la Ariete pide al menos 2 cm hasta las resistencias de arriba. Bandeja recogegrasa abajo con rejillas o asador.",
+    "La cámara se limpia en frío y a mano. En la Princess las piezas utilizadas pueden ir al lavavajillas, pero el aparato no; en la Ariete la puerta se desmonta y se lava."
+   ],
+   "titulo": "Hueco, puerta y limpieza de la cámara"
+  },
+  {
+   "despues_de": "Qué cambia respecto a una freidora de cesta",
+   "parrafos": [
+    "Para deshidratar manda la mínima: Tower baja a 30 °C y Princess deshidrata a 30 °C, aunque su ajuste manual empieza en 65 °C. Tristar empieza en 50 °C y Ariete en 80 °C; con 80 °C no fermentas.",
+    "El temporizador manual llega a 60 minutos; los programas de deshidratación duran horas porque vienen preajustados. El techo es 200 °C en los cuatro con temperatura publicada."
+   ],
+   "titulo": "Temperatura baja y techo de 200 °C"
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿A qué distancia de la pared lo pongo?",
+   "respuesta": "La de su manual: 10 cm libres alrededor en la Princess, mínimo 10 cm de paredes y muebles en la Ariete, y 10 cm detrás, a los lados y encima en la Tower."
+  },
+  {
+   "pregunta": "¿Qué tamaño de pizza o de pollo cabe?",
+   "respuesta": "Solo la Ariete publica el interior: 26 × 24,40 × 17,50 cm, rejilla de 25,60 × 22 cm. La Princess indica espetón para un pollo entero de tamaño medio, sin diámetro de pizza."
+  },
+  {
+   "pregunta": "¿Cuál sirve para deshidratar?",
+   "respuesta": "La Tower, que baja a 30 °C, y la Princess, con deshidratación a 30 °C. La Tristar empieza en 50 °C y la Ariete en 80 °C."
+  },
+  {
+   "pregunta": "¿Por qué dice «no lo publica» en tantas casillas?",
+   "respuesta": "Porque el fabricante no da ese dato en su ficha ni en su manual. Sin interior oficial en centímetros, mide la cámara con tu molde."
+  }
+ ],
+ "consulta": "27/12/2026",
+ "fuentes": [
+  {
+   "texto": "Ariete, ficha oficial del modelo 4619",
+   "url": "https://www.ariete.store/script/product-sheet/id/friggitrice-ad-aria-forno-girarrosto-ariete-4619"
+  },
+  {
+   "texto": "Ariete, manual oficial del 4619",
+   "url": "https://www.ariete.store/media/docs/product/airy-fryer-oven-ariete-4619-friggitrice-a-aria-forno-elettrico-libretto-istruzioni.pdf"
+  },
+  {
+   "texto": "Princess, ficha oficial de la 182075",
+   "url": "https://www.princesshome.eu/en-gb/princess-products/aerofryers/princess-182075-aerofryer-oven-deluxe-01.182075.01.001"
+  },
+  {
+   "texto": "Princess, manual oficial de la 182075",
+   "url": "https://www.princesshome.eu/en-gb/product/attachment?productId=01.182075.01.001&attachmentName=9b28fdd3-5432-449f-9fab-bb762ec14989__01.182075.01.001_IM_ZZZ.pdf"
+  },
+  {
+   "texto": "Tristar, ficha oficial de la FR-9065",
+   "url": "https://www.tristar.eu/fr-fr/tristar-fr-9065-four-%C3%A0-air-fr--9065"
+  },
+  {
+   "texto": "Tower, manual oficial del T17039"
+  }
+ ],
+ "reemplazos": [
+  [
+   "No consta si incluye asador",
+   "Sin asador giratorio: cesta para patatas y 2 rejillas"
+  ],
+  [
+   "5 en 1 (freidora, asador, deshidratador, horno)",
+   "Freír, asar, hornear, gratinar, secar o calentar, con asador giratorio"
+  ],
+  [
+   "5 en 1: freidora, asador, deshidratador y horno; temporizador de 60 min",
+   "Freír, asar, hornear, gratinar, secar o calentar, con asador giratorio; temporizador de 60 min"
+  ],
+  [
+   "cocción 5 en 1 (freidora de aire, asador, deshidratador, horno)",
+   "freír, asar, hornear, gratinar, secar o calentar, con asador giratorio"
+  ],
+  [
+   "No consta ventana",
+   "Puerta extraíble con luz interior"
+  ],
+  [
+   "No constan las medidas ni los accesorios incluidos",
+   "Mide 32,4 cm de ancho, 33,9 de fondo y 38,2 de alto; incluye 3 rejillas, tenedor de asador y bandeja recogegrasa"
+  ],
+  [
+   "La ficha menciona que acomoda pizzas de hasta 23 cm o un pollo, y asegura que reduce hasta un 60 % el consumo respecto a un horno de 3300 W; es una cifra del fabricante que no hemos comprobado.",
+   "Su ficha oficial indica un espetón para un pollo entero de tamaño medio, 5 niveles y 3 rejillas; no publica el diámetro de pizza que cabe."
+  ],
+  [
+   "Princess asegura un consumo hasta un 60 % menor que el de un horno de 3300 W, una cifra del fabricante que no hemos comprobado. ",
+   ""
+  ],
+  [
+   "Depende del modelo. Princess cita pizzas de hasta 23 cm; Ariete, un asador giratorio para un pollo entero. De Tristar, Tower y Aigostar no consta el tamaño de pieza. Mide el interior antes de comprar.",
+   "Solo la Ariete publica el interior en centímetros: 26 × 24,40 × 17,50 cm, con rejilla de 25,60 × 22 cm. La Princess indica un espetón para un pollo entero de tamaño medio. En el resto, mide tu molde contra la rejilla antes de comprar."
+  ],
+  [
+   "visualización y 13 programas",
+   "visualización y 12 programas automáticos"
+  ],
+  [
+   "Ventana; 13 programas",
+   "Ventana; 12 programas automáticos"
+  ],
+  [
+   "táctil con 13 programas",
+   "táctil con 12 programas automáticos"
+  ],
+  [
+   "<li>13 programas y función",
+   "<li>12 programas automáticos y función"
+  ]
+ ]
+}
