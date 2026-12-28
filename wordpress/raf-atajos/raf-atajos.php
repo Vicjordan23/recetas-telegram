@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: RAF Atajos (del artículo al producto, sin rodeos)
- * Description: 1) En las guías con el primer botón de Amazon muy abajo, pone arriba los modelos de la propia guía. 2) Bajo un producto sin oferta en Amazon enseña uno parecido que sí la tiene. 3) Del 25 de diciembre al 31 de enero, ayuda a quien estrena freidora. 4) Las tablas anchas ya no se salen en el móvil. No modifica nada guardado: al desactivarlo la web queda como antes.
- * Version: 1.0.0
+ * Description: 1) En las guías con el primer botón de Amazon muy abajo, pone arriba los modelos de la propia guía. 2) Bajo un producto sin oferta en Amazon enseña uno parecido que sí la tiene. 3) Del 25 de diciembre al 31 de enero, ayuda a quien estrena freidora. 4) Las tablas anchas ya no se salen en el móvil. 5) Hasta el 31 de enero, la portada enlaza la guía de rebajas. No modifica nada guardado: al desactivarlo la web queda como antes.
+ * Version: 1.1.0
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -205,6 +205,35 @@ add_action(
 		}
 	},
 	99
+);
+
+/** Enlace de la portada a la guía de rebajas, solo mientras duran y si la guía está publicada. */
+function rafat_rebajas() {
+	if ( ! rafat_es_estreno() ) {
+		return '';
+	}
+	$guia = get_page_by_path( 'rebajas-de-enero-freidoras-de-aire', OBJECT, 'post' );
+	if ( ! $guia || 'publish' !== $guia->post_status ) {
+		return '';
+	}
+	return '<a class="rafat-rebajas" href="' . esc_url( get_permalink( $guia ) ) . '"><span aria-hidden="true">🏷️</span><span><b>Rebajas de enero</b> Cuándo empiezan y cómo saber si el descuento es real</span><span aria-hidden="true">→</span></a>'
+		. '<style>.raf2 a.rafat-rebajas{display:flex;align-items:center;gap:10px;min-height:48px;margin:0 0 14px;padding:8px 14px;border:2px solid #7c1d14;border-radius:14px;background:#fff;color:#2b2422!important;font-size:15px;line-height:1.3;text-decoration:none}.raf2 a.rafat-rebajas b{display:block;color:#7c1d14}.raf2 a.rafat-rebajas span:nth-child(2){flex:1}.raf2 a.rafat-rebajas:hover,.raf2 a.rafat-rebajas:focus-visible{background:#fbf1f0}</style>';
+}
+
+add_action(
+	'template_redirect',
+	function () {
+		$enlace = is_front_page() && ! is_feed() ? rafat_rebajas() : ''; // Antes del búfer: dentro no conviene consultar la base de datos.
+		if ( $enlace ) {
+			ob_start(
+				function ( $html ) use ( $enlace ) {
+					$ofertas = strpos( $html, '<div class="raf2-sec" id="ofertas"' );
+					return false === $ofertas ? $html : substr_replace( $html, $enlace, $ofertas, 0 );
+				}
+			);
+		}
+	},
+	2
 );
 
 /** Cuando GitHub avisa de que hay datos nuevos, se vuelven a leer. */
