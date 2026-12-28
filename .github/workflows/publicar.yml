@@ -125,6 +125,16 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           GUARDAR_GIT: "1"
         run: python3 publicar_tiktok.py
+      # 28/12/2026: los reels «video-…» de hoy, también a YouTube en cuanto han salido en Facebook.
+      - name: Subir a YouTube el reel de humor de hoy
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          YOUTUBE_CLIENTE: ${{ secrets.YOUTUBE_CLIENTE }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+          GUARDAR_GIT: "1"
+        run: python3 youtube_diario.py
       - name: Publicar el carrusel que toque (Buffer)
         if: ${{ !cancelled() }}
         env:
