@@ -3342,5 +3342,47 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-tapa-recetas",
+    "desde": "2026-12-29 17:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-tapa-recetas.mp4",
+    "facebook": "34 tapas y ninguna es la del táper 🥡\n\nPero ha encontrado la solución.\n\n🌐 Ideas para cenar en https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=video-tapa-recetas\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien tiene mil táperes y ninguna tapa.\n\nAnimación 3D con voces creadas con IA.\n#taper #tupper #cocina #airfryer #freidoradeaire #humor",
+    "instagram": "34 tapas y ninguna es la del táper 🥡\n\nPero ha encontrado la solución.\n\n🌐 Ideas para cenar en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien tiene mil táperes y ninguna tapa.\n\nAnimación 3D con voces creadas con IA.\n#taper #tupper #cocina #airfryer #freidoradeaire #humor",
+    "tiktok": "34 tapas y ninguna es la del táper 🥡\n\nPero ha encontrado la solución.\n\n🌐 Ideas para cenar en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien tiene mil táperes y ninguna tapa.\n\nAnimación 3D con voces creadas con IA.\n#taper #tupper #cocina #airfryer #freidoradeaire #humor",
+    "telegram": {
+      "texto": "🥡 34 tapas y ninguna es la del táper\n\nAl final ha encontrado la solución. Las croquetas no opinan lo mismo.\n\nMándaselo a quien tiene mil táperes y ninguna tapa.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=%F0%9F%A5%A1%2034%20tapas%20y%20ninguna%20es%20la%20del%20t%C3%A1per"
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=video-tapa-recetas"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "video-nada-recetas",
+    "desde": "2026-12-30 17:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-nada-recetas.mp4",
+    "facebook": "—¿Te hago patatas?\n—No, gracias. No tengo hambre 🍟\n\nTres minutos después…\n\n🌐 Ideas para cenar en https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=video-nada-recetas\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien siempre te quita patatas.\n\nAnimación 3D con voces creadas con IA.\n#patatasfritas #airfryer #cena #airfryer #freidoradeaire #humor",
+    "instagram": "—¿Te hago patatas?\n—No, gracias. No tengo hambre 🍟\n\nTres minutos después…\n\n🌐 Ideas para cenar en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien siempre te quita patatas.\n\nAnimación 3D con voces creadas con IA.\n#patatasfritas #airfryer #cena #airfryer #freidoradeaire #humor",
+    "tiktok": "—¿Te hago patatas?\n—No, gracias. No tengo hambre 🍟\n\nTres minutos después…\n\n🌐 Ideas para cenar en recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien siempre te quita patatas.\n\nAnimación 3D con voces creadas con IA.\n#patatasfritas #airfryer #cena #airfryer #freidoradeaire #humor",
+    "telegram": {
+      "texto": "🍟 «No, gracias. No tengo hambre»\n\nHa dicho que solo una, para probar. El cuenco está vacío.\n\nMándaselo a quien siempre te quita patatas.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=%F0%9F%8D%9F%20%C2%ABNo%2C%20gracias.%20No%20tengo%20hambre%C2%BB"
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=video-nada-recetas"
+        ]
+      ]
+    }
   }
 ]
