@@ -3426,5 +3426,82 @@
         ]
       ]
     }
+  },
+  {
+    "id": "extra-2026-12-28-1-ESPACIO",
+    "desde": "2026-12-28 19:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2026-12-28-1-ESPACIO.mp4",
+    "facebook": "🚀 ¿Tienes airfryer?\nDel espacio a la Plaza Mayor en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=social&utm_campaign=espacio-mayor\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "instagram": "🚀 ¿Tienes airfryer?\nDel espacio a la Plaza Mayor en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "tiktok": "🚀 ¿Tienes airfryer?\nDel espacio a la Plaza Mayor en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "telegram": {
+      "texto": "🚀 ¿Tienes airfryer?\nDel espacio a la Plaza Mayor en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.",
+      "botones": [
+        [
+          "🌐 Entrar en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=social&utm_campaign=espacio-mayor"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "extra-2026-12-28-2-B0DMFDKTB7",
+    "desde": "2026-12-28 20:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2026-12-28-2-B0DMFDKTB7.mp4",
+    "facebook": "🔥 CREATE/FRYER AIR/Freidora de aire\n\n💶 PRECIO: 20,95 € (el 28/12)\n\nSi cenas tarde porque el horno tarda, mira esto. CREATE/FRYER AIR/Freidora de aire, un 48 % menos hoy.\n\n🌐 Ficha y recetas: https://recetasdeairfryer.com/producto/b0dmfdktb7/?utm_source=facebook&utm_medium=social&utm_campaign=video-create-fryer-air-freidora-de-aire\n🛒 Comprar: https://www.amazon.es/dp/B0DMFDKTB7?tag=freidorasfacebook-21\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "instagram": "🔥 CREATE/FRYER AIR/Freidora de aire\n\n💶 PRECIO: 20,95 € (el 28/12)\n\nSi cenas tarde porque el horno tarda, mira esto. CREATE/FRYER AIR/Freidora de aire, un 48 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "tiktok": "🔥 CREATE/FRYER AIR/Freidora de aire\n\n💶 PRECIO: 20,95 € (el 28/12)\n\nSi cenas tarde porque el horno tarda, mira esto. CREATE/FRYER AIR/Freidora de aire, un 48 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "telegram": {
+      "texto": "🔥 CREATE/FRYER AIR/Freidora de aire\n\n💶 PRECIO: 20,95 € (el 28/12)\n\nSi cenas tarde porque el horno tarda, mira esto. CREATE/FRYER AIR/Freidora de aire, un 48 % menos hoy.\n\nEnlace de afiliado de Amazon. Voz creada con IA.",
+      "botones": [
+        [
+          "🛒 Comprar en Amazon",
+          "https://www.amazon.es/dp/B0DMFDKTB7?tag=freidorastelegram-21"
+        ],
+        [
+          "🔥 Más en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/producto/b0dmfdktb7/?utm_source=telegram&utm_medium=social&utm_campaign=video-create-fryer-air-freidora-de-aire"
+        ],
+        [
+          "📘 Síguenos en Facebook",
+          "https://www.facebook.com/1144067245466140"
+        ]
+      ]
+    },
+    "gancho": {
+      "formula": "si te pasa",
+      "hablado": "Si cenas tarde porque el horno tarda, mira esto.",
+      "pantalla": "¿CENAS TARDE POR EL HORNO?"
+    }
+  },
+  {
+    "id": "extra-2026-12-28-3-B0DVZKNN27",
+    "desde": "2026-12-28 21:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2026-12-28-3-B0DVZKNN27.mp4",
+    "facebook": "🔥 Cuisinart Air fryer Doble Zona XXL\n\n💶 PRECIO: 95,90 € (el 28/12)\n\nDeja de cocinar en varias tandas. Haz todo al mismo tiempo. Cuisinart Air fryer Doble Zona XXL, un 40 % menos hoy.\n\n🌐 Ficha y recetas: https://recetasdeairfryer.com/producto/b0dvzknn27/?utm_source=facebook&utm_medium=social&utm_campaign=video-cuisinart-air-fryer-doble-zona-xxl\n🛒 Comprar: https://www.amazon.es/dp/B0DVZKNN27?tag=freidorasfacebook-21\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "instagram": "🔥 Cuisinart Air fryer Doble Zona XXL\n\n💶 PRECIO: 95,90 € (el 28/12)\n\nDeja de cocinar en varias tandas. Haz todo al mismo tiempo. Cuisinart Air fryer Doble Zona XXL, un 40 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "tiktok": "🔥 Cuisinart Air fryer Doble Zona XXL\n\n💶 PRECIO: 95,90 € (el 28/12)\n\nDeja de cocinar en varias tandas. Haz todo al mismo tiempo. Cuisinart Air fryer Doble Zona XXL, un 40 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "telegram": {
+      "texto": "🔥 Cuisinart Air fryer Doble Zona XXL\n\n💶 PRECIO: 95,90 € (el 28/12)\n\nDeja de cocinar en varias tandas. Haz todo al mismo tiempo. Cuisinart Air fryer Doble Zona XXL, un 40 % menos hoy.\n\nEnlace de afiliado de Amazon. Voz creada con IA.",
+      "botones": [
+        [
+          "🛒 Comprar en Amazon",
+          "https://www.amazon.es/dp/B0DVZKNN27?tag=freidorastelegram-21"
+        ],
+        [
+          "🔥 Más en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/producto/b0dvzknn27/?utm_source=telegram&utm_medium=social&utm_campaign=video-cuisinart-air-fryer-doble-zona-xxl"
+        ],
+        [
+          "📘 Síguenos en Facebook",
+          "https://www.facebook.com/1144067245466140"
+        ]
+      ]
+    },
+    "gancho": {
+      "formula": "deja de",
+      "hablado": "Deja de cocinar en varias tandas. Haz todo al mismo tiempo.",
+      "pantalla": "HAZ TODO AL MISMO TIEMPO"
+    }
   }
 ]
