@@ -2,6 +2,7 @@
 
 from seccion import SECCION
 from tanda_a import TANDA_A
+from tanda_b import TANDA_B
 
 RECETAS = [
 {"slug": "fajitas-de-pollo-en-freidora-de-aire", "cat": 222, "cocina": "Mexicana",
@@ -1486,3 +1487,4 @@ RECETAS = [
 
 RECETAS += SECCION  # olla lenta y Ninja Creami
 RECETAS += TANDA_A  # congelados de cada día (28/12/2026)
+RECETAS += TANDA_B  # carnes y aves (28/12/2026)
