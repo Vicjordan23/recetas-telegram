@@ -81,3 +81,61 @@ Sección de olla lenta y Ninja Creami (25/12/2026), en `seccion.py` y `guias.py`
 Los tiempos en alta marcados como orientativos son una equivalencia, sin receta que los confirme. Codillo descartado: sin fuente de olla lenta.
 
 Manitas de cerdo, descartada el 26/12/2026: la IA de fotos no sabe dibujarlas. El texto está en el historial (PR 71).
+
+## Tandas A-D (28/12/2026): 61 recetas
+
+| Receta | Fuentes |
+|---|---|
+| Longanizas | prensamercosur.org, cycookery.com |
+| Panceta | recipesfromapantry.com, ocado.com |
+| Filetes de lomo | directoalpaladar.com, upo.es |
+| San jacobos congelados | alwaysusebutter.com, devourdinner.com, directoalpaladar.com |
+| Nuggets congelados | gadnic.com, platedcravings.com, chefjar.com |
+| Churros y pan congelados | directoalpaladar.com, canal26.com, trendencias.com |
+| Lasaña congelada | buscape.com.br |
+| Calamares y gambas congelados | dinnersdonequick.com, recipethis.com, cookthestory.com, thymeandjoy.com |
+| Brócoli y verduras congeladas | runningtothekitchen.com, thebigmansworld.com, cooksmarts.com |
+| Alitas congeladas | insanelygoodrecipes.com, wideopencountry.com, recipesfromapantry.com |
+| Hamburguesa congelada | paintthekitchenred.com, chefsresource.com |
+| Hash browns y corn dogs | tastingtable.com, recipesfromapantry.com, julieseatsandtreats.com |
+| Fingers de pollo | thecookierookie.com, preppykitchen.com, wellplated.com |
+| Brochetas de pollo | zwilling.com |
+| Magret y confit de pato | martiko.com, gressinghamduck.co.uk |
+| Roast beef | supergoldenbakes.com, tastingtable.com, healthy-delicious.com |
+| Entraña | alwaysusebutter.com, mychicagosteak.com, thefoodhussy.com |
+| Cuartos traseros | americastestkitchen.com, thecookful.com, bakeitwithlove.com |
+| Pechuga rellena | thecookful.com, tastingtable.com, philips |
+| Picantones | thebigmansworld.com, foolproofliving.com, sustainablecooks.com |
+| Solomillo de ternera | wholesomeyum.com, eatingbirdfood.com |
+| Albóndigas de pollo | healthy-delicious.com, thebigmansworld.com, sugarfreelondoner.com |
+| Filetes de pavo | forktospoon.com, wholelottayum.com |
+| Tonkatsu | pork.org, bachans.com, tasteofhome.com |
+| Pollo tandoori | simply-delicious-food.com, instructables.com, hamiltonbeach.com, sharkninja |
+| Picaña | tastingtable.com, receiteria.com.br |
+| Pollo estilo Kentucky | perdue.com, thestayathomechef.com, springermountainfarms.com |
+| Fish and chips | sharkninja, belleofthekitchen.com, instantpot |
+| Palitos de cangrejo | nomadette.com, kitchen20, noobcook.com |
+| Hamburguesas de salmón | foodrepublic.com, forktospoon.com |
+| Escalivada | cookpad.com, elespanol.com |
+| Ratatouille | philips, womensweeklyfood.com.au, weightwatchers.com |
+| Cebolla frita | platingsandpairings.com |
+| Chips de boniato y patatas chips | julieseatsandtreats.com, tasty.co, simplystacie.net, bakeitwithlove.com |
+| Patatas aplastadas | thebigmansworld.com, realfoodwithsarah.com, americastestkitchen.com |
+| Patatas a lo pobre | deia.eus, ondavasca.com |
+| Berenjenas con miel | prensamercosur.org, directoalpaladar.com |
+| Bimi | cosori.com, forkinthekitchen.com, maesmenu |
+| Tomates rellenos | bellyfull.net, thefoodhussy.com |
+| Espárragos blancos | arlafoods, weeatatlast.com |
+| Edamame | iheartvegetables.com, thefirstmess.com, melaniecooks.com |
+| Picatostes | tastingtable.com, mysequinedlife.com, copykat.com |
+| Bizcochos de limón y chocolate | trendencias.com, directoalpaladar.com, moncloa.com, prensamercosur.org |
+| Mug cake | womensweeklyfood.com.au, kirbiecravings.com, recipethis.com |
+| Avena horneada | penguin.co.uk (Fitwaffle), studentbeans.com, ocado.com |
+| Crumble y strudel de manzana | theeffortlessfoodie.com, aldi, tastingtable.com, newidea.com.au, deliciousmagazine.co.uk, sharkninja |
+| Pasteles de Belém | desired.de, receiteria.com.br, tudogostoso.com.br |
+| Piña asada | insanelygoodrecipes.com, therecipecritic.com, bowl-me-over.com |
+| Clafoutis | philips, tupperware |
+| Baklava | jcookingodyssey.com, tefal |
+| Scones | smeg, arlafoods |
+| Arancini | instantpot, williams-sonoma.com, womensweeklyfood.com.au |
+| Empanadas argentinas | kiwilimon.com, c5n.com, infobae.com |
