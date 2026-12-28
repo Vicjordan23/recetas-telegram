@@ -1,6 +1,7 @@
 """Recetas que se buscan y el blog no tenía (diciembre de 2026). El formato se explica en publicar.py."""
 
 from seccion import SECCION
+from tanda_a import TANDA_A
 
 RECETAS = [
 {"slug": "fajitas-de-pollo-en-freidora-de-aire", "cat": 222, "cocina": "Mexicana",
@@ -1484,3 +1485,4 @@ RECETAS = [
 ]
 
 RECETAS += SECCION  # olla lenta y Ninja Creami
+RECETAS += TANDA_A  # congelados de cada día (28/12/2026)
