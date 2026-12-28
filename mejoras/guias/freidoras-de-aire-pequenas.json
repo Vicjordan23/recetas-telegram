@@ -1,0 +1,83 @@
+{
+ "tipo": "mejora",
+ "slug": "freidoras-de-aire-pequenas",
+ "busqueda": "mejor freidora de aire pequeña cuál comprar",
+ "les_falta": [
+  "Huella, fondo y hueco libre",
+  "Ruido declarado en dB",
+  "Lavavajillas y recubrimiento",
+  "Recambios y reparabilidad"
+ ],
+ "bloques": [
+  {
+   "despues_de": "📋 Resumen rápido",
+   "titulo": "Mide la huella y el hueco libre",
+   "parrafos": [
+    "Pequeña en litros no siempre es pequeña en encimera: antes de comprar, mide el ancho, el fondo y el alto del hueco donde irá, con la cesta abierta y el cable sin forzar. Suma la ventilación: la guía de Cosori pide dejar al menos 10 a 13 cm libres alrededor del aparato, así que una compacta pegada a la pared o bajo un mueble justo no trabaja como debe."
+   ]
+  },
+  {
+   "despues_de": "🔍 Las 5 mejores, en detalle",
+   "titulo": "Personas por tanda, no solo litros",
+   "parrafos": [
+    "La guía de Cosori sitúa en 2 a 4 litros lo recomendado para 1 o 2 personas, en raciones individuales, guarniciones y snacks. Xiaomi presenta su 3,5 L para preparar alimentos desde 1 hasta 3 personas con parrilla exclusiva, y Moulinex da su Easy Fry Compact de 3 L para 1 a 4 personas. Si sois dos y cocináis juntos a menudo, quédate en la parte alta del rango; la de 2 L es para raciones individuales o guarniciones."
+   ]
+  },
+  {
+   "despues_de": "👤 ¿Cuál elegir según tu caso?",
+   "titulo": "Ruido, lavavajillas y recubrimiento",
+   "parrafos": [
+    "Cosori presenta su compacta de 2 L como silenciosa, con revestimiento cerámico sin PFAS ni teflón y apta para lavavajillas. Como referencia general de su guía, no como cifra de estos modelos, Cosori sitúa los modelos de calidad alrededor de 53 a 55 dB y los más ruidosos por encima de 65 dB. Xiaomi usa teflón de doble capa y permite lavar placa y cesta en el lavavajillas; en la Easy Fry Compact de Moulinex la cubeta antiadherente también es apta para el lavavajillas."
+   ]
+  },
+  {
+   "despues_de": "❓ Preguntas frecuentes",
+   "titulo": "Recambios: que no muera por la cesta",
+   "parrafos": [
+    "La pieza que más sufre es la cesta. Como referencia de marca, Moulinex declara 15 años de reparabilidad para su Easy Fry Compact EZ145820; no lo traslades a otra referencia. Antes de comprar, busca cubeta, rejilla y asa por la referencia exacta de tu modelo: dos compactas parecidas no comparten siempre recambio."
+   ]
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿Cabe bajo los muebles altos?",
+   "respuesta": "Mide el alto del hueco y deja al menos 10 a 13 cm libres alrededor para la ventilación; no la pegues a la pared."
+  },
+  {
+   "pregunta": "¿Cuál es la más silenciosa?",
+   "respuesta": "Cosori presenta su compacta de 2 L como silenciosa. La referencia general de su guía, 53 a 55 dB en modelos de calidad, no es la cifra de estos modelos."
+  },
+  {
+   "pregunta": "¿La cesta va al lavavajillas?",
+   "respuesta": "En la Cosori de 2 L, en la Xiaomi de 3,5 L y en la Easy Fry Compact de Moulinex, la cesta o cubeta es apta para el lavavajillas según el fabricante; confirma tu referencia exacta."
+  },
+  {
+   "pregunta": "¿2 L basta para dos?",
+   "respuesta": "Para raciones individuales y guarniciones sí; si cocináis juntos a menudo, la guía de Cosori recomienda de 2 a 4 litros para 1 o 2 personas, así que mira la parte alta del rango."
+  }
+ ],
+ "fuentes": [
+  {
+   "texto": "Cosori España, freidora compacta 2 L",
+   "url": "https://cosori.es/products/cosori-freidora-de-aire-2l-compacta-con-pantalla-tactil",
+   "frase": "Sin PFAS ni Teflón, Revestimiento Cerámico, Temperatura y Tiempo Ajustables, Apta para Lavavajillas, Silenciosa"
+  },
+  {
+   "texto": "Cosori España, guía para elegir freidora de aire",
+   "url": "https://cosori.es/blogs/guias/como-elegir-una-freidora-de-aire",
+   "frase": "deja al menos 10–13 cm libres alrededor del aparato para la ventilación"
+  },
+  {
+   "texto": "Xiaomi España, Mi Smart Air Fryer 3.5L",
+   "url": "https://www.mi.com/es/product/mi-smart-air-fryer-3.5l/",
+   "frase": "Un volumen óptimo de 3,5 L con capacidad para preparar alimentos desde 1 hasta 3 personas"
+  },
+  {
+   "texto": "Moulinex España, Easy Fry Compact EZ145820",
+   "url": "https://www.moulinex.es/tienda-de-accesorios/coccion-electrica/freidora-sin-aceite/easy-fry-compact-freidora-de-aire-3l-negra/csp/7211419103",
+   "frase": "15 AÑOS DE REPARABILIDAD: recambios asequibles en nuestros 6200 centros de reparación de todo el mundo"
+  }
+ ],
+ "reemplazos": [],
+ "consulta": "28/12/2026"
+}

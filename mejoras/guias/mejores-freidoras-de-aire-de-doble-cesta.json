@@ -1,0 +1,78 @@
+{
+ "tipo": "mejora",
+ "slug": "mejores-freidoras-de-aire-de-doble-cesta",
+ "busqueda": "mejores freidoras de aire de doble cesta",
+ "les_falta": [
+  "Mínimo de temperatura en la ficha antes de dar por hechas la fermentación o la deshidratación",
+  "Divisor extraíble o dos cajones según la pieza que cocines",
+  "Ancho real por formato: horizontal ancha o torre estrecha"
+ ],
+ "bloques": [
+  {
+   "despues_de": "¿Por qué elegir una freidora de doble cesta?",
+   "titulo": "Divisor o dos cajones: no es lo mismo",
+   "parrafos": [
+    "Con divisor extraíble, como la Cosori TwinFry de 10 L, quitas el divisor y tienes una cesta ancha única para una pieza grande, o lo pones y cocinas dos zonas de 5 L con temperatura y tiempo propios.",
+    "Elige divisor si a veces cocinas piezas anchas. Elige dos cajones si casi siempre haces plato y guarnición a la vez."
+   ]
+  },
+  {
+   "despues_de": "¿Cómo elegir tu freidora de doble cesta?",
+   "titulo": "Terminar a la vez y el ancho por formato",
+   "parrafos": [
+    "Con SYNC y MATCH puedes cocinar dos platos a la vez y hacer que terminen a la vez, como dice la ficha de la TwinFry. Es la función que da sentido a las dos zonas.",
+    "El ancho va por formato. La TwinFry horizontal mide 51,8 cm de ancho por 33,8 de fondo y 31,3 de alto según Cosori, más 10 a 13 cm libres alrededor para ventilar. Una doble vertical estrecha ocupa un ancho similar al de una cesta única y más alto: mide tu hueco en ancho y alto antes de descartar el formato."
+   ]
+  },
+  {
+   "despues_de": "¿Doble cesta o una sola?",
+   "titulo": "Para quién no es una doble cesta",
+   "parrafos": [
+    "Descarta primero por tu cocina y tu forma de cocinar."
+   ],
+   "lista": [
+    "Cocinas para una o dos personas: una zona quedará vacía casi siempre.",
+    "Guardas la freidora en un armario cada día: estos aparatos piden sitio fijo.",
+    "Tu hueco no da el ancho del modelo horizontal ni el alto del vertical, con ventilación alrededor."
+   ]
+  }
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿Sirve una doble cesta para fermentar o deshidratar?",
+   "respuesta": "No lo des por hecho por tener dos zonas: comprueba el mínimo y la función en la ficha o el manual del modelo. La TwinFry baja a 40 °C según su ficha oficial; eso prueba su rango, no que fermente o deshidrate."
+  },
+  {
+   "pregunta": "¿Qué ancho necesito de verdad?",
+   "respuesta": "El del modelo más la ventilación: una horizontal como la TwinFry pide 51,8 cm más aire alrededor; una vertical estrecha cambia ancho por alto."
+  }
+ ],
+ "fuentes": [
+  {
+   "texto": "Cosori España, guía de doble cesta frente a una cesta",
+   "url": "https://cosori.es/blogs/guias/freidora-aire-doble-cesta-vs-una-cesta",
+   "frase": "es una cesta de 10L que se transforma"
+  },
+  {
+   "texto": "Cosori España, guía de cómo elegir una freidora de aire",
+   "url": "https://cosori.es/blogs/guias/como-elegir-una-freidora-de-aire",
+   "frase": "deja al menos 10–13 cm libres alrededor del aparato para la ventilación"
+  },
+  {
+   "texto": "Cosori España, ficha de la Dual Blaze TwinFry 10 L",
+   "url": "https://cosori.es/products/freidora-de-aire-dual-blaze-twinfry-10l",
+   "frase": "Control preciso de 40-240 °C."
+  }
+ ],
+ "reemplazos": [
+  [
+   "Cosori recomienda al menos 30-40 cm de encimera libre para una doble cesta.",
+   "Mide el modelo que elijas y suma la ventilación: la TwinFry horizontal mide 51,8 cm de ancho y Cosori pide dejar al menos 10 a 13 cm libres alrededor para ventilar; una vertical estrecha ocupa un ancho similar al de una cesta única y más alto."
+  ],
+  [
+   "Cosori recomienda al menos 30-40 cm de encimera libre para una doble cesta, pero mira siempre l",
+   "Cosori pide dejar al menos 10 a 13 cm libres alrededor para ventilar, así que mira siempre l"
+  ]
+ ],
+ "consulta": "28/12/2026"
+}
