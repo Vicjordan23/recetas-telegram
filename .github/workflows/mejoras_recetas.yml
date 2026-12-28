@@ -8,7 +8,7 @@ on:
     inputs:
       modo:
         type: choice
-        options: [opiniones, juntar, accesorios, papel, clics, guias, restaurar]
+        options: [opiniones, juntar, accesorios, papel, clics, guias, fotos-pasos, restaurar]
         default: opiniones
       prueba:
         description: "Solo comprobar, sin guardar nada"
@@ -35,7 +35,7 @@ concurrency:
 jobs:
   mejorar:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 175  # fotos-pasos sube unas 1.000 fotos de una vez
     env:
       WP_USUARIO: ${{ secrets.WP_USUARIO }}
       WP_CLAVE_APP: ${{ secrets.WP_CLAVE_APP }}
@@ -56,8 +56,11 @@ jobs:
       - name: Restaurar
         if: inputs.modo == 'restaurar'
         run: python3 -u mejoras_recetas.py --restaurar $PRUEBA
+      - name: Fotos de los pasos
+        if: inputs.modo == 'fotos-pasos'
+        run: python3 -u fotos_pasos.py $PRUEBA --maximo "$MAXIMO" --solo "$SOLO"
       - name: Mejorar
-        if: inputs.modo != 'restaurar'
+        if: inputs.modo != 'restaurar' && inputs.modo != 'fotos-pasos'
         run: python3 -u mejoras_recetas.py "$MODO" $PRUEBA --maximo "$MAXIMO" --solo "$SOLO"
       - name: Guardar el respaldo
         if: always() && inputs.modo != 'restaurar'
