@@ -55,7 +55,7 @@ def subir(archivo, alt, cab):
     """Sube la foto con su texto alternativo en una sola petición: WordPress.com corta si van muchas seguidas."""
     raya = uuid.uuid4().hex
     campos = "".join(f'--{raya}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'
-                     for k, v in (("alt_text", alt), ("title", f"IA: {alt}")))
+                     for k, v in (("slug", archivo.stem), ("alt_text", alt), ("title", f"IA: {alt}")))
     cuerpo = (campos + f'--{raya}\r\nContent-Disposition: form-data; name="file"; filename="{archivo.name}"\r\n'
               "Content-Type: image/jpeg\r\n\r\n").encode() + archivo.read_bytes() + f"\r\n--{raya}--\r\n".encode()
     return pedir("media?_fields=id,source_url", cab, cuerpo, **{"Content-Type": f"multipart/form-data; boundary={raya}"})["source_url"]
