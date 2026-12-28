@@ -3405,5 +3405,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-muse-recetas-2026-12-29",
+    "desde": "2026-12-29 20:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-muse-recetas-2026-12-29.mp4",
+    "facebook": "El papel de horno suelto sube hasta la resistencia y se quema.\n\nRecórtalo a la medida y ponle la comida encima. El gato lo aprueba.\n\n🌐 Recetas con tiempo y temperatura: https://recetasdeairfryer.com/que-recipientes-se-pueden-meter-en-la-freidora-de-aire/?utm_source=facebook&utm_medium=reel&utm_campaign=video-muse-recetas-2026-12-29\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien llena la cocina de humo.\n\nAnimación 3D y voces creadas con IA.\n#gato #trucosdecocina #airfryer #humor",
+    "instagram": "El papel de horno suelto sube hasta la resistencia y se quema.\n\nRecórtalo a la medida y ponle la comida encima. El gato lo aprueba.\n\n🌐 Recetas con tiempo y temperatura: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien llena la cocina de humo.\n\nAnimación 3D y voces creadas con IA.\n#gato #trucosdecocina #airfryer #humor",
+    "tiktok": "El papel de horno suelto sube hasta la resistencia y se quema.\n\nRecórtalo a la medida y ponle la comida encima. El gato lo aprueba.\n\n🌐 Recetas con tiempo y temperatura: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien llena la cocina de humo.\n\nAnimación 3D y voces creadas con IA.\n#gato #trucosdecocina #airfryer #humor",
+    "telegram": {
+      "texto": "El papel de horno suelto sube hasta la resistencia y se quema.\n\nRecórtalo a la medida y ponle la comida encima. El gato lo aprueba.\n\nMándaselo a quien llena la cocina de humo.\n\nAnimación 3D y voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=El%20papel%20de%20horno%20suelto%20sube%20hasta%20la%20resistencia%20y%20se%20quema."
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/que-recipientes-se-pueden-meter-en-la-freidora-de-aire/?utm_source=telegram&utm_medium=reel&utm_campaign=video-muse-recetas-2026-12-29"
+        ]
+      ]
+    }
   }
 ]
