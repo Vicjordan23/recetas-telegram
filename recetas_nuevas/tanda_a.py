@@ -52,8 +52,8 @@ TANDA_A = [
  "intro": "Los <strong>churros congelados en freidora de aire</strong> no saben igual que los de churrería, y es mejor decirlo: quedan más secos y con menos sabor a frito. A cambio, tienes desayuno en un cuarto de hora y la cocina no huele. El aceite en espray aquí no es opcional. Si quieres la masa casera, mira los [churros-en-freidora-de-aire|churros en freidora de aire].",
  "dato": ["200 °C para precalentar y 180 °C para cocinar", "10-12 min, con una vuelta", "Aceite por todos los lados antes de entrar"],
  "ing": ["<strong>300 g</strong> de churros congelados", "Aceite de oliva suave o de girasol en espray", "<strong>3 cucharadas</strong> de azúcar", "Chocolate a la taza para servir"],
- "pasos": [("Engrasa bien", "Pon los churros congelados en una bandeja y pulverízalos por arriba y por abajo. Sin aceite salen blanquecinos y con la superficie áspera.", "Churros congelados pulverizados con aceite", "Pale frozen loop shaped Spanish churros with ridges on a metal tray, a hand spraying oil over them."),
-  ("Cocina a 180 °C", "Con la cesta ya caliente, colócalos en una capa y baja a 180 °C. A los 6 minutos dales la vuelta.", "Churros dorándose en la cesta", "Golden ridged loop shaped churros in a single layer inside {F}, seen from above."),
+ "pasos": [("Engrasa bien", "Pon los churros congelados en una bandeja y pulverízalos por arriba y por abajo. Sin aceite salen blanquecinos y con la superficie áspera.", "Churros congelados pulverizados con aceite", "Pale unbaked ridged churros, short and thick, light frost, on a metal tray."),
+  ("Cocina a 180 °C", "Con la cesta ya caliente, colócalos en una capa y baja a 180 °C. A los 6 minutos dales la vuelta.", "Churros dorándose en la cesta", "Golden ridged churros, short and thick, side by side inside {F}, seen from above."),
   ("Azúcar en caliente", "A los 10 minutos pruébalos: tienen que crujir por fuera. Pásalos por el azúcar nada más salir, que es cuando se pega.", "Churros con azúcar y chocolate caliente", "Golden ridged churros coated with sugar on a plate next to a white cup of thick hot chocolate.")],
  "error": "Ponerles el azúcar antes de meterlos. Se quema, amarga y deja la cesta pegajosa.",
  "fallos": [("Blancos y secos", "Poco aceite. Pulveriza otra vez a mitad."), ("Duros como un palo", "Tiempo de más. Resta 2 minutos: al enfriarse endurecen un poco."), ("Crudos en el centro", "Son gruesos o estaban montados. Una sola capa y 2 minutos más.")],
@@ -62,7 +62,7 @@ TANDA_A = [
  "conservar": "No aguantan: hazlos por tandas y cómelos en el momento. Si sobran, 2 minutos a 180 °C los reviven a medias.",
  "acompanar": "Con chocolate a la taza o café con leche. Si buscas otro dulce rápido, prueba las [palmeritas-en-freidora-de-aire|palmeritas].",
  "faq": [("¿Hay que descongelarlos?", "No. Directos del congelador mantienen mejor la forma."), ("¿Se pueden hacer sin aceite?", "Se hacen, pero quedan pálidos y secos. Con un par de pulverizaciones cambian mucho."), ("¿Valen los churros rellenos?", "Sí, a 170 °C y vigilando: el relleno sale si se pasan.")],
- "foto": "Golden ridged loop shaped Spanish churros dusted with sugar on a wooden board, a white cup of thick hot chocolate beside, breakfast table."},
+ "foto": "Golden ridged churros, short and thick, coated with sugar, piled on a wooden board, a white cup of thick hot chocolate beside, breakfast table."},
 
 {"slug": "lasana-congelada-en-freidora-de-aire", "cat": 222, "cocina": "Italiana",
  "titulo": "Lasaña congelada en freidora de aire", "sub": "Caliente en el centro y gratinada por arriba, sin encender el horno",
@@ -83,7 +83,7 @@ TANDA_A = [
  "conservar": "Lo que sobre, a la nevera antes de 2 horas y comido en 2 o 3 días. Recalienta tapado, 8 minutos a 170 °C.",
  "acompanar": "Con una ensalada verde o [pan-de-ajo-casero-en-freidora-de-aire|pan de ajo], que se hace mientras la lasaña reposa.",
  "faq": [("¿Puedo usar la bandeja de aluminio en la que viene?", "Sí, si cabe holgada y deja pasar aire por los lados."), ("¿Hay que descongelarla antes?", "No hace falta. Descongelada en la nevera se calienta más igual y en la mitad de tiempo."), ("¿Y una lasaña familiar?", "Mejor en el horno. En la cesta tapa todo el paso del aire y tarda más de una hora en calentarse.")],
- "foto": "An individual lasagna with bubbling golden melted cheese in a small white baking dish, layers of pasta and meat sauce visible where a portion was cut, basil leaf."},
+ "foto": "A square slice of meat lasagna on a white plate, flat stacked layers of pasta sheets, ragu and bechamel visible from the side, browned melted cheese on top, basil leaf."},
 
 {"slug": "pan-congelado-en-freidora-de-aire", "cat": 226, "cocina": "Española",
  "titulo": "Pan congelado en freidora de aire", "sub": "Rebanadas, barra o pan precocido: cada uno con su tiempo",
@@ -272,5 +272,5 @@ TANDA_A = [
  "conservar": "En la nevera, 2 días. Recalienta 4-5 minutos a 170 °C.",
  "acompanar": "Con [patatas-fritas-en-freidora-de-aire-crujientes-y-perfectas-sin-aceite|patatas fritas] o [maiz-en-freidora-de-aire|maíz]. Si es una fiesta, suma unos [perritos-calientes-en-freidora-de-aire|perritos calientes].",
  "faq": [("¿El palo se quema?", "Se puede tostar un poco, pero a 180 °C y 12 minutos no arde. No debe tocar la resistencia."), ("¿Se pueden hacer con masa casera líquida?", "Directamente en la cesta, no. Hay que freírlos en aceite antes, y ya pierde el sentido."), ("¿Dónde se compran?", "En tiendas de productos americanos y en la sección de congelados de algunos supermercados.")],
- "foto": "Golden brown corn dogs on wooden sticks on a paper lined tray, zigzag of yellow mustard and ketchup, fries beside, party table."},
+ "foto": "Four smooth golden brown corn dogs, each one a single long sausage covered in batter on one wooden stick, on a paper lined tray, small bowls of mustard and ketchup, fries beside."},
 ]
