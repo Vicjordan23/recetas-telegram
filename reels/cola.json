@@ -3384,5 +3384,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-muse-recetas-2026-12-28",
+    "desde": "2026-12-28 14:30",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-muse-recetas-2026-12-28.mp4",
+    "facebook": "Hay quien ve series. Yo veo cómo se doran las croquetas.\n\nEl final no me lo esperaba. El gato, sí.\n\n🌐 Recetas con tiempo y temperatura: https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=video-muse-recetas-2026-12-28\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien no deja de abrir la cesta.\n\nAnimación 3D y voces creadas con IA.\n#gato #croquetas #airfryer #humor",
+    "instagram": "Hay quien ve series. Yo veo cómo se doran las croquetas.\n\nEl final no me lo esperaba. El gato, sí.\n\n🌐 Recetas con tiempo y temperatura: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien no deja de abrir la cesta.\n\nAnimación 3D y voces creadas con IA.\n#gato #croquetas #airfryer #humor",
+    "tiktok": "Hay quien ve series. Yo veo cómo se doran las croquetas.\n\nEl final no me lo esperaba. El gato, sí.\n\n🌐 Recetas con tiempo y temperatura: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien no deja de abrir la cesta.\n\nAnimación 3D y voces creadas con IA.\n#gato #croquetas #airfryer #humor",
+    "telegram": {
+      "texto": "Hay quien ve series. Yo veo cómo se doran las croquetas.\n\nEl final no me lo esperaba. El gato, sí.\n\nMándaselo a quien no deja de abrir la cesta.\n\nAnimación 3D y voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=Hay%20quien%20ve%20series.%20Yo%20veo%20c%C3%B3mo%20se%20doran%20las%20croquetas."
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=video-muse-recetas-2026-12-28"
+        ]
+      ]
+    }
   }
 ]
