@@ -3503,5 +3503,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-muse-recetas-2026-12-30",
+    "desde": "2026-12-30 20:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-muse-recetas-2026-12-30.mp4",
+    "facebook": "¿Se te pegan las patatas a la cesta de la freidora de aire?\n\nSécalas bien, ponles un poco de aceite, no llenes la cesta y agítala a mitad de tiempo.\n\n🌐 Recetas con tiempo y temperatura: https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=reel&utm_campaign=video-muse-recetas-2026-12-30\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien saca las patatas en bloque.\n\nAnimación 3D y voces creadas con IA.\n#gato #patatas #airfryer #humor",
+    "instagram": "¿Se te pegan las patatas a la cesta de la freidora de aire?\n\nSécalas bien, ponles un poco de aceite, no llenes la cesta y agítala a mitad de tiempo.\n\n🌐 Recetas con tiempo y temperatura: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien saca las patatas en bloque.\n\nAnimación 3D y voces creadas con IA.\n#gato #patatas #airfryer #humor",
+    "tiktok": "¿Se te pegan las patatas a la cesta de la freidora de aire?\n\nSécalas bien, ponles un poco de aceite, no llenes la cesta y agítala a mitad de tiempo.\n\n🌐 Recetas con tiempo y temperatura: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien saca las patatas en bloque.\n\nAnimación 3D y voces creadas con IA.\n#gato #patatas #airfryer #humor",
+    "telegram": {
+      "texto": "¿Se te pegan las patatas a la cesta de la freidora de aire?\n\nSécalas bien, ponles un poco de aceite, no llenes la cesta y agítala a mitad de tiempo.\n\nMándaselo a quien saca las patatas en bloque.\n\nAnimación 3D y voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=%C2%BFSe%20te%20pegan%20las%20patatas%20a%20la%20cesta%20de%20la%20freidora%20de%20aire%3F"
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=reel&utm_campaign=video-muse-recetas-2026-12-30"
+        ]
+      ]
+    }
   }
 ]
