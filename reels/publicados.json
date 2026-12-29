@@ -2278,8 +2278,9 @@
       "comentario": "ok"
     },
     "telegram": {
-      "estado": "revisar",
-      "fecha": "2026-12-29 11:04 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-29 11:04 UTC",
+      "id": "1471"
     }
   }
 }
