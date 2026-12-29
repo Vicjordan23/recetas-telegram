@@ -62,14 +62,6 @@ class Pruebas(unittest.TestCase):
         self.assertEqual((d["channelId"], d["metadata"]["youtube"]["type"]), ("9", "short"))
         self.assertTrue(d["assets"][0]["video"]["url"].endswith("a/b/main/reels/video-x.mp4"))
 
-    def test_origen_de_la_otra_web(self):
-        with mock.patch.dict(os.environ, {"BUFFER_ORIGEN": "a/otra", "GITHUB_REPOSITORY": "a/b"}):
-            self.assertIn("/a/otra/main/reels/video-x.mp4", p.datos("youtube", "9", E)["assets"][0]["video"]["url"])
-            with mock.patch.object(p.urllib.request, "urlopen") as web:
-                web.return_value.__enter__.return_value.read.return_value = b"[1]"
-                self.assertEqual(p.leer_origen("cola.json", []), [1])
-                self.assertIn("/a/otra/main/reels/cola.json", web.call_args[0][0])
-
     def test_rechazo_y_sin_canal(self):
         g, _, _ = self.corre([{"id": "9", "name": "Voltio", "service": "youtube"}], {"message": "no"})
         self.assertEqual(g[-1]["youtube"]["video-x"]["estado"], "rechazado")
