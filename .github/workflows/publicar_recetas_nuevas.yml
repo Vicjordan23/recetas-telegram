@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       ejecuciones:
-        description: "Números de las ejecuciones de fotos, separados por espacios. También «-foto» (dejarla fuera) y «foto=otra» (copiar otra) y «foto@ejecución-máquina» (elegir una de varias)"
+        description: "Números de las ejecuciones de fotos, separados por espacios. También «-foto» (dejarla fuera) y «foto=otra» (copiar otra) y «foto@ejecución-máquina» (elegir una de varias). «muse» usa las de fotos_nuevas/ de la rama"
         default: ""
       portadas:
         description: "En vez de publicar: «hacer» pone portadas de 1280 px en las recetas que la tienen pequeña; «restaurar» vuelve a las de antes"
@@ -47,6 +47,7 @@ jobs:
           EJECUCIONES="${EJECUCIONES:-$(cat recetas_nuevas/publicar_ya.txt)}"
           mkdir -p fotos
           for id in $EJECUCIONES; do
+            if [ "$id" = muse ]; then cp fotos_nuevas/*.jpg fotos/; continue; fi  # hechas fuera: solo en la rama desde la que se lanza, nunca en main
             case "$id" in -[a-z]*) rm -f "fotos/${id#-}.jpg"; continue;; esac
             case "$id" in [a-z]*@[0-9]*-[0-9]*) v="${id#*@}"; cp "bajada-${v%-*}/fotos-${v#*-}/${id%%@*}.jpg" fotos/; continue;; esac
             case "$id" in [a-z]*=[a-z]*) cp "fotos/${id#*=}.jpg" "fotos/${id%%=*}.jpg"; continue;; esac
