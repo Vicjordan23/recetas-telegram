@@ -35,8 +35,20 @@ def comprobar(slug, ficha, contenido):
     return errores
 
 
+def ya_estan(slugs, cabeceras):
+    """Los slugs que ya tienen entrada. De 50 en 50: con una consulta por artículo WordPress.com cortaba la conexión."""
+    estados = "publish" if PRUEBA else "publish,draft,pending,private,future,trash"
+    hay = set()
+    for i in range(0, len(slugs), 50):
+        hay |= {p["slug"] for p in json_de(f"{WEB}/wp-json/wp/v2/posts?slug={','.join(slugs[i:i + 50])}"
+                                           f"&status={estados}&per_page=100&_fields=slug", cabeceras=cabeceras)}
+    return hay
+
+
 def main():
     fallos = 0
+    cabeceras = {} if PRUEBA else auth()
+    puestos = ya_estan(sorted(a.stem for a in CARPETA.glob("*.json")), cabeceras)
     for archivo in sorted(CARPETA.glob("*.json")):
         slug, ficha = archivo.stem, json.loads(archivo.read_text(encoding="utf-8"))
         contenido = archivo.with_suffix(".html").read_text(encoding="utf-8")
@@ -47,9 +59,7 @@ def main():
             continue
         if ficha["publicar"] > HOY:
             continue
-        cabeceras = {} if PRUEBA else auth()
-        estados = "publish" if PRUEBA else "publish,draft,pending,private,future,trash"
-        if json_de(f"{WEB}/wp-json/wp/v2/posts?slug={slug}&status={estados}&_fields=id", cabeceras=cabeceras):
+        if slug in puestos:
             continue
         if PRUEBA:
             print(f"Se publicaría: {slug}")
