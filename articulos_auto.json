@@ -83,6 +83,18 @@
    "id": 16916,
    "url": "https://recetasdeairfryer.com/cosori-freidora-aire-5-7l-review/",
    "estado": "publish"
+  },
+  "B0BQ1VZ1WP|B0HHMZJ3D2": {
+   "fecha": "2026-12-29",
+   "id": 18812,
+   "url": "https://recetasdeairfryer.com/cecofry-crunch-6500-o-neon-5000-cual-elegir/",
+   "estado": "publish"
+  },
+  "B0H9XY2X5L": {
+   "fecha": "2026-12-29",
+   "id": 18813,
+   "url": "https://recetasdeairfryer.com/moulinex-easy-fry-surface-review/",
+   "estado": "publish"
   }
  },
  "descartadas": {
@@ -349,6 +361,14 @@
   "B0DTTTWYQT|B0FXFWQ78D": {
    "fecha": "2026-12-28",
    "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0CLXVD69T|B0D31YC68D|B0DJBPL5C8|B0GT69QK86": {
+   "fecha": "2026-12-29",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B09ZYLM43B|B0D92F557Q|B0DKKL9152|B0DTTTWYQT": {
+   "fecha": "2026-12-29",
+   "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
   }
  },
  "revisados": {
@@ -1926,7 +1946,8 @@
    "review": true,
    "posts": [
     13928,
-    16345
+    16345,
+    18812
    ]
   },
   "B0G64B2NNT": {
@@ -2301,7 +2322,8 @@
    "posts": [
     9659,
     8951,
-    8571
+    8571,
+    18812
    ]
   },
   "B0BPYX2TGJ": {
@@ -2844,6 +2866,60 @@
    "review": false,
    "posts": [
     16900
+   ]
+  },
+  "B0H8NCTZRR": {
+   "fecha": "2026-12-29",
+   "review": true,
+   "posts": [
+    17166
+   ]
+  },
+  "B0HW8YL81X": {
+   "fecha": "2026-12-29",
+   "review": false,
+   "posts": [
+    17164
+   ]
+  },
+  "B0GWZH4QMG": {
+   "fecha": "2026-12-29",
+   "review": true,
+   "posts": [
+    17162,
+    17154
+   ]
+  },
+  "B0HVQ5RWJ7": {
+   "fecha": "2026-12-29",
+   "review": true,
+   "posts": [
+    17164,
+    17163
+   ]
+  },
+  "B0CRLF32GY": {
+   "fecha": "2026-12-29",
+   "review": true,
+   "posts": [
+    17149,
+    17142
+   ]
+  },
+  "B0H9XY2X5L": {
+   "fecha": "2026-12-29",
+   "review": true,
+   "posts": [
+    17158,
+    18813
+   ]
+  },
+  "B08DP35DVQ": {
+   "fecha": "2026-12-29",
+   "review": true,
+   "posts": [
+    17161,
+    17156
    ]
   }
  }
