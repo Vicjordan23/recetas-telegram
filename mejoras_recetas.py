@@ -11,6 +11,7 @@
   20-24 cm) que sí se vende. Si la entrada habla del papel viejo, el JSON trae sus textos nuevos; si va vacía, solo se
   cambia el enlace.
 - clics: cambia los textos de mejoras/clics.json (tablas, botones y enlaces de las entradas más vistas, 23/12/2026).
+- reforzar: textos de mejoras/reforzar.json (guías que Google enseña mucho y reciben pocos clics, 29/12/2026).
 - guias: mete en las guías de compra los apartados y preguntas de mejoras/guias/<slug>.json (los preparan los agentes de
   Muse, 26/12/2026). Cada bloque va al final del apartado cuyo <h2> dice «despues_de»; «reemplazos» corrige textos que lo
   nuevo deja mal.
@@ -19,7 +20,7 @@ Antes de tocar una entrada guarda su contenido en respaldo/<id>.json (el workflo
 hace nada: lo ya cambiado se salta. --restaurar deja las entradas de respaldo/ como estaban, salvo las que se hayan
 editado después.
 
-Uso: python3 mejoras_recetas.py opiniones|juntar|accesorios|papel|clics|guias|--restaurar [--prueba] [--maximo N] [--solo slug,slug]
+Uso: python3 mejoras_recetas.py opiniones|juntar|accesorios|papel|clics|reforzar|guias|--restaurar [--prueba] [--maximo N] [--solo slug,slug]
   --prueba lee la web pública y no necesita claves.
 """
 import argparse
@@ -115,6 +116,27 @@ def poner_papel(textos, html):
         html = html.replace(viejo, nuevo)
     if f"/dp/{PAPEL_VIEJO}" in html:
         raise ValueError("queda algún enlace al papel viejo")
+    return html
+
+
+def reforzar(textos, html):
+    """Como «clics», pero sin fijarse en los saltos de línea entre etiquetas; un texto nuevo vacío borra el viejo."""
+    def patron(t):
+        return re.compile(r"\s*".join(map(re.escape, re.split(r"(?<=>)(?=<)", t))))
+    if all(patron(n).search(html) if n else not patron(v).search(html) for v, n in textos):
+        return None
+    mal = []
+    for viejo, _ in textos:
+        veces = len(patron(viejo).findall(html))
+        if veces != 1:  # se enseña lo guardado en WordPress, que no siempre es igual que lo que sirve la web
+            texto = max(re.split(r"<[^>]+>", viejo), key=len)[:30]
+            i = html.find(texto)
+            mal.append(f"{veces} veces: {viejo[:90]!r}\n  guardado: {html[max(0, i - 150):i + 900]!r}" if i >= 0
+                       else f"{veces} veces y sin rastro: {viejo[:200]!r}")
+    if mal:
+        raise ValueError(f"{len(mal)} textos no encajan\n" + "\n".join(mal))
+    for viejo, nuevo in textos:
+        html = patron(viejo).sub(lambda _: nuevo, html)
     return html
 
 
@@ -225,9 +247,9 @@ def revisar(antes, despues, modo):
     for a in re.findall(r"<a [^>]*amazon\.es[^>]*>", despues):
         if a not in viejas and (not re.search(rf"tag=({TAG}|freidorasguia-21)\b", a) or "sponsored" not in a):
             return f"enlace de Amazon sin etiqueta: {a[:120]}"
-    # solo «opiniones» y «guias» pueden cambiar textos que también están en los datos estructurados
+    # solo «opiniones», «guias» y «reforzar» pueden cambiar textos que también están en los datos estructurados
     guiones = [re.findall(r"<script.*?</script>", x, re.S) for x in (antes, despues)]
-    if modo == "guias" and len(guiones[0]) == len(guiones[1]):  # los datos para Google cambian, pero siguen siendo JSON
+    if modo in ("guias", "reforzar") and len(guiones[0]) == len(guiones[1]):  # los datos para Google cambian, pero siguen siendo JSON
         for viejo, nuevo in zip(*guiones):
             if viejo != nuevo:
                 if "ld+json" not in nuevo[:80]:
@@ -238,7 +260,7 @@ def revisar(antes, despues, modo):
                     return "los datos para Google quedan rotos"
     elif modo != "opiniones" and guiones[0] != guiones[1]:
         return "cambian los scripts"
-    if len(despues) < len(antes) * (0.95 if modo == "clics" else 0.98):  # «clics» junta enlaces sueltos en una lista
+    if len(despues) < len(antes) * (0.95 if modo in ("clics", "reforzar") else 0.98):  # «clics» junta enlaces sueltos en una lista
         return "el contenido se queda más corto"
     return ""
 
@@ -285,7 +307,7 @@ def restaurar(cab, prueba):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("modo", nargs="?", choices=["opiniones", "juntar", "accesorios", "papel", "clics", "guias"])
+    ap.add_argument("modo", nargs="?", choices=["opiniones", "juntar", "accesorios", "papel", "clics", "reforzar", "guias"])
     ap.add_argument("--restaurar", action="store_true")
     ap.add_argument("--prueba", action="store_true")
     ap.add_argument("--maximo", type=int, default=0)
@@ -317,7 +339,8 @@ def main():
                        "accesorios": lambda: poner_accesorios(plan[slug], antes),
                        "guias": lambda: poner_guia(slug, antes),
                        "papel": lambda: poner_papel(plan[slug], antes),
-                       "clics": lambda: poner_papel(plan[slug], antes)}[o.modo]()
+                       "clics": lambda: poner_papel(plan[slug], antes),
+                       "reforzar": lambda: reforzar(plan[slug], antes)}[o.modo]()
             if despues is None or despues == antes:
                 iguales += 1
                 continue
