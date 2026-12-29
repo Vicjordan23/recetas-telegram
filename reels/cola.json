@@ -3524,5 +3524,82 @@
         ]
       ]
     }
+  },
+  {
+    "id": "extra-2026-12-29-1-ESPACIO",
+    "desde": "2026-12-29 19:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2026-12-29-1-ESPACIO.mp4",
+    "facebook": "🚀 ¿Lo hueles?\nDel espacio a la Puerta del Sol en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=social&utm_campaign=espacio-sol\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "instagram": "🚀 ¿Lo hueles?\nDel espacio a la Puerta del Sol en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "tiktok": "🚀 ¿Lo hueles?\nDel espacio a la Puerta del Sol en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "telegram": {
+      "texto": "🚀 ¿Lo hueles?\nDel espacio a la Puerta del Sol en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.",
+      "botones": [
+        [
+          "🌐 Entrar en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=social&utm_campaign=espacio-sol"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "extra-2026-12-29-2-B0HHN6GWLV",
+    "desde": "2026-12-29 20:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2026-12-29-2-B0HHN6GWLV.mp4",
+    "facebook": "🔥 Cecotec Freidora de Aire con Cesta\n\n💶 PRECIO: 79,00 € (el 29/12)\n\n¿Cansado de abrir la freidora para ver si está hecha? Cecotec Freidora de Aire con Cesta, un 38 % menos hoy.\n\n🌐 Ficha y recetas: https://recetasdeairfryer.com/producto/b0hhn6gwlv/?utm_source=facebook&utm_medium=social&utm_campaign=video-cecotec-freidora-de-aire-con-cesta\n🛒 Comprar: https://www.amazon.es/dp/B0HHN6GWLV?tag=freidorasfacebook-21\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "instagram": "🔥 Cecotec Freidora de Aire con Cesta\n\n💶 PRECIO: 79,00 € (el 29/12)\n\n¿Cansado de abrir la freidora para ver si está hecha? Cecotec Freidora de Aire con Cesta, un 38 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "tiktok": "🔥 Cecotec Freidora de Aire con Cesta\n\n💶 PRECIO: 79,00 € (el 29/12)\n\n¿Cansado de abrir la freidora para ver si está hecha? Cecotec Freidora de Aire con Cesta, un 38 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "telegram": {
+      "texto": "🔥 Cecotec Freidora de Aire con Cesta\n\n💶 PRECIO: 79,00 € (el 29/12)\n\n¿Cansado de abrir la freidora para ver si está hecha? Cecotec Freidora de Aire con Cesta, un 38 % menos hoy.\n\nEnlace de afiliado de Amazon. Voz creada con IA.",
+      "botones": [
+        [
+          "🛒 Comprar en Amazon",
+          "https://www.amazon.es/dp/B0HHN6GWLV?tag=freidorastelegram-21"
+        ],
+        [
+          "🔥 Más en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/producto/b0hhn6gwlv/?utm_source=telegram&utm_medium=social&utm_campaign=video-cecotec-freidora-de-aire-con-cesta"
+        ],
+        [
+          "📘 Síguenos en Facebook",
+          "https://www.facebook.com/1144067245466140"
+        ]
+      ]
+    },
+    "gancho": {
+      "formula": "pregunta",
+      "hablado": "¿Cansado de abrir la freidora para ver si está hecha?",
+      "pantalla": "¿ABRES LA FREIDORA PARA MIRAR?"
+    }
+  },
+  {
+    "id": "extra-2026-12-29-3-B0H9XY2X5L",
+    "desde": "2026-12-29 21:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2026-12-29-3-B0H9XY2X5L.mp4",
+    "facebook": "🔥 Moulinex Freidora de Aire Easy Fry XL\n\n💶 PRECIO: 79,99 € (el 29/12)\n\nSi tienes que dar la vuelta a la comida, mira esto. Moulinex Freidora de Aire Easy Fry XL, un 33 % menos hoy.\n\n🌐 Ficha y recetas: https://recetasdeairfryer.com/producto/b0h9xy2x5l/?utm_source=facebook&utm_medium=social&utm_campaign=video-moulinex-freidora-de-aire-easy-fry-xl\n🛒 Comprar: https://www.amazon.es/dp/B0H9XY2X5L?tag=freidorasfacebook-21\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "instagram": "🔥 Moulinex Freidora de Aire Easy Fry XL\n\n💶 PRECIO: 79,99 € (el 29/12)\n\nSi tienes que dar la vuelta a la comida, mira esto. Moulinex Freidora de Aire Easy Fry XL, un 33 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "tiktok": "🔥 Moulinex Freidora de Aire Easy Fry XL\n\n💶 PRECIO: 79,99 € (el 29/12)\n\nSi tienes que dar la vuelta a la comida, mira esto. Moulinex Freidora de Aire Easy Fry XL, un 33 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "telegram": {
+      "texto": "🔥 Moulinex Freidora de Aire Easy Fry XL\n\n💶 PRECIO: 79,99 € (el 29/12)\n\nSi tienes que dar la vuelta a la comida, mira esto. Moulinex Freidora de Aire Easy Fry XL, un 33 % menos hoy.\n\nEnlace de afiliado de Amazon. Voz creada con IA.",
+      "botones": [
+        [
+          "🛒 Comprar en Amazon",
+          "https://www.amazon.es/dp/B0H9XY2X5L?tag=freidorastelegram-21"
+        ],
+        [
+          "🔥 Más en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/producto/b0h9xy2x5l/?utm_source=telegram&utm_medium=social&utm_campaign=video-moulinex-freidora-de-aire-easy-fry-xl"
+        ],
+        [
+          "📘 Síguenos en Facebook",
+          "https://www.facebook.com/1144067245466140"
+        ]
+      ]
+    },
+    "gancho": {
+      "formula": "si te pasa",
+      "hablado": "Si tienes que dar la vuelta a la comida, mira esto.",
+      "pantalla": "EVITA GIRAR LA COMIDA"
+    }
   }
 ]
