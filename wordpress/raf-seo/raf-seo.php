@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF SEO (páginas parecidas y textos para Google)
  * Description: 1) Al final de cada receta, guía y análisis enlaza seis páginas parecidas, para que ninguna se quede sin enlaces. 2) Corrige el título y la descripción para Google de páginas que no recibían visitas. 3) Pone título e introducción a los listados de categoría. No modifica nada guardado: al desactivarlo la web queda como antes.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
