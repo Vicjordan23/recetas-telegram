@@ -125,10 +125,17 @@ def reforzar(textos, html):
         return re.compile(r"\s*".join(map(re.escape, re.split(r"(?<=>)(?=<)", t))))
     if all(patron(n).search(html) if n else not patron(v).search(html) for v, n in textos):
         return None
-    for viejo, nuevo in textos:
+    mal = []
+    for viejo, _ in textos:
         veces = len(patron(viejo).findall(html))
-        if veces != 1:
-            raise ValueError(f"«{viejo[:50]}» aparece {veces} veces")
+        if veces != 1:  # se enseña lo guardado en WordPress, que no siempre es igual que lo que sirve la web
+            texto = max(re.split(r"<[^>]+>", viejo), key=len)[:30]
+            i = html.find(texto)
+            mal.append(f"{veces} veces: {viejo[:90]!r}\n  guardado: {html[max(0, i - 150):i + 900]!r}" if i >= 0
+                       else f"{veces} veces y sin rastro: {viejo[:200]!r}")
+    if mal:
+        raise ValueError(f"{len(mal)} textos no encajan\n" + "\n".join(mal))
+    for viejo, nuevo in textos:
         html = patron(viejo).sub(lambda _: nuevo, html)
     return html
 
