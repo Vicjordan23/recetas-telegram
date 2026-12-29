@@ -422,5 +422,8 @@
   "video-igual-recetas": {
     "estado": "enviado",
     "id": "6b3393b7e37a0bfc402d4cec"
+  },
+  "video-tapa-recetas": {
+    "estado": "revisar"
   }
 }
