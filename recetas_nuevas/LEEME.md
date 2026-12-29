@@ -139,3 +139,27 @@ Manitas de cerdo, descartada el 26/12/2026: la IA de fotos no sabe dibujarlas. E
 | Scones | smeg, arlafoods |
 | Arancini | instantpot, williams-sonoma.com, womensweeklyfood.com.au |
 | Empanadas argentinas | kiwilimon.com, c5n.com, infobae.com |
+
+## Tandas E-G (29/12/2026): 40 recetas
+
+Temas sacados del autocompletado de Google España. Tiempos contrastados en estas fuentes; cuando pone «adaptación»,
+la fuente es de horno o sartén y la receta lo tiene en cuenta en el tiempo.
+
+| Receta | Fuentes |
+| --- | --- |
+| Congelados: albóndigas, tequeños, aros, rollitos | insanelygoodrecipes, tastingtable, hy-vee; c5n, directoalpaladar; lovefromtheoven, recipesfromapantry, recipethis; gadnic, liveeatlearn, bakeitwithlove |
+| Bacalao congelado, lenguado, rabas | omahasteaks, airfryingfoodie, summeryule; thebigmansworld, forktospoon, cycookery; dinnersdonequick, thesaltedpepper, canal26 |
+| Bacalao con tomate, merluza con patatas | adaptación de upo.es y directoalpaladar; ondavasca, noticiasdenavarra, vitonica |
+| Salmón con verduras, salmón con miel y mostaza, croquetas de atún | revistaclub.eroski.es, trendencias; realfood.tesco, recipeteacher; c5n, grupoanimal, directoalpaladar |
+| Cinta de lomo, cabeza de lomo, costillas adobadas | supergoldenbakes, cookthestory, upo.es; adaptación de directoalpaladar; prensamercosur, elvolcan.cl |
+| Pollo con verduras, al curry, a la mostaza, palomitas | thewholecook, fooddolls; hauteandhealthyliving, hamiltonbeach; easychickenrecipes, lianaskitchen; tasty.co, julieseatsandtreats |
+| Albóndigas en salsa, parrillada, pimientos verdes | deia.eus, directoalpaladar, zwilling; tinandthyme.uk, surlatable, okstate; directoalpaladar, deia.eus |
+| Alcachofas y espárragos con jamón | directoalpaladar, prensamercosur, spain.info; thechunkychef, evolvingtable |
+| Coliflor gratinada, patatas gratinadas, tomates secos | jcookingodyssey, forktospoon, breville; biteswithbri, windingcreekranch; farmersgirlkitchen, thecookful |
+| Queso brie, bolitas de queso | tastingtable, foodnetwork, forktospoon; jumbo.cl |
+| Tortilla francesa, tarta de yogur, bizcochos de naranja y avena | directoalpaladar; elintransigente, trendencias; adaptación de directoalpaladar y moncloa |
+| Tarta de chocolate, galletas de mantequilla | newidea, ah.nl; lianaskitchen, sharkninja, tasteofhome |
+| Pan de avena, integral, sin levadura, tostado | adaptación de vitonica; thefreshloaf, foodnetwork, supergoldenbakes; thebigmansworld, cuisinart; wellandgood, thedailymeal |
+| Frutos secos | donporque, breville |
+
+Descartada: salmonetes (ninguna fuente con tiempos en freidora de aire).
