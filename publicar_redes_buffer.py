@@ -7,19 +7,32 @@ la red conectada, no hace nada y vuelve a mirar al día siguiente: empieza sola 
 Archivo idéntico en chollovoltio, chollobrico y recetas-telegram: un cambio va en los tres.
 
 Variables: BUFFER_API_KEY, BUFFER_MARCA (trozo del nombre de la cuenta: nunca se publica en otra),
+BUFFER_ORIGEN (opcional, «dueño/repo»: publica los reels de OTRA web; el 29/12/2026 vic conectó el YouTube de Chollobrico
+en la cuenta de Buffer de Voltio y el de Voltio en la de Chollobrico, así que cada repo sube el del otro),
 BUFFER_REDES («youtube threads»), THREADS_TEMA, GITHUB_REPOSITORY, GUARDAR_GIT=1.
 Uso: python3 publicar_redes_buffer.py [--prueba]   (--prueba enseña lo que tocaría, sin enviar ni consultar Buffer)
 """
+import json
 import os
 import re
 import subprocess
 import sys
+import urllib.request
 
 from publicar_reels import AQUI, Fallo, ahora_madrid, escribir, leer
 from publicar_tiktok import MUTACION, pedir
 
 ESTADO = AQUI / "reels" / "redes_buffer.json"
 INTENTOS = 3
+
+
+def leer_origen(nombre, defecto):
+    """reels/<nombre> de este repositorio o, con BUFFER_ORIGEN, del de la otra web (es público)."""
+    origen = os.environ.get("BUFFER_ORIGEN")
+    if not origen:
+        return leer(AQUI / "reels" / nombre, defecto)
+    with urllib.request.urlopen(f"https://raw.githubusercontent.com/{origen}/main/reels/{nombre}", timeout=60) as r:
+        return json.loads(r.read().decode())
 
 
 def titulo(entrada):
@@ -69,7 +82,7 @@ def canales():
 
 def datos(red, canal, entrada):
     url = entrada["video"] if entrada["video"].startswith("http") else \
-        f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/main/{entrada['video']}"
+        f"https://raw.githubusercontent.com/{os.environ.get('BUFFER_ORIGEN') or os.environ['GITHUB_REPOSITORY']}/main/{entrada['video']}"
     if red == "youtube":
         extra = {"type": "short", "title": titulo(entrada), "categoryId": "24", "privacy": "public",
                  "madeForKids": False, "isAiGenerated": True}
@@ -111,7 +124,7 @@ def main(args):
     if args not in ([], ["--prueba"]):
         sys.exit(f"Opcion desconocida: {' '.join(args)}")
     estado, hoy = leer(ESTADO, {}), ahora_madrid().date().isoformat()
-    cola, publicados = leer(AQUI / "reels" / "cola.json", []), leer(AQUI / "reels" / "publicados.json", {})
+    cola, publicados = leer_origen("cola.json", []), leer_origen("publicados.json", {})
     lista, bien = None, True
     for red in os.environ.get("BUFFER_REDES", "youtube threads").split():
         entrada = toca(cola, publicados, estado.get(red, {}), hoy)
