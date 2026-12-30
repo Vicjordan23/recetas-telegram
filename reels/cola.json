@@ -3601,5 +3601,26 @@
       "hablado": "Si tienes que dar la vuelta a la comida, mira esto.",
       "pantalla": "EVITA GIRAR LA COMIDA"
     }
+  },
+  {
+    "id": "video-muse-recetas-2026-12-31",
+    "desde": "2026-12-31 20:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/video-muse-recetas-2026-12-31.mp4",
+    "facebook": "Ha sido la nevera. Lo ha visto todo 🍅\n\nCon la boca llena de tomate, pero ha sido la nevera.\n\n🌐 Recetas con tiempo y temperatura: https://recetasdeairfryer.com/como-recalentar-comida-en-freidora-de-aire/?utm_source=facebook&utm_medium=reel&utm_campaign=video-muse-recetas-2026-12-31\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\nMándaselo a quien te roba el táper.\n\nAnimación 3D y voces creadas con IA.\n#nilo #sobras #taper #airfryer #humor",
+    "instagram": "Ha sido la nevera. Lo ha visto todo 🍅\n\nCon la boca llena de tomate, pero ha sido la nevera.\n\n🌐 Recetas con tiempo y temperatura: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien te roba el táper.\n\nAnimación 3D y voces creadas con IA.\n#nilo #sobras #taper #airfryer #humor",
+    "tiktok": "Ha sido la nevera. Lo ha visto todo 🍅\n\nCon la boca llena de tomate, pero ha sido la nevera.\n\n🌐 Recetas con tiempo y temperatura: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: @recetasdeairfryer_es\n\nMándaselo a quien te roba el táper.\n\nAnimación 3D y voces creadas con IA.\n#nilo #sobras #taper #airfryer #humor",
+    "telegram": {
+      "texto": "Ha sido la nevera. Lo ha visto todo 🍅\n\nCon la boca llena de tomate, pero ha sido la nevera.\n\nMándaselo a quien te roba el táper.\n\nAnimación 3D y voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frecetasdeairfryer_es&text=Ha%20sido%20la%20nevera.%20Lo%20ha%20visto%20todo%20%F0%9F%8D%85"
+        ],
+        [
+          "🌐 Ver recetas",
+          "https://recetasdeairfryer.com/como-recalentar-comida-en-freidora-de-aire/?utm_source=telegram&utm_medium=reel&utm_campaign=video-muse-recetas-2026-12-31"
+        ]
+      ]
+    }
   }
 ]
