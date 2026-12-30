@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Etiqueta (una sola etiqueta de Amazon)
  * Description: Al servir cada página cambia las etiquetas antiguas de Amazon (portada, guías, opiniones, recetas y redes) por freidoras002-21. No modifica el contenido guardado: al desactivarlo, cada página vuelve a su etiqueta de antes.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -13,10 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 const RAFET_ETIQUETA = 'freidoras002-21';
 
-/** Solo toca el valor de tag= y AssociateTag= (también si el enlace va codificado); el resto de la página no cambia. */
+/** Solo toca el valor de tag= y AssociateTag= (también si el enlace va codificado) y la etiqueta que usa el modo cocina; el resto de la página no cambia. */
 function rafet_cambiar( $html ) {
 	$nuevo = preg_replace(
-		'/((?:tag|AssociateTag)(?:=|%3D|\\\\u003d))freidoras(?:portada|guia|resena|receta|telegram|facebook|instagram|tiktok|youtube|pinterest)-21\b/i',
+		'/((?:tag|AssociateTag)(?:=|%3D|\\\\u003d)|"etiqueta":")freidoras(?:portada|guia|resena|receta|telegram|facebook|instagram|tiktok|youtube|pinterest)-21\b/i',
 		'${1}' . RAFET_ETIQUETA,
 		$html
 	);
