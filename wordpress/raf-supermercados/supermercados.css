@@ -1,0 +1,55 @@
+/* Estilo de la web: granate, Fraunces y Nunito. */
+.rafsu-puertas{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0 26px}
+.rafsu-puerta{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:20px 14px;border:2px solid #7c1d14;border-radius:16px;background:#fff;color:#2b1512!important;text-align:center;text-decoration:none!important;font-family:Nunito,sans-serif}
+.rafsu-puerta strong{color:#7c1d14;font:700 23px/1.15 Fraunces,serif}
+.rafsu-puerta span{font-size:15px;line-height:1.35}
+a.rafsu-puerta:hover,a.rafsu-puerta:focus-visible{background:#fbf1f0}
+.rafsu-puerta[aria-current]{background:#7c1d14;color:#fff!important}
+.rafsu-puerta[aria-current] strong{color:#fff}
+.home .raf2 #donde-compras{--c:#7c1d14;--f:#fbf1f0}
+.rafsu{font-family:Nunito,sans-serif}
+.rafsu-indice{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.rafsu-indice a{padding:10px 15px;border:2px solid #7c1d14;border-radius:999px;background:#fff;color:#7c1d14!important;font:700 16px/1.2 Nunito,sans-serif;text-decoration:none!important}
+.rafsu-indice a:hover,.rafsu-indice a:focus-visible{background:#7c1d14;color:#fff!important}
+.rafsu-grupo,.rafsu-lista{scroll-margin-top:90px}
+.rafsu-grupo h2{margin-top:26px}
+.rafsu-aviso{margin:4px 0 14px!important}
+.rafsu-platos{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin:14px 0 34px}
+.rafsu-plato{display:flex;flex-direction:column;margin:0;border:1px solid #ecd2cd;border-radius:16px;overflow:hidden;background:#fff}
+.rafsu-compras{flex:1;padding:14px 16px 12px;background:#fbf1f0}
+.rafsu-compras h4,article .rafsu-compras h4{margin:0 0 8px!important;padding:0!important;border:0!important;background:none!important;color:#7c1d14!important;font:700 17px/1.2 Fraunces,serif!important}
+.rafsu-compras ul,.rafsu-lista ul{margin:0!important;padding:0!important;list-style:none!important}
+.rafsu-compras li,.rafsu-lista li{margin:0!important;padding:5px 0!important;list-style:none!important;font-size:16px;line-height:1.35;color:#2b1512}
+.rafsu-compras li::before,.rafsu-lista li::before{content:none!important}
+.rafsu-compras li strong{font-weight:700}
+.rafsu-compras li span,.rafsu-lista li span{color:#6b4741}
+.rafsu-haces{display:block;color:#2b1512!important;text-decoration:none!important}
+.rafsu-haces img{display:block;width:100%!important;height:auto!important;aspect-ratio:3/2;object-fit:cover;margin:0!important;border-radius:0!important}
+.rafsu-haces>span{display:block;padding:12px 16px 4px}
+.rafsu-haces small{display:block;color:#7c1d14;font-size:15px;font-weight:700}
+.rafsu-haces strong{display:block;font:700 20px/1.2 Fraunces,serif}
+.rafsu-haces em{display:block;margin-top:5px;font-size:15px;font-style:normal;color:#4a2b26}
+.rafsu-haces b{display:inline-block;margin-top:8px;color:#7c1d14;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.rafsu-nota{margin:4px 16px 10px!important;font-size:15px!important;line-height:1.4!important;color:#4a2b26}
+.rafsu-quiero{display:flex;align-items:center;gap:10px;margin-top:auto;padding:13px 16px;border-top:1px solid #ecd2cd;font-size:16px;font-weight:700;color:#7c1d14;cursor:pointer}
+.rafsu-quiero input{width:22px;height:22px;margin:0;accent-color:#7c1d14}
+.rafsu-quiero:has(input:checked){background:#7c1d14;color:#fff}
+.rafsu-quiero:has(input:checked) input{accent-color:#d9a441}
+.rafsu-lista{margin:10px 0 26px;padding:4px 20px 18px;border:2px solid #7c1d14;border-radius:16px;background:#fff}
+.rafsu-lista ul{columns:2 260px;column-gap:28px}
+.rafsu-lista li{break-inside:avoid;border-bottom:1px solid #f3dfdb}
+.rafsu-casa,.rafsu-pie{font-size:14.5px!important;line-height:1.5!important;color:#5b3b35}
+.rafsu-botones{display:flex;flex-wrap:wrap;gap:10px;margin:0!important}
+.rafsu-botones[hidden],.rafsu-barra[hidden]{display:none!important}
+.rafsu-botones button,.rafsu-sigue a{padding:12px 18px;border:2px solid #7c1d14;border-radius:999px;background:#7c1d14;color:#fff!important;font:700 16px/1.2 Nunito,sans-serif;text-decoration:none!important;cursor:pointer}
+.rafsu-botones button+button,.rafsu-sigue a{display:inline-block;background:#fff;color:#7c1d14!important}
+.rafsu-barra{position:sticky;bottom:14px;z-index:20;display:block;width:max-content;max-width:100%;margin:0 auto 20px;padding:13px 22px;border:2px solid #d9a441;border-radius:999px;background:#7c1d14;color:#fff!important;font:700 16px/1.2 Nunito,sans-serif;text-decoration:none!important}
+@media (max-width:1000px){.rafsu-puertas{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:480px){
+	.rafsu-puertas{grid-template-columns:1fr 1fr;gap:10px}
+	.rafsu-puerta{padding:14px 8px}
+	.rafsu-puerta:first-child{grid-column:1/-1}
+	.rafsu-indice{gap:7px}
+	.rafsu-indice a{padding:9px 12px;font-size:15px}
+	.rafsu-botones button{width:100%}
+}
