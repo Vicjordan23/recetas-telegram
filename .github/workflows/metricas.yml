@@ -24,11 +24,20 @@ jobs:
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: python metricas_meta.py
+      - name: Leer cifras de YouTube, X y Pinterest
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENTE: ${{ secrets.YOUTUBE_CLIENTE }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY_X || secrets.BUFFER_API_KEY }}
+          PINTEREST_USUARIO: RecetasDeAirfryer
+        run: python metricas_redes.py
       - name: Guardar
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add reels/metricas.json
+          [ -s reels/metricas_redes.json ] || echo '{}' > reels/metricas_redes.json
+          git add reels/metricas_redes.json reels/metricas.json
           git diff --cached --quiet && exit 0
           git commit -qm "Métricas de Facebook e Instagram"
           for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i * 10)); done
