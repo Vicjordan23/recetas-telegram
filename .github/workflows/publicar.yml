@@ -136,14 +136,14 @@ jobs:
           GUARDAR_GIT: "1"
         run: python3 youtube_diario.py
       # 29/12/2026: los reels «video-…» de hoy, también en Threads (Buffer). Empieza solo cuando la cuenta esté conectada en Buffer.
-      - name: Publicar en Threads
+      - name: Publicar en Threads y en X
         if: ${{ !cancelled() }}
         continue-on-error: true
         timeout-minutes: 4
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_MARCA: airfryer
-          BUFFER_REDES: threads
+          BUFFER_REDES: threads twitter
           THREADS_TEMA: Freidora de aire
           GUARDAR_GIT: "1"
         run: python3 publicar_redes_buffer.py

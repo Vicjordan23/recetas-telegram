@@ -62,6 +62,16 @@ class Pruebas(unittest.TestCase):
         self.assertEqual((d["channelId"], d["metadata"]["youtube"]["type"]), ("9", "short"))
         self.assertTrue(d["assets"][0]["video"]["url"].endswith("a/b/main/reels/video-x.mp4"))
 
+    def test_x(self):
+        e = {"id": "video-x", "video": "https://a/b.mp4", "instagram": "Hola",
+             "facebook": "El gancho 🌨️\n\n" + "palabra " * 40 + "\n\n🌐 Web: https://chollesla.es/?utm_source=facebook&utm_medium=reel\n"
+                         "📢 Telegram: https://t.me/chollesla\n\nAnimación creada con IA.\n#Tesla"}
+        d = p.datos("twitter", "c", e)
+        self.assertEqual(d["metadata"], {"twitter": {"isAiGenerated": True}})
+        self.assertEqual(d["text"], "El gancho 🌨️\n\n👉 https://chollesla.es/?utm_source=x&utm_medium=reel\nVídeo creado con IA.")
+        e["facebook"] = "palabra " * 80
+        self.assertLessEqual(p.largo_x(p.datos("twitter", "c", e)["text"]), 280)
+
     def test_rechazo_y_sin_canal(self):
         g, _, _ = self.corre([{"id": "9", "name": "Voltio", "service": "youtube"}], {"message": "no"})
         self.assertEqual(g[-1]["youtube"]["video-x"]["estado"], "rechazado")
