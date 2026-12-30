@@ -23,7 +23,7 @@ from titulares import titular
 AQUI = Path(__file__).resolve().parent
 DATOS = "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/ofertas_recetas.json"
 ESTADO = AQUI / "ofertas_enviadas.json"
-TAG = "freidorastelegram-21"
+TAG = "freidoras002-21"  # una sola etiqueta para toda la marca
 # Se turnan los tipos de producto (si no hay ninguno rebajado del tipo, vale cualquiera).
 TIPOS = ("freidora", "accesorio", "doble", "horno")
 REPETIR_TRAS = 5  # dias

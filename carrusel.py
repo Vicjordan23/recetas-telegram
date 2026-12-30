@@ -22,7 +22,7 @@ BLANCO, GRIS, AMARILLO, AZUL = (255, 255, 255), (110, 98, 82), (255, 205, 60), (
 FUENTES = Path("C:/Windows/Fonts")
 WEB, CANAL = "recetasdeairfryer.com", "t.me/recetasdeairfryer_es"
 AVISO = "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos."
-TAG_FB = "freidorasfacebook-21"
+TAG_FB = "freidoras002-21"  # una sola etiqueta para toda la marca
 
 
 def letra(tam, tipo="negra"):

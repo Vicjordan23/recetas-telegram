@@ -35,7 +35,7 @@ def dentro_de_ventana(texto):
     return ini.strip() <= ahora <= fin.strip()
 
 
-TAG_TELEGRAM = "freidorastelegram-21"
+TAG_TELEGRAM = "freidoras002-21"  # una sola etiqueta para toda la marca
 
 
 def asin_de(url_base):
