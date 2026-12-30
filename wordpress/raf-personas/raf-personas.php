@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Personas (para quién cocinas)
  * Description: Apartado «Para quién cocinas»: estudiantes, vivir solo, en pareja y personas mayores. [raf_persona tipo="estudiantes|solo|pareja|mayores"] pinta el menú de la semana, la lista de la compra y las recetas; [raf_personas] pinta las cuatro puertas. Añade el grupo al menú lateral y un recuadro a la portada. No modifica nada guardado: al desactivarlo, menú y portada vuelven a ser los de antes (pasa antes a borrador sus cinco páginas).
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const RAFPE_VERSION = '1.0.1';
+const RAFPE_VERSION = '1.0.2';
 const RAFPE_PORTADA = 'recetas-freidora-de-aire-para-cada-persona';
 const RAFPE_DIAS    = array( 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo' );
 
