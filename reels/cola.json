@@ -3622,5 +3622,82 @@
         ]
       ]
     }
+  },
+  {
+    "id": "extra-2026-12-30-1-ESPACIO",
+    "desde": "2026-12-30 19:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2026-12-30-1-ESPACIO.mp4",
+    "facebook": "🚀 6 segundos\nDel espacio a la plaza de Santa Ana en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=social&utm_campaign=espacio-santaana\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "instagram": "🚀 6 segundos\nDel espacio a la plaza de Santa Ana en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "tiktok": "🚀 6 segundos\nDel espacio a la plaza de Santa Ana en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "telegram": {
+      "texto": "🚀 6 segundos\nDel espacio a la plaza de Santa Ana en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.",
+      "botones": [
+        [
+          "🌐 Entrar en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=social&utm_campaign=espacio-santaana"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "extra-2026-12-30-2-B0CKFKTBZH",
+    "desde": "2026-12-30 20:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2026-12-30-2-B0CKFKTBZH.mp4",
+    "facebook": "🔥 Xiaomi Smart Air Fryer 6.5L\n\n💶 PRECIO: 79,99 € (el 30/12)\n\nSi cenas tarde porque el horno tarda, mira esto. Xiaomi Smart Air Fryer 6.5L, un 38 % menos hoy.\n\n🌐 Ficha y recetas: https://recetasdeairfryer.com/producto/b0ckfktbzh/?utm_source=facebook&utm_medium=social&utm_campaign=video-xiaomi-smart-air-fryer-6-5l\n🛒 Comprar: https://www.amazon.es/dp/B0CKFKTBZH?tag=freidorasfacebook-21\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "instagram": "🔥 Xiaomi Smart Air Fryer 6.5L\n\n💶 PRECIO: 79,99 € (el 30/12)\n\nSi cenas tarde porque el horno tarda, mira esto. Xiaomi Smart Air Fryer 6.5L, un 38 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "tiktok": "🔥 Xiaomi Smart Air Fryer 6.5L\n\n💶 PRECIO: 79,99 € (el 30/12)\n\nSi cenas tarde porque el horno tarda, mira esto. Xiaomi Smart Air Fryer 6.5L, un 38 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "telegram": {
+      "texto": "🔥 Xiaomi Smart Air Fryer 6.5L\n\n💶 PRECIO: 79,99 € (el 30/12)\n\nSi cenas tarde porque el horno tarda, mira esto. Xiaomi Smart Air Fryer 6.5L, un 38 % menos hoy.\n\nEnlace de afiliado de Amazon. Voz creada con IA.",
+      "botones": [
+        [
+          "🛒 Comprar en Amazon",
+          "https://www.amazon.es/dp/B0CKFKTBZH?tag=freidorastelegram-21"
+        ],
+        [
+          "🔥 Más en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/producto/b0ckfktbzh/?utm_source=telegram&utm_medium=social&utm_campaign=video-xiaomi-smart-air-fryer-6-5l"
+        ],
+        [
+          "📘 Síguenos en Facebook",
+          "https://www.facebook.com/1144067245466140"
+        ]
+      ]
+    },
+    "gancho": {
+      "formula": "si te pasa",
+      "hablado": "Si cenas tarde porque el horno tarda, mira esto.",
+      "pantalla": "¿CENAS TARDE POR EL HORNO?"
+    }
+  },
+  {
+    "id": "extra-2026-12-30-3-B0B7RNJ55R",
+    "desde": "2026-12-30 21:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2026-12-30-3-B0B7RNJ55R.mp4",
+    "facebook": "🔥 Ufesa Jaguar Freidora de Aire sin Aceite\n\n💶 PRECIO: 57,55 € (el 30/12)\n\n¿Se pueden hacer patatas fritas con menos calorías sin aceite? Ufesa Jaguar Freidora de Aire sin Aceite, un 28 % menos hoy.\n\n🌐 Ficha y recetas: https://recetasdeairfryer.com/producto/b0b7rnj55r/?utm_source=facebook&utm_medium=social&utm_campaign=video-ufesa-jaguar-freidora-de-aire-sin-aceite\n🛒 Comprar: https://www.amazon.es/dp/B0B7RNJ55R?tag=freidorasfacebook-21\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "instagram": "🔥 Ufesa Jaguar Freidora de Aire sin Aceite\n\n💶 PRECIO: 57,55 € (el 30/12)\n\n¿Se pueden hacer patatas fritas con menos calorías sin aceite? Ufesa Jaguar Freidora de Aire sin Aceite, un 28 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "tiktok": "🔥 Ufesa Jaguar Freidora de Aire sin Aceite\n\n💶 PRECIO: 57,55 € (el 30/12)\n\n¿Se pueden hacer patatas fritas con menos calorías sin aceite? Ufesa Jaguar Freidora de Aire sin Aceite, un 28 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "telegram": {
+      "texto": "🔥 Ufesa Jaguar Freidora de Aire sin Aceite\n\n💶 PRECIO: 57,55 € (el 30/12)\n\n¿Se pueden hacer patatas fritas con menos calorías sin aceite? Ufesa Jaguar Freidora de Aire sin Aceite, un 28 % menos hoy.\n\nEnlace de afiliado de Amazon. Voz creada con IA.",
+      "botones": [
+        [
+          "🛒 Comprar en Amazon",
+          "https://www.amazon.es/dp/B0B7RNJ55R?tag=freidorastelegram-21"
+        ],
+        [
+          "🔥 Más en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/producto/b0b7rnj55r/?utm_source=telegram&utm_medium=social&utm_campaign=video-ufesa-jaguar-freidora-de-aire-sin-aceite"
+        ],
+        [
+          "📘 Síguenos en Facebook",
+          "https://www.facebook.com/1144067245466140"
+        ]
+      ]
+    },
+    "gancho": {
+      "formula": "pregunta",
+      "hablado": "¿Se pueden hacer patatas fritas con menos calorías sin aceite?",
+      "pantalla": "¿PATATAS FRITAS SIN ACEITE?"
+    }
   }
 ]
