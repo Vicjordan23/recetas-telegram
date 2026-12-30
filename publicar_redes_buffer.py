@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Publica por Buffer, en YouTube y en Threads, los reels «video-…» de hoy cuando ya han salido en Facebook.
+"""Publica por Buffer, en Threads y en X, los reels «video-…» de hoy cuando ya han salido en Facebook.
 
 Uno por red en cada ejecución (lo lanza publicar.yml cada 30 minutos). reels/redes_buffer.json evita repetir: se marca
 «revisar» y se guarda ANTES de enviar; lo que quede así no se reintenta solo. Si la cuenta de Buffer aún no tiene
 la red conectada, no hace nada y vuelve a mirar al día siguiente: empieza sola al conectarla.
-Archivo idéntico en chollovoltio, chollobrico y recetas-telegram: un cambio va en los tres.
+Idéntico en tesla-telegram y recetas-telegram; el de chollovoltio y chollobrico es el mismo sin X (30/12/2026).
 
 Variables: BUFFER_API_KEY, BUFFER_MARCA (trozo del nombre de la cuenta: nunca se publica en otra),
-BUFFER_REDES («threads»; el plan gratis de Buffer rechaza YouTube, 29/12/2026: va por youtube_diario.py), THREADS_TEMA, GITHUB_REPOSITORY, GUARDAR_GIT=1.
+BUFFER_REDES («threads», «twitter» = X; el plan gratis de Buffer rechaza YouTube, 29/12/2026: va por youtube_diario.py), THREADS_TEMA, GITHUB_REPOSITORY, GUARDAR_GIT=1.
 Uso: python3 publicar_redes_buffer.py [--prueba]   (--prueba enseña lo que tocaría, sin enviar ni consultar Buffer)
 """
 import os
@@ -29,8 +29,31 @@ def titulo(entrada):
     return (texto if len(texto) <= 91 else texto[:90].rsplit(" ", 1)[0] + "…") + " #Shorts"
 
 
+def largo_x(texto):
+    """Lo que cuenta X: cada enlace, 23; cada emoji, 2 (aquí, de más antes que de menos)."""
+    return sum(1 if ord(c) < 0x1100 or 0x2000 <= ord(c) <= 0x201F else 2 for c in re.sub(r"https?://\S+", "x" * 23, texto))
+
+
+def texto_x(entrada):
+    """El gancho, lo que quepa del texto y el enlace a la web, en 280 letras; sin hashtags."""
+    texto = entrada["facebook"].replace("utm_source=facebook", "utm_source=x")
+    enlace = next((u for u in re.findall(r"https?://\S+", texto) if "t.me/" not in u), "")
+    final = (f"👉 {enlace}\n" if enlace else "") + "Vídeo creado con IA."
+    parrafos = [p.strip() for p in re.sub(r"(?m)^\s*#.*$", "", texto).split("\n\n")
+                if p.strip() and "http" not in p and " IA" not in p and not p.startswith("Mándaselo")]
+    cabe = lambda ps: largo_x("\n\n".join(ps + [final])) <= 280
+    while len(parrafos) > 1 and not cabe(parrafos):
+        parrafos.pop()
+    while parrafos and not cabe(parrafos):
+        parrafos[0] = parrafos[0].rstrip("…").rsplit(" ", 1)[0] + "…" if " " in parrafos[0] else ""
+        parrafos = [p for p in parrafos if p]
+    return "\n\n".join(parrafos + [final])
+
+
 def texto_para(red, entrada):
     """El texto de Facebook con las visitas apuntadas a esta red. En Threads, sin hashtags y con 500 letras como mucho."""
+    if red == "twitter":
+        return texto_x(entrada)
     texto = entrada["facebook"].replace("utm_source=facebook", "utm_source=" + red).strip()
     if red != "threads":
         return re.sub("[<>]", "", texto)
@@ -74,6 +97,8 @@ def datos(red, canal, entrada):
     if red == "youtube":
         extra = {"type": "short", "title": titulo(entrada), "categoryId": "24", "privacy": "public",
                  "madeForKids": False, "isAiGenerated": True}
+    elif red == "twitter":
+        extra = {"isAiGenerated": True}
     else:
         extra = {"type": "post"}
         if os.environ.get("THREADS_TEMA"):
@@ -89,7 +114,7 @@ def guardar(estado):
     git = lambda *a: subprocess.run(["git", *a], cwd=str(AQUI), check=True, timeout=60)
     git("add", str(ESTADO))
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(AQUI)).returncode:
-        git("commit", "-qm", "YouTube y Threads: estado de publicacion")
+        git("commit", "-qm", "Threads y X: estado de publicacion")
     for intento in range(4):  # otro trabajo puede subir a main en el mismo instante
         git("pull", "--rebase", "--autostash", "-q")
         try:
