@@ -163,3 +163,22 @@ la fuente es de horno o sartén y la receta lo tiene en cuenta en el tiempo.
 | Frutos secos | donporque, breville |
 
 Descartada: salmonetes (ninguna fuente con tiempos en freidora de aire).
+
+## Tanda H (30/12/2026): 12 platos para «Para quién cocinas»
+
+Tres por grupo: estudiantes, vivir solo, pareja y personas mayores. Temas del autocompletado de Google España. Van en `mas` de su grupo en `wordpress/raf-personas/datos.php`.
+
+| Receta | Fuentes |
+| --- | --- |
+| Pizza de pan de molde | wonderchef.com (180 °C, 3 + 6-7 min), boredoflunch.com (180 °C, 6-8 min) |
+| Arroz tres delicias congelado | dinnersdonequick.com (175 °C, 8-10 min, removiendo cada 3, hasta 74 °C); en molde, algo más |
+| Pollo agridulce | publix.com (200 °C, 8-10 min), everydayfamilycooking.com (200 °C, 7-9 min), upstateramblings.com (193 °C, 11-13 min) |
+| Gulas al ajillo | yococino.org (180 °C, 7 + 4 min), lafreidoraperfecta.com (180 °C, 10 min) |
+| Espinacas | amandascookin.com (175 °C, 4 min, desaconseja congeladas), spice.alibaba.com (175 °C, 4-5 min). Las congeladas, adaptación |
+| Molletes | cookpad.com (180 °C, 5 min), gastrolabweb.com (con queso, 180 °C, 6-8 min), windingcreekranch.org (tostadas, 175 °C, 3-5 min) |
+| Dorada a la sal | tiktok.com/discover (200 °C, 18 min para 600-700 g), recetastico.net (lubina, 200 °C, unos 20 min); otras dan más tiempo, por eso se pide 63 °C |
+| Pollo al ajillo | aireenminutos.com (190 °C, 20-22 min), elmundodelacocinadesonya.com (180 °C, 20 min), mejorfreidoradeaire.com (180 °C, 25-30 min) |
+| Costillas con patatas | cookpad.com (juntas, 190 °C, 25 + 4 min), bonviveur.com (sola, 180 °C, 20 min), otra receta con patatas debajo (180 °C, 30 min) |
+| Pescadilla | cookpad.com (lomos, 175 °C, 8 min), atipicas.es (180 °C, 10-15 min) |
+| Tortilla de calabacín | infobae.com (180 °C, 15 min, calabacín pasado antes), elespectador.com (180 °C, 20 min) |
+| Compota de manzana | forktospoon.com (tapada, 190 °C, 15-20 min; manzana dura, 20-25) |

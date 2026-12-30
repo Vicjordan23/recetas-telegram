@@ -32,6 +32,7 @@ return array(
 			'🫙 Despensa'          => array( '160 g de pasta corta', '150 g de fideos yakisoba o de trigo', '2 tortillas de trigo grandes', 'Cereales de maíz sin azúcar', 'Pan rallado', 'Salsa barbacoa', 'Salsa yakisoba o de soja', 'Aceite de oliva y sal', 'Pimentón, ajo en polvo, orégano y comino', 'Pan' ),
 		),
 		'mas'    => array(
+			'🎒 Baratos y sin complicarse' => array( 'pizza-de-pan-de-molde', 'arroz-tres-delicias-congelado', 'pollo-agridulce' ),
 			'💸 Con lo que hay en casa'       => array( 'huevos-rotos', 'sandwich-de-3-quesos', 'garbanzos-crujientes', 'patatas-bravas', 'salchichas', 'hamburguesas-de-lentejas' ),
 			'🍕 Para compartir en el piso' => array( 'nachos-freidora-de-aire', 'pizza-de-hojaldre', 'korean-fried-chicken-en-freidora-de-aire-crujiente-y-picante-dulce', 'tostas-de-pizza', 'choripan', 'palomitas-en-freidora-de-aire-con-especias-sin-aceite-de-sobra' ),
 		),
@@ -59,6 +60,7 @@ return array(
 			'🫙 Despensa'        => array( '250 g de tomate triturado', '75 g de tomate frito', 'Pan rallado', 'Miel', 'Aceite de oliva y sal', 'Pimentón, tomillo, perejil y eneldo', 'Pan' ),
 		),
 		'mas'    => array(
+			'🥄 Para uno, en 10 minutos' => array( 'gulas-al-ajillo', 'espinacas', 'molletes' ),
 			'🍽️ Platos de una sola pieza' => array( 'pizza-individual-masa-fina-freidora-de-aire', 'filete-de-ternera', 'emperador', 'trucha', 'huevos-al-plato-con-chorizo-y-jamon', 'boniato-entero-asado' ),
 			'❄️ Se congelan por raciones'  => array( 'albondigas', 'croquetas-de-jamon', 'empanadillas-de-atun', 'hamburguesas-de-lentejas', 'san-jacobo', 'samosas' ),
 		),
@@ -88,6 +90,7 @@ return array(
 			'🫙 Despensa'        => array( '150 g de fideos yakisoba o de trigo', '6 tortillas de trigo', 'Arroz', '150 g de tomate frito', '100 g de chocolate negro', '60 g de azúcar', 'Harina y maicena', 'Salsa yakisoba y de soja', 'Miel', '75 ml de vino blanco y 75 ml de caldo de pescado', 'Aceite de oliva, sal, guindilla, pimentón, comino y hierbas', 'Pan' ),
 		),
 		'mas'    => array(
+			'🍷 Platos para dos' => array( 'dorada-a-la-sal', 'pollo-al-ajillo', 'costillas-con-patatas' ),
 			'🕯️ Para una noche especial' => array( 'solomillo-wellington-individual', 'bogavante', 'rodaballo', 'risotto-de-champinones', 'mejillones-gratinados', 'cachopo' ),
 			'📺 De picoteo y peli'        => array( 'provolone', 'datiles-con-bacon', 'panini-de-pollo', 'huevos-rotos', 'pimientos-de-padron', 'camembert-empanado-en-freidora-de-aire-crujiente-y-fundente' ),
 		),
@@ -117,6 +120,7 @@ return array(
 			'🫙 Despensa'        => array( '250 g de tomate triturado', '300 g de tomate frito', '100 g de pan rallado', 'Harina', 'Miel, mostaza y azúcar moreno', '75 ml de vino blanco y 75 ml de caldo de pescado', 'Aceite de oliva y sal', 'Pimentón, perejil, orégano, tomillo y canela', 'Pan' ),
 		),
 		'mas'    => array(
+			'🍲 Como los de casa' => array( 'pescadilla', 'tortilla-de-calabacin', 'compota-de-manzana' ),
 			'🥄 Tiernos y fáciles de comer' => array( 'tortilla-de-patatas-en-freidora-de-aire-jugosa-en-6-pasos', 'pechuga-de-pavo', 'rape', 'calabaza-asada', 'puerros-asados', 'berenjenas-rellenas-de-carne' ),
 			'🍮 Dulces de siempre'          => array( 'arroz-con-leche-cremoso', 'pudin-de-pan', 'leche-frita', 'bizcocho-de-yogur', 'torrijas-freidora-de-aire', 'magdalenas' ),
 		),
