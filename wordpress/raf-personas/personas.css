@@ -1,0 +1,57 @@
+/* Estilo de la web: granate, Fraunces y Nunito. */
+.rafpe-puertas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 26px}
+.rafpe-puerta{display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 14px;border:2px solid #7c1d14;border-radius:16px;background:#fff;color:#2b1512!important;text-align:center;text-decoration:none!important;font-family:Nunito,sans-serif}
+.rafpe-puerta b{font-size:40px;line-height:1.1}
+.rafpe-puerta strong{color:#7c1d14;font:700 20px/1.2 Fraunces,serif}
+.rafpe-puerta span{font-size:15px;line-height:1.35}
+a.rafpe-puerta:hover,a.rafpe-puerta:focus-visible{background:#fbf1f0}
+.rafpe-puerta[aria-current]{background:#7c1d14;color:#fff!important}
+.rafpe-puerta[aria-current] strong{color:#fff}
+.home .raf2 #para-quien{--c:#7c1d14;--f:#fbf1f0}
+.rafpe-para{margin:6px 0 16px!important}
+.rafpe-semana{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin:0 0 30px}
+.rafpe-dia{border:1px solid #ecd2cd;border-radius:14px;overflow:hidden;background:#fff}
+.rafpe-dia h3,article .rafpe-dia h3{margin:0!important;padding:9px 14px!important;background:#7c1d14!important;border:0!important;color:#fff!important;font:700 19px/1.2 Fraunces,serif!important}
+.rafpe-plato{padding:12px 14px;font-family:Nunito,sans-serif}
+.rafpe-plato+.rafpe-plato{border-top:1px solid #ecd2cd;background:#fbf1f0}
+.rafpe-plato small{display:block;margin-bottom:6px;color:#7c1d14;font-size:14px;font-weight:700}
+.rafpe-plato a{display:flex;align-items:center;gap:12px;color:#2b1512!important;text-decoration:none!important}
+.rafpe-plato a:hover strong{text-decoration:underline}
+.rafpe-plato img{flex:none;width:84px!important;height:64px!important;object-fit:cover;margin:0!important;border-radius:10px!important}
+.rafpe-plato strong{font:700 17px/1.25 Fraunces,serif}
+.rafpe-plato span{display:block;margin-top:8px;font-size:14px;color:#4a2b26}
+.rafpe-plato em{display:block;margin-top:3px;font-size:14.5px;font-style:normal;color:#7c1d14}
+.rafpe-compra{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:0 0 16px}
+.rafpe-compra fieldset{min-width:0;margin:0;padding:12px 16px 16px;border:1px solid #ecd2cd;border-radius:14px;background:#fff}
+.rafpe-compra legend{padding:0 6px;color:#7c1d14;font:700 18px/1.2 Fraunces,serif}
+.rafpe-compra label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:16px;line-height:1.35;cursor:pointer}
+.rafpe-compra input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#7c1d14}
+.rafpe-compra input:checked+span{text-decoration:line-through;opacity:.6}
+.rafpe-botones,.rafpe-sigue{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px!important}
+.rafpe-botones button,.rafpe-sigue a{padding:12px 18px;border:2px solid #7c1d14;border-radius:999px;background:#7c1d14;color:#fff!important;font:700 16px/1.2 Nunito,sans-serif;text-decoration:none!important;cursor:pointer}
+.rafpe-botones button+button,.rafpe-sigue a+a{background:#fff;color:#7c1d14!important}
+.rafpe-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin:14px 0 28px!important;padding:0!important;list-style:none!important}
+.rafpe-lista li{margin:0!important;padding:0!important;list-style:none!important}
+.rafpe-lista li::before{content:none!important}
+.rafpe-lista a{display:block;height:100%;border:1px solid #ecd2cd;border-radius:14px;overflow:hidden;background:#fff;color:#2b1512!important;text-decoration:none!important}
+.rafpe-lista a:hover,.rafpe-lista a:focus-visible{border-color:#7c1d14}
+.rafpe-lista img{display:block;width:100%!important;height:auto!important;aspect-ratio:3/2;object-fit:cover;margin:0!important;border-radius:0!important}
+.rafpe-lista strong{display:block;padding:10px 12px 2px;font:700 17px/1.25 Fraunces,serif}
+.rafpe-lista span{display:block;padding:0 12px 12px;font-size:14px;color:#5b3b35}
+.rafpe-nota{font-size:14px!important;line-height:1.5;color:#5b3b35}
+@media (max-width:900px){.rafpe-puertas{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){
+	.rafpe-puertas,.rafpe-lista{gap:10px}
+	.rafpe-puerta{padding:14px 8px}
+	.rafpe-lista{grid-template-columns:1fr 1fr}
+	.rafpe-botones button,.rafpe-sigue a{width:100%;text-align:center}
+}
+@media print{
+	body *{visibility:hidden!important}
+	.rafpe-hoja,.rafpe-hoja *{visibility:visible!important}
+	.rafpe-hoja{position:absolute;left:0;top:0;width:100%}
+	.rafpe-plato img{display:none!important}
+	.rafpe-semana{grid-template-columns:repeat(3,1fr);gap:8px}
+	.rafpe-dia,.rafpe-compra fieldset{break-inside:avoid}
+	.rafpe-dia h3,article .rafpe-dia h3{background:#fff!important;color:#000!important}
+}
