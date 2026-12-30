@@ -630,8 +630,8 @@ def textos_promo(g, p):
 def textos_recetas(g, p):
     """Textos de Recetas de Airfryer (Vic 07/12): cortos, sin hashtags, con precio; botones en Telegram."""
     # 09/12: un ID de seguimiento de Amazon por red
-    tags = {"YouTube": "freidorasyoutube-21", "TikTok": "freidorastiktok-21", "Instagram": "freidorasinstagram-21",
-            "Facebook": "freidorasfacebook-21", "Pinterest": "freidoraspinterest-21", "Telegram": "freidorastelegram-21"}
+    tags = {"YouTube": "freidoras002-21", "TikTok": "freidoras002-21", "Instagram": "freidoras002-21",
+            "Facebook": "freidoras002-21", "Pinterest": "freidoras002-21", "Telegram": "freidoras002-21"}
     web = lambda red: "%s?utm_source=%s&utm_medium=social&utm_campaign=%s" % (p["ficha_web"], red, p["campana"])
     base = ["🔥 " + p["corto"], ""]
     if p.get("precio"):
@@ -691,8 +691,8 @@ def textos(g, nombre):
     web = lambda red: "%s?utm_source=%s&utm_medium=social&utm_campaign=%s" % (p["ficha_web"], red, p["campana"])
     bloques = []
     # 09/12: un ID de seguimiento de Amazon por red (para saber de dónde vienen las ventas)
-    for red, tag in (("YouTube", "teslayoutube-21"), ("TikTok", "teslatiktok-21"), ("Instagram", "teslainstagram-21"),
-                     ("Facebook", "teslafacebook-21"), ("Pinterest", "teslapinterest-21")):
+    for red, tag in (("YouTube", "teslatelegram-21"), ("TikTok", "teslatelegram-21"), ("Instagram", "teslatelegram-21"),
+                     ("Facebook", "teslatelegram-21"), ("Pinterest", "teslatelegram-21")):
         r = red.lower()
         cuerpo = ["## " + red, "TITULO: " + (g["titulo"] if red != "Pinterest" else p["nombre"])]
         if red in ("YouTube", "Pinterest", "Facebook"):
