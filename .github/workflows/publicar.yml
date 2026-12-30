@@ -141,7 +141,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY_X || secrets.BUFFER_API_KEY }}   # cuenta de Buffer aparte para X
           BUFFER_MARCA: airfryer
           BUFFER_REDES: threads twitter
           THREADS_TEMA: Freidora de aire
