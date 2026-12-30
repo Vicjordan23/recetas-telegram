@@ -95,6 +95,12 @@
    "id": 18813,
    "url": "https://recetasdeairfryer.com/moulinex-easy-fry-surface-review/",
    "estado": "publish"
+  },
+  "B0G7HSS6JP|B0HHMZJ3D2": {
+   "fecha": "2026-12-30",
+   "id": 19569,
+   "url": "https://recetasdeairfryer.com/cecofry-crunch-6500-o-duoheat-6500-grill-cual-elegir/",
+   "estado": "publish"
   }
  },
  "descartadas": {
@@ -373,6 +379,14 @@
   "B07WZVCRLM|B0DJBPL5C8|B0DYP7FWS2|B0GT69QK86": {
    "fecha": "2026-12-29",
    "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
+  },
+  "B0CP1887MD|B0DJM86H8J|B0GC69WYZ3|B0HHN8SJPF": {
+   "fecha": "2026-12-30",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B09ZLJGLC5|B0CWP6KQ4D": {
+   "fecha": "2026-12-30",
+   "motivo": "Ya hay una entrada que los compara."
   }
  },
  "revisados": {
@@ -1951,7 +1965,8 @@
    "posts": [
     13928,
     16345,
-    18812
+    18812,
+    19569
    ]
   },
   "B0G64B2NNT": {
@@ -2373,7 +2388,9 @@
   "B0G7HSS6JP": {
    "fecha": "2026-12-18",
    "review": false,
-   "posts": []
+   "posts": [
+    19569
+   ]
   },
   "B0896YTRQS": {
    "fecha": "2026-12-18",
@@ -2924,6 +2941,25 @@
    "posts": [
     17161,
     17156
+   ]
+  },
+  "B0GLY9DHXB": {
+   "fecha": "2026-12-30",
+   "review": true,
+   "posts": [
+    9659,
+    8939,
+    8200,
+    5092
+   ]
+  },
+  "B0D7J6ZQ9B": {
+   "fecha": "2026-12-30",
+   "review": true,
+   "posts": [
+    13696,
+    12372,
+    9659
    ]
   }
  }
