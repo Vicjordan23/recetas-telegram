@@ -16,9 +16,10 @@
       "id": "6b352b556fcef7f14c0bc026"
     },
     "video-muse-recetas-2026-12-30": {
-      "estado": "revisar",
+      "estado": "enviado",
       "fecha": "2026-12-30",
-      "intentos": 1
+      "intentos": 1,
+      "id": "6b3556c00ddb17bb3e06c384"
     }
   }
 }
