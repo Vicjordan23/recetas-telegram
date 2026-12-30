@@ -1,5 +1,12 @@
 {
   "sin_canal": {
     "threads": "2026-12-30"
+  },
+  "twitter": {
+    "video-verguenza-recetas": {
+      "estado": "revisar",
+      "fecha": "2026-12-30",
+      "intentos": 1
+    }
   }
 }
