@@ -25,3 +25,6 @@ En punto sale una reseña con botón «Ver en Amazon.es» (arriba) y aviso de en
 
 ## Mejoras en entradas ya publicadas (desde 22/12/2026)
 `mejoras_recetas.py` y el flujo «Mejoras en entradas publicadas» (solo a mano): apartado de opiniones con fuentes en los análisis (`mejoras/opiniones/`), bloque «Lo que necesitas» en las recetas (`mejoras/accesorios.json`) cambio del papel sin existencias y apartados nuevos en las guías de compra (`mejoras/guias/`, preparados por los agentes de Muse). Repetirlo no duplica nada. Cada ejecución guarda un respaldo de 90 días; para deshacerla, modo `restaurar` con su número.
+
+## Boletín semanal (desde 30/12/2026)
+`boletin.py` y el flujo «Boletín semanal»: los viernes dejan programado para el sábado a las 9:00 el menú de la semana, que Jetpack manda por correo. Se enciende y se apaga publicando o pasando a borrador la página `/menu-semanal-por-correo/`. Detalles en `wordpress/raf-boletin/LEEME.md`.

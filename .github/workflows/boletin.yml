@@ -1,0 +1,28 @@
+name: Boletín semanal
+
+# Los viernes prepara el menú de la semana (boletin.py) y lo deja programado para el sábado a las 9:00; Jetpack lo manda por correo.
+# Solo funciona con la página /menu-semanal-por-correo/ publicada: pasarla a borrador lo apaga.
+on:
+  schedule:
+    - cron: "23 5 * * 5"
+    - cron: "23 13 * * 5"  # segundo intento, por si GitHub se salta el primero: no duplica
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boletin
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar el boletín
+        env:
+          WP_USUARIO: ${{ secrets.WP_USUARIO }}
+          WP_CLAVE_APP: ${{ secrets.WP_CLAVE_APP }}
+        run: python3 -u boletin.py

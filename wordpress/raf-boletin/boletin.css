@@ -1,0 +1,21 @@
+/* Estilo de la web: granate, Fraunces y Nunito. :not(#x) solo da prioridad sobre los estilos de las recetas. */
+.rafbo{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;align-items:center;margin:26px 0;padding:24px 28px;border-radius:18px;background:#7c1d14;color:#fff;font-family:Nunito,sans-serif}
+.rafbo:not(#x) p{margin:0!important;color:#fff!important;font-size:17px;line-height:1.45}
+.rafbo:not(#x) .rafbo-tit{margin:0 0 6px!important;font:700 26px/1.2 Fraunces,serif!important}
+.rafbo:not(#x) .wp-block-jetpack-subscriptions__form-elements{display:flex!important;gap:10px;align-items:stretch;flex-wrap:nowrap}
+.rafbo:not(#x) #subscribe-email,.rafbo:not(#x) [id^=subscribe-email]{flex:1;min-width:0}
+.rafbo:not(#x) form p{margin:0!important}
+.rafbo:not(#x) input[type=email]{box-sizing:border-box!important;width:100%!important;height:52px!important;margin:0!important;padding:0 16px!important;border:2px solid #fff!important;border-radius:12px!important;background:#fff!important;color:#2b1512!important;font:400 17px Nunito,sans-serif!important}
+.rafbo:not(#x) button[type=submit]{width:auto!important;height:52px!important;margin:0!important;padding:0 22px!important;border:2px solid #ffd9a8!important;border-radius:12px!important;background:#ffd9a8!important;color:#5a120b!important;font:800 17px Nunito,sans-serif!important;white-space:nowrap;cursor:pointer}
+.rafbo:not(#x) button[type=submit]:hover,.rafbo:not(#x) button[type=submit]:focus-visible{background:#fff!important;border-color:#fff!important}
+.rafbo:not(#x) .rafbo-legal{margin:10px 0 0!important;font-size:14px;line-height:1.4}
+.rafbo:not(#x) .rafbo-legal a{color:#fff!important;text-decoration:underline!important}
+@media (max-width:900px){.rafbo{grid-template-columns:1fr;padding:20px 18px}}
+@media (max-width:480px){
+	.rafbo:not(#x) .rafbo-tit{font-size:23px!important}
+	.rafbo:not(#x) .wp-block-jetpack-subscriptions__form-elements{flex-direction:column}
+	.rafbo:not(#x) form p{width:100%!important;max-width:none!important;flex:none}
+	.rafbo:not(#x) input[type=email]{max-width:none!important}
+	.rafbo:not(#x) button[type=submit]{width:100%!important}
+}
+@media print{.rafbo{display:none}}

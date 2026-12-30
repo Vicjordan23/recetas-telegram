@@ -554,7 +554,7 @@ def escribir(tipo, productos, estado, clave, guardar_en=None, slugs_reserva=()):
 def publicar(listo, estado):
     """Crea la entrada en WordPress y la apunta en el estado. Devuelve la URL."""
     r = json_de(f"{WEB}/wp-json/wp/v2/posts", metodo="POST", cabeceras={**auth(), "Content-Type": "application/json"},
-                datos=json.dumps({**listo["entrada"], "status": os.environ.get("ESTADO") or "publish"}).encode())
+                datos=json.dumps({**listo["entrada"], "meta": {"_jetpack_dont_email_post_to_subs": True}, "status": os.environ.get("ESTADO") or "publish"}).encode())
     estado["hechas"][listo["clave"]] = {"fecha": HOY, "id": r["id"], "url": r["link"], "estado": r["status"]}
     for x in listo["asins"]:  # que no se vuelva a proponer
         estado.setdefault("revisados", {}).setdefault(x, {"fecha": HOY, "review": False, "posts": []})["posts"].append(r["id"])
