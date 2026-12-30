@@ -2398,8 +2398,9 @@
   },
   "video-nada-recetas": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-30 16:01 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-30 16:01 UTC",
+      "id": "1799615301731271"
     }
   }
 }
