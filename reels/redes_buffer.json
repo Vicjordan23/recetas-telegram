@@ -4,9 +4,10 @@
   },
   "twitter": {
     "video-verguenza-recetas": {
-      "estado": "revisar",
+      "estado": "enviado",
       "fecha": "2026-12-30",
-      "intentos": 1
+      "intentos": 1,
+      "id": "6b34e540897ea2906672e3b4"
     }
   }
 }
