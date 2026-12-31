@@ -2528,6 +2528,10 @@
       "fecha": "2026-12-31 19:01 UTC",
       "id": "2624311164744682",
       "comentario": "ok"
+    },
+    "telegram": {
+      "estado": "revisar",
+      "fecha": "2026-12-31 19:03 UTC"
     }
   }
 }
