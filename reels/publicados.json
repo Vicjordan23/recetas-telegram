@@ -2537,8 +2537,9 @@
   },
   "extra-2026-12-31-2-B0B9187C2B": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-31 19:03 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-31 19:03 UTC",
+      "id": "1441199751421780"
     }
   }
 }
