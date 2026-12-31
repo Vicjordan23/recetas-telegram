@@ -2506,8 +2506,9 @@
   },
   "extra-2026-12-31-1-ESPACIO": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-31 18:01 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-31 18:01 UTC",
+      "id": "1790858805342971"
     }
   }
 }
