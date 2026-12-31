@@ -2524,8 +2524,9 @@
   },
   "video-muse-recetas-2026-12-31": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-31 19:01 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-31 19:01 UTC",
+      "id": "2624311164744682"
     }
   }
 }
