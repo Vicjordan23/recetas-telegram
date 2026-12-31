@@ -22,9 +22,10 @@
       "id": "6b3556c00ddb17bb3e06c384"
     },
     "video-uvas-recetas": {
-      "estado": "revisar",
+      "estado": "enviado",
       "fecha": "2026-12-31",
-      "intentos": 1
+      "intentos": 1,
+      "id": "6b36367d5871fb99d5cfd6d0"
     }
   }
 }
