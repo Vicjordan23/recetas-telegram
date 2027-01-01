@@ -2656,8 +2656,9 @@
   },
   "extra-2027-01-01-2-B0FS2771DS": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2027-01-01 19:06 UTC"
+      "estado": "publicado",
+      "fecha": "2027-01-01 19:06 UTC",
+      "id": "3397003797176117"
     }
   }
 }
