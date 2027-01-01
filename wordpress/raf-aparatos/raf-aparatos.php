@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: RAF Aparatos (olla lenta y Ninja Creami)
- * Description: Añade al menú lateral el grupo «Otros aparatos» y a la portada un recuadro con recetas de olla lenta y de Ninja Creami. Solo enseña lo que esté publicado. No modifica nada guardado: al desactivarlo, el menú y la portada vuelven a ser los de antes.
- * Version: 1.0.1
+ * Plugin Name: RAF Aparatos (olla lenta, olla rápida, robot, panificadora y Ninja Creami)
+ * Description: Añade al menú lateral el grupo «Otros aparatos» y a la portada un recuadro con sus recetas. Solo enseña lo que esté publicado. No modifica nada guardado: al desactivarlo, el menú y la portada vuelven a ser los de antes.
+ * Version: 1.1.0
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -14,8 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 /** Categoría => icono, nombre en el menú y guía a la que enlaza. */
 function rafap_aparatos() {
 	return array(
-		'olla-lenta'   => array( '🍲', 'Olla lenta (Crockpot)', 'olla-lenta-tiempos-y-recetas' ),
-		'ninja-creami' => array( '🍦', 'Ninja Creami', 'ninja-creami-como-funciona-y-recetas' ),
+		'olla-lenta'      => array( '🍲', 'Olla lenta (Crockpot)', 'olla-lenta-tiempos-y-recetas' ),
+		'olla-rapida'     => array( '⏱️', 'Olla rápida', 'olla-rapida-tiempos-y-recetas' ),
+		'robot-de-cocina' => array( '🥣', 'Robot (Thermomix, Mambo…)', 'robot-de-cocina-tiempos-y-recetas' ),
+		'panificadora'    => array( '🍞', 'Panificadora', 'panificadora-recetas-y-tabla' ),
+		'ninja-creami'    => array( '🍦', 'Ninja Creami', 'ninja-creami-como-funciona-y-recetas' ),
 	);
 }
 
@@ -36,13 +39,14 @@ function rafap_enlaces() {
 	return $html;
 }
 
-/** Recuadro de la portada: cuatro recetas de cada aparato, con las tarjetas de RAF Chollo. */
+/** Recuadro de la portada: dos recetas de cada aparato, con las tarjetas de RAF Chollo. Pocas, para que siga mandando la freidora. */
 function rafap_portada() {
 	$tarjetas = '';
+	$cuantas  = count( array_filter( rafap_aparatos(), function ( $a ) { return '' !== rafap_url( $a[2] ); } ) ) > 2 ? 2 : 4;
 	foreach ( rafap_aparatos() as $cat => $a ) {
 		$consulta = array(
 			'category_name'       => $cat,
-			'posts_per_page'      => 4,
+			'posts_per_page'      => $cuantas,
 			'post_status'         => 'publish',
 			'no_found_rows'       => true,
 			'ignore_sticky_posts' => true,
@@ -58,7 +62,7 @@ function rafap_portada() {
 	if ( ! $tarjetas || ! $enlaces ) {
 		return '';
 	}
-	return '<div class="raf2-sec" id="otros-aparatos"><div class="raf2-h"><h2>🍲 Olla lenta y Ninja Creami</h2></div><nav class="rafap-guias" aria-label="Guías por aparato">' . $enlaces . '</nav><div class="raf2-grid">' . $tarjetas . '</div></div>';
+	return '<div class="raf2-sec" id="otros-aparatos"><div class="raf2-h"><h2>🍲 Recetas para otros aparatos</h2></div><nav class="rafap-guias" aria-label="Guías por aparato">' . $enlaces . '</nav><div class="raf2-grid">' . $tarjetas . '</div></div>';
 }
 
 /** Cambios sobre la página ya montada, como hace RAF Secciones. Si algo no se encuentra, se deja igual. */

@@ -39,7 +39,7 @@ def fuentes(*enlaces):
 GUIAS = [
 {"slug": "olla-lenta-tiempos-y-recetas", "aparato": "olla", "etiqueta": "GUÍA Y TABLA",
  "titulo": "Olla lenta: tabla de tiempos y recetas para tu Crockpot", "sub": "Cuántas horas en alta y en baja, y los fallos que la estropean",
- "extracto": "Tabla de tiempos de la olla lenta o Crockpot en alta y en baja: carnes, legumbres y pollo, cuánta agua poner, qué no se debe meter y 9 recetas.",
+ "extracto": "Tabla de tiempos de la olla lenta o Crockpot en alta y en baja: carnes, legumbres y pollo, cuánta agua poner, qué no se debe meter y 24 recetas.",
  "datos": [("🐢", "En baja", "6 a 9 horas"), ("⚡", "En alta", "Más o menos la mitad"), ("💧", "Líquido", "Mucho menos que en cazuela")],
  "cta": "Ver la tabla ↓",
  "rapida": "Las carnes duras van de 6 a 9 horas en baja. En alta, cuenta con la mitad. Pon poco líquido, porque no se evapora, no abras la tapa y hierve antes las alubias secas.",
@@ -54,7 +54,22 @@ GUIAS = [
      ["Muslos de pollo con patatas", "6 h", "4 h", "[pollo-con-patatas-en-olla-lenta|Con limón]"],
      ["Lentejas remojadas", "7 h", "3 h y media*", "[lentejas-en-olla-lenta|Con chorizo]"],
      ["Fabes, ya hervidas 10 min", "7 h", "4 h*", "[fabada-en-olla-lenta|Fabada]"],
-     ["Garbanzos remojados", "Mejor no", "8 h", "[cocido-madrileno-en-olla-lenta|Cocido]"]]),
+     ["Garbanzos remojados", "Mejor no", "8 h", "[cocido-madrileno-en-olla-lenta|Cocido]"],
+     ["Alubias blancas, ya hervidas 10 min", "8 h", "4 h", "[alubias-blancas-en-olla-lenta|Con chorizo]"],
+     ["Garbanzos remojados, con verduras", "Mejor no", "8 h", "[garbanzos-en-olla-lenta|Con espinacas]"],
+     ["Osobuco de 3 cm", "7 h", "4 h*", "[osobuco-en-olla-lenta|Con verduras]"],
+     ["Redondo de ternera, 1,2 kg", "6 h", "Mejor no", "[redondo-de-ternera-en-olla-lenta|En salsa]"],
+     ["Albóndigas", "6 h*", "3 h", "[albondigas-en-olla-lenta|En tomate]"],
+     ["Lomo de cerdo entero", "3 a 5 h", "Mejor no", "[lomo-de-cerdo-en-olla-lenta|A la naranja]"],
+     ["Brisket o pecho de ternera, 1,5 kg", "8 a 10 h", "Mejor no", "[brisket-en-olla-lenta|Con barbacoa]"],
+     ["Pollo entero", "5 a 6 h", "3 a 4 h", "[pollo-entero-en-olla-lenta|Sin agua]"],
+     ["Ternera o cordero para desmenuzar", "8 h", "4 a 5 h*", "[barbacoa-en-olla-lenta|Barbacoa mexicana]"],
+     ["Salsa boloñesa", "8 h", "4 h", "[bolonesa-en-olla-lenta|Boloñesa]"],
+     ["Caldo de huesos", "12 a 18 h", "Mejor no", "[caldo-de-huesos-en-olla-lenta|Caldo]"],
+     ["Pulpo de 1,3 kg, congelado antes", "Mejor no", "3 h", "[pulpo-en-olla-lenta|Sin agua]"],
+     ["Pisto", "Mejor no", "3 h", "[pisto-en-olla-lenta|Pisto]"],
+     ["Alcachofas en aceite", "Mejor no", "2 h", "[alcachofas-confitadas-en-olla-lenta|Confitadas]"],
+     ["Arroz con leche", "Mejor no", "3 a 4 h", "[arroz-con-leche-en-olla-lenta|Con canela]"]]),
      p("Los tiempos con asterisco son una equivalencia orientativa, sin receta publicada que los confirme: empieza a mirar media hora antes. El resto sale de recetas de olla lenta publicadas. Cada olla calienta distinto; la primera vez, apunta lo que tarda la tuya."), ancla="af-pasos")
  + seccion("¿Alta o baja?", p("Las dos acaban con la comida muy caliente. Lo que cambia es lo que tardan en llegar. <strong>Baja</strong> es para carnes con colágeno y para dejarla sola todo el día. <strong>Alta</strong> es para garbanzos, para el pollo y para cuando vas justo de tiempo."),
      p("La tercera posición, <strong>mantener caliente</strong> (WARM), no cocina. Sirve para que el guiso espere a que llegues."))
@@ -185,3 +200,7 @@ GUIAS = [
          ("¿Hace mucho ruido?", "Sí. Quien la prueba la compara con una batidora de vaso. Dura pocos minutos."),
          ("¿Sirve para hacer granizado?", "La Deluxe tiene programa para granizados. En la original, lo más parecido es el sorbete.")]},
 ]
+
+from guias_aparatos import GUIAS_APARATOS  # noqa: E402  (usa las funciones de arriba)
+
+GUIAS += GUIAS_APARATOS

@@ -9,6 +9,10 @@ from tanda_e import TANDA_E
 from tanda_f import TANDA_F
 from tanda_g import TANDA_G
 from tanda_h import TANDA_H
+from tanda_i import TANDA_I  # noqa: E402
+from tanda_j import TANDA_J  # noqa: E402
+from tanda_k import TANDA_K  # noqa: E402
+from tanda_l import TANDA_L  # noqa: E402
 
 RECETAS = [
 {"slug": "fajitas-de-pollo-en-freidora-de-aire", "cat": 222, "cocina": "Mexicana",
@@ -1500,3 +1504,7 @@ RECETAS += TANDA_E  # congelados y pescado (29/12/2026)
 RECETAS += TANDA_F  # carnes, verduras y aperitivos (29/12/2026)
 RECETAS += TANDA_G  # huevos, panes y dulces (29/12/2026)
 RECETAS += TANDA_H  # apartado «Para quién cocinas» (30/12/2026)
+RECETAS += TANDA_I  # olla lenta, ampliación (1/1/2027)
+RECETAS += TANDA_J  # olla rápida (1/1/2027)
+RECETAS += TANDA_K  # robot de cocina (1/1/2027)
+RECETAS += TANDA_L  # panificadora (1/1/2027)

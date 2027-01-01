@@ -182,3 +182,47 @@ Tres por grupo: estudiantes, vivir solo, pareja y personas mayores. Temas del au
 | Pescadilla | cookpad.com (lomos, 175 °C, 8 min), atipicas.es (180 °C, 10-15 min) |
 | Tortilla de calabacín | infobae.com (180 °C, 15 min, calabacín pasado antes), elespectador.com (180 °C, 20 min) |
 | Compota de manzana | forktospoon.com (tapada, 190 °C, 15-20 min; manzana dura, 20-25) |
+
+## Tandas I-L (1/1/2027): 51 recetas para «Otros aparatos»
+
+Olla lenta (15 más), olla rápida, robot de cocina y panificadora (12 de cada). Temas del autocompletado de Google España. No se ha probado ninguna:
+los tiempos salen de estas fuentes y, donde no coinciden, se ha elegido el punto medio y se dice en la receta. Productos: `PRODUCTOS_SECCION` de `seccion.py`.
+
+| Recetas de olla lenta | Fuentes |
+| --- | --- |
+| Alubias, garbanzos, pisto, arroz con leche, alcachofas | tabla y recetas de directoalpaladar.com; extension.illinois.edu (hervor de las alubias); larousse.es; moncloa.com; invitadoinvierno.com |
+| Osobuco, redondo, albóndigas | directoalpaladar.com, dietdoctor.com; elcorteingles.es, consumer.es; vigoe.es |
+| Lomo de cerdo | vozpopuli.com (5 h), strongrfastr.com; 63 °C del USDA |
+| Caldo de huesos | dietdoctor.com (12-18 h), directoalpaladar.com, grupoanimal.mx |
+| Brisket, pollo entero | recipetineats.com, americastestkitchen.com, spendwithpennies.com; realfoodwholelife.com, thekitchn.com |
+| Boloñesa, pulpo, barbacoa | dadcooksdinner.com, williams-sonoma.com; myrealfood.app; lemon8, inmamamaggieskitchen.com, cookidoo |
+
+| Recetas de olla rápida | Fuentes (minutos desde que coge presión) |
+| --- | --- |
+| Lentejas, garbanzos, fabada | directoalpaladar.com (15, 20-25 y 15-20), cookpad.com |
+| Cocido, rabo de toro | okdiario.com (25 + 20; 60), grupoanimal.mx, hola.com (45) |
+| Carrilleras, codillo, pollo con patatas | directoalpaladar.com (20; 20-40; 15), elcorteingles.es (25), consumer.es (60) |
+| Osobuco | que.es (30), okdiario.com (jarrete, 20-25) |
+| Estofado | directoalpaladar.com (20-25), eldiario.es (40), okdiario.com (30) |
+| Arroz, pulpo | okdiario.com (4-5 blanco, 15-18 integral; 10 min 1 kg, 12 min 2 kg), consumer.es |
+
+Tiempos de la programable: estimación propia (en torno a un 20 % más); la receta dice que son orientativos.
+
+| Recetas de robot | Fuentes |
+| --- | --- |
+| Lentejas, salmorejo, natillas, pisto, albóndigas | recetas de vorwerk.com/es |
+| Croquetas, bechamel | directoalpaladar.com (1 l, 120 g mantequilla y 150 g harina, 10 min a 100 °C; salsa con 80-100 g por litro), cookidoo |
+| Crema de calabaza, arroz con leche, hummus, masa de pizza | directoalpaladar.com y vorwerk.com/es |
+| Risotto de setas | cocineroenredes.com (320 g, 15 min), guiamaximin.com (16 min), pacocinar.com (12 min) |
+
+Adaptar a Mambo y otros: indicaciones propias a partir de sus funciones (pala, báscula, vaporera), sin receta publicada.
+
+| Recetas de panificadora | Fuentes |
+| --- | --- |
+| Blanco, brioche | manual Panasonic SD-B2510 (400 g, 280 ml, 1 cdta; brioche 400 g, 270 ml con huevos, mantequilla en dos veces) |
+| Integral, molde | cookpad.com (500 g y 375 ml), vitamix.com; daliciasrecetas.es |
+| Sin gluten | juliaysusrecetas.com y myrealfood.app (410 g, 330 ml, 50 g de aceite), alicia.cat |
+| Espelta | daliciasrecetas.es (300 ml), periodistadigital.com (350 ml), maranatha.tf (375 ml) para 500 g |
+| Masa madre | sustainweb.org, saladinajar.com, bernardoromeroensucocina.blogspot.com (versión con levadura) |
+| Avena, centeno | littlesunnykitchen.com (360 g, 100 g, 300 ml), breaddad.com; panasonic.com (280 + 120 g, 260 ml) |
+| Bizcocho de yogur, mermelada, masa de pizza | e-cocinablog y entreclavoycanela.com (1 h 30-1 h 40); rincon-marus.blogspot.com (500 + 250 g, 1 h 20); hola.com (500 g, 300 ml) |
