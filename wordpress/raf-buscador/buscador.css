@@ -1,0 +1,28 @@
+.search #main{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:0 14px 24px}
+.search #main>.page-header,.search #main>.rafbu-tipos,.search #main>.rafbu-cuantos,.search #main>.rafbu-nada,.search #main>.paging-navigation,.search #main>.no-results{grid-column:1/-1;margin:0!important}
+.search #main>.page-header{padding:18px 0 0!important;background:none!important}
+.search #main .page-title{margin:0;font:700 26px/1.25 Fraunces,Georgia,serif;color:#2b2422}
+.search .page-title span{color:#7c1d14}
+.rafbu-tipos{display:flex;flex-wrap:wrap;gap:8px}
+.rafbu-tipos a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #7c1d14;border-radius:999px;background:#fff;color:#7c1d14!important;font:700 15px Nunito,sans-serif;text-decoration:none!important}
+.rafbu-tipos a[aria-current]{background:#7c1d14;color:#fff!important}
+.rafbu-cuantos{font:600 14px Nunito,sans-serif;color:#6b5a56}
+.rafbu-nada p{margin:0 0 10px;font:400 16px/1.5 Nunito,sans-serif}
+.search #main>article{margin:0!important;min-width:0}
+html body.search.raf2-on.raf2-on #main>article .inside-article{position:relative;display:flex;flex-direction:column;height:100%;padding:0!important;overflow:hidden;border:1px solid #f0dedb!important;border-radius:14px!important}
+.search #main>article .post-image{order:-1;margin:0!important;aspect-ratio:3/2;background:#fbf1f0}
+.search #main>article .post-image img{display:block;width:100%;height:100%;object-fit:cover}
+.search #main>article .entry-header{padding:12px 14px}
+.search #main>article .entry-title{margin:0;font:700 17px/1.3 Nunito,sans-serif}
+.search #main>article .entry-title a{color:#2b2422!important;text-decoration:none}
+.search #main>article .entry-title a::after{content:"";position:absolute;inset:0}
+.search #main>article .inside-article:hover{border-color:#7c1d14!important}
+.search #main>article .entry-title a:focus-visible::after{outline:3px solid #7c1d14;outline-offset:-3px;border-radius:14px}
+.search #main>article .entry-meta,.search #main>article .entry-summary{display:none}
+@media(max-width:767px){.search #main{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.search #main>article .entry-header{padding:10px}.search #main>article .entry-title{font-size:15px}.search #main .page-title{font-size:22px}}
+/* Sin resultados: primero el título y debajo las ideas. */
+.search-no-results .site-main{display:flex;flex-direction:column}
+.search-no-results .no-results{order:-1}
+.search-no-results .no-results .inside-article{padding:20px 14px 0}
+.search-no-results .no-results .entry-title{font-family:Fraunces,Georgia,serif;font-size:1.5rem;line-height:1.25;margin:0 0 8px}
+.search-no-results .no-results .entry-content{display:none}

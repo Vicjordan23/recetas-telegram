@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Complementos (accesorios en las recetas)
  * Description: En las tarjetas «Lo que necesitas para esta receta» pone los accesorios que usa cada receta (termómetro, molde, papel, aceitera…) en vez de otra freidora. Al final de la receta, las ofertas de freidoras también pasan a ser accesorios. Va aparte de RAF Chollo: al desactivarlo vuelven las tarjetas de antes.
- * Version: 1.3.0
+ * Version: 1.4.0
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -67,6 +67,15 @@ function rafc_fijos() {
 		'paletilla-de-cordero-en-freidora-de-aire' => array( 'asins' => array( 'B01LXI5HYH', 'B07MQ2CT98', 'B0D3VCV459' ) ),
 		'pierna-de-cordero-en-freidora-de-aire'  => array( 'asins' => array( 'B01LXI5HYH', 'B07MQ2CT98' ) ),
 	);
+}
+
+/**
+ * Desde el 1/1/2027 las tarjetas van detrás de los ingredientes: primero la receta.
+ * Las recetas con accesorios a mano se están midiendo hasta el 7/1 y cambian ese día.
+ */
+function rafc_ajustes( $slug ) {
+	$fijo = rafc_fijos()[ $slug ] ?? array();
+	return $fijo && wp_date( 'Ymd' ) < '20270107' ? $fijo : array( 'tras_lista' => true ) + $fijo;
 }
 
 /** Precios del día por ASIN; vacío si no son de hoy o no se pueden leer (la tarjeta sale sin precio). */
@@ -161,7 +170,7 @@ function rafc_cambiar( $html, $contenido, $datos, $fijo = array() ) {
 	}
 	$fin   = rafc_cierre( $html, $inicio );
 	$asins = $fin ? ( $fijo['asins'] ?? rafc_elegir( $contenido, $datos['p'] ) ) : array();
-	if ( count( $asins ) < ( $fijo ? 1 : 2 ) ) {
+	if ( count( $asins ) < ( isset( $fijo['asins'] ) ? 1 : 2 ) ) {
 		return $html;
 	}
 	$viejo   = substr( $html, $inicio, $fin - $inicio );
@@ -188,10 +197,13 @@ function rafc_bajar( $html, $tarjetas, $seccion, $fin, $cuantas ) {
 		return null;
 	}
 	$resto = substr( $html, $fin + strlen( $m[0] ) );
-	if ( ! preg_match( '~<h2[^>]*>[^<]*Lo que necesitas\s*</h2>.*?</section>~s', $resto, $lista, PREG_OFFSET_CAPTURE ) ) {
+	// Detrás de «Lo que necesitas»; si no está o va después de los pasos, justo antes de los pasos.
+	$pasos = preg_match( '~<section\b[^>]*\bid="af-pasos"~', $resto, $m, PREG_OFFSET_CAPTURE ) ? $m[0][1] : null;
+	$lista = preg_match( '~<h2[^>]*>[^<]*Lo que necesitas\s*</h2>.*?</section>~s', $resto, $m, PREG_OFFSET_CAPTURE ) ? $m[0][1] + strlen( $m[0][0] ) : null;
+	$donde = null === $lista || ( null !== $pasos && $pasos < $lista ) ? $pasos : $lista;
+	if ( null === $donde ) {
 		return null;
 	}
-	$donde  = $lista[0][1] + strlen( $lista[0][0] );
 	$estilo = 1 === $cuantas ? '<style>#necesitas .raf2-grid{grid-template-columns:minmax(0,320px)!important}</style>' : '';
 	return substr( $html, 0, $ini ) . substr_replace( $resto, $estilo . $abre . 'id="necesitas">' . $tarjetas . '</div></div>', $donde, 0 );
 }
@@ -290,7 +302,7 @@ add_filter(
 			return $html;
 		}
 		$post = get_post();
-		return $post ? rafc_cambiar( $html, $post->post_content, rafc_precios(), rafc_fijos()[ $post->post_name ] ?? array() ) : $html;
+		return $post ? rafc_cambiar( $html, $post->post_content, rafc_precios(), rafc_ajustes( $post->post_name ) ) : $html;
 	},
 	PHP_INT_MAX
 );
