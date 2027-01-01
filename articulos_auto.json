@@ -101,6 +101,12 @@
    "id": 19569,
    "url": "https://recetasdeairfryer.com/cecofry-crunch-6500-o-duoheat-6500-grill-cual-elegir/",
    "estado": "publish"
+  },
+  "B0DJ9NRV9C|B0H2H3JY3X": {
+   "fecha": "2027-01-01",
+   "id": 19657,
+   "url": "https://recetasdeairfryer.com/moulinex-easy-fry-infrared-o-compact-cual-elegir/",
+   "estado": "publish"
   }
  },
  "descartadas": {
@@ -394,6 +400,14 @@
   },
   "B0DNKBC4H6|B0FS5JHH27": {
    "fecha": "2026-12-31",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0CG6C26QW|B0CP1887MD|B0GC69WYZ3|B0HHN8SJPF": {
+   "fecha": "2027-01-01",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0DKKL9152|B0DTTTWYQT|B0H7K2NZJ5|B0HRVHMTVB": {
+   "fecha": "2027-01-01",
    "motivo": "Ya hay una entrada que los compara."
   }
  },
@@ -853,7 +867,8 @@
     12817,
     9659,
     8803,
-    8638
+    8638,
+    19657
    ]
   },
   "B0D92F557Q": {
@@ -2773,7 +2788,8 @@
    "fecha": "2026-12-25",
    "review": true,
    "posts": [
-    16892
+    16892,
+    19657
    ]
   },
   "B0FX9QVMK1": {
