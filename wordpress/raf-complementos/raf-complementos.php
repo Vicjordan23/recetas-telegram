@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Complementos (accesorios en las recetas)
  * Description: En las tarjetas «Lo que necesitas para esta receta» pone los accesorios que usa cada receta (termómetro, molde, papel, aceitera…) en vez de otra freidora. Al final de la receta, las ofertas de freidoras también pasan a ser accesorios. Va aparte de RAF Chollo: al desactivarlo vuelven las tarjetas de antes.
- * Version: 1.5.0
+ * Version: 1.5.1
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -218,6 +218,9 @@ function rafc_fuera_final( $slug ) {
 		'pierna-de-cordero-en-freidora-de-aire'    => array( 'B004NIH6T8' ),
 		'zamburinas-en-freidora-de-aire'           => array( 'B004NIH6T8', 'B000T5I364', 'B01LXI5HYH', 'B0B1M6LKGK' ),
 	);
+	if ( isset( $fuera[ $slug ] ) ) {
+		$fuera[ $slug ] = array_merge( $fuera[ $slug ], array( 'B01FGIMMWO', 'B0G1N2HB36' ) ); // Flaneras y manga pastelera.
+	}
 	return 'carrilleras-de-cerdo-en-freidora-de-aire' === $slug || wp_date( 'Ymd' ) >= '20270108' ? ( $fuera[ $slug ] ?? array() ) : array();
 }
 
