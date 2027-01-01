@@ -3,8 +3,8 @@ name: Render de la freidora por piezas
 # No publica nada: calcula los fotogramas y los deja como artefactos.
 on:
   push:
-    branches: ['claude/**']
-    paths: [fabrica/freidora/render.txt]
+    branches: ['claude/project-thread-r58dsk']      # solo esta rama: otras ramas que la heredan repetían el dibujo entero
+    paths: [fabrica/freidora/faltan.txt]
 
 permissions:
   contents: read
