@@ -3813,5 +3813,82 @@
         ]
       ]
     }
+  },
+  {
+    "id": "extra-2027-01-01-1-ESPACIO",
+    "desde": "2027-01-01 19:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2027-01-01-1-ESPACIO.mp4",
+    "facebook": "🚀 ¿A dónde vamos?\nDel espacio a la Puerta del Sol en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=social&utm_campaign=espacio-sol\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "instagram": "🚀 ¿A dónde vamos?\nDel espacio a la Puerta del Sol en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "tiktok": "🚀 ¿A dónde vamos?\nDel espacio a la Puerta del Sol en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "telegram": {
+      "texto": "🚀 ¿A dónde vamos?\nDel espacio a la Puerta del Sol en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.",
+      "botones": [
+        [
+          "🌐 Entrar en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=social&utm_campaign=espacio-sol"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "extra-2027-01-01-2-B0FS2771DS",
+    "desde": "2027-01-01 20:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2027-01-01-2-B0FS2771DS.mp4",
+    "facebook": "🔥 AEG Freidora de aire de 5 litros y 8\n\n💶 PRECIO: 99,00 € (el 01/01)\n\n¿Encender el horno para cuatro croquetas? AEG Freidora de aire de 5 litros y 8, un 33 % menos hoy.\n\n🌐 Ficha y recetas: https://recetasdeairfryer.com/producto/b0fs2771ds/?utm_source=facebook&utm_medium=social&utm_campaign=video-aeg-freidora-de-aire-de-5-litros-y-8\n🛒 Comprar: https://www.amazon.es/dp/B0FS2771DS?tag=freidoras002-21\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "instagram": "🔥 AEG Freidora de aire de 5 litros y 8\n\n💶 PRECIO: 99,00 € (el 01/01)\n\n¿Encender el horno para cuatro croquetas? AEG Freidora de aire de 5 litros y 8, un 33 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "tiktok": "🔥 AEG Freidora de aire de 5 litros y 8\n\n💶 PRECIO: 99,00 € (el 01/01)\n\n¿Encender el horno para cuatro croquetas? AEG Freidora de aire de 5 litros y 8, un 33 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "telegram": {
+      "texto": "🔥 AEG Freidora de aire de 5 litros y 8\n\n💶 PRECIO: 99,00 € (el 01/01)\n\n¿Encender el horno para cuatro croquetas? AEG Freidora de aire de 5 litros y 8, un 33 % menos hoy.\n\nEnlace de afiliado de Amazon. Voz creada con IA.",
+      "botones": [
+        [
+          "🛒 Comprar en Amazon",
+          "https://www.amazon.es/dp/B0FS2771DS?tag=freidoras002-21"
+        ],
+        [
+          "🔥 Más en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/producto/b0fs2771ds/?utm_source=telegram&utm_medium=social&utm_campaign=video-aeg-freidora-de-aire-de-5-litros-y-8"
+        ],
+        [
+          "📘 Síguenos en Facebook",
+          "https://www.facebook.com/1144067245466140"
+        ]
+      ]
+    },
+    "gancho": {
+      "formula": "pregunta",
+      "hablado": "¿Encender el horno para cuatro croquetas?",
+      "pantalla": "¿EL HORNO PARA CUATRO CROQUETAS?"
+    }
+  },
+  {
+    "id": "extra-2027-01-01-3-B098R5V1G1",
+    "desde": "2027-01-01 21:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2027-01-01-3-B098R5V1G1.mp4",
+    "facebook": "🔥 SHANNA Airfryer Freidora de Aire 6L\n\n💶 PRECIO: 54,14 € (el 01/01)\n\n¿Encender el horno para cuatro croquetas? SHANNA Airfryer Freidora de Aire 6L, un 32 % menos hoy.\n\n🌐 Ficha y recetas: https://recetasdeairfryer.com/producto/b098r5v1g1/?utm_source=facebook&utm_medium=social&utm_campaign=video-shanna-airfryer-freidora-de-aire-6l\n🛒 Comprar: https://www.amazon.es/dp/B098R5V1G1?tag=freidoras002-21\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "instagram": "🔥 SHANNA Airfryer Freidora de Aire 6L\n\n💶 PRECIO: 54,14 € (el 01/01)\n\n¿Encender el horno para cuatro croquetas? SHANNA Airfryer Freidora de Aire 6L, un 32 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "tiktok": "🔥 SHANNA Airfryer Freidora de Aire 6L\n\n💶 PRECIO: 54,14 € (el 01/01)\n\n¿Encender el horno para cuatro croquetas? SHANNA Airfryer Freidora de Aire 6L, un 32 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "telegram": {
+      "texto": "🔥 SHANNA Airfryer Freidora de Aire 6L\n\n💶 PRECIO: 54,14 € (el 01/01)\n\n¿Encender el horno para cuatro croquetas? SHANNA Airfryer Freidora de Aire 6L, un 32 % menos hoy.\n\nEnlace de afiliado de Amazon. Voz creada con IA.",
+      "botones": [
+        [
+          "🛒 Comprar en Amazon",
+          "https://www.amazon.es/dp/B098R5V1G1?tag=freidoras002-21"
+        ],
+        [
+          "🔥 Más en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/producto/b098r5v1g1/?utm_source=telegram&utm_medium=social&utm_campaign=video-shanna-airfryer-freidora-de-aire-6l"
+        ],
+        [
+          "📘 Síguenos en Facebook",
+          "https://www.facebook.com/1144067245466140"
+        ]
+      ]
+    },
+    "gancho": {
+      "formula": "pregunta",
+      "hablado": "¿Encender el horno para cuatro croquetas?",
+      "pantalla": "¿EL HORNO PARA CUATRO CROQUETAS?"
+    }
   }
 ]
