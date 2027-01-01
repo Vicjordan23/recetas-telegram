@@ -46,9 +46,10 @@
       "id": "6b37882785d68a419c26bba8"
     },
     "video-vol-recetas-002": {
-      "estado": "revisar",
+      "estado": "enviado",
       "fecha": "2027-01-01",
-      "intentos": 1
+      "intentos": 1,
+      "id": "6b37b20f7dc5efb2733ff2d6"
     }
   }
 }
