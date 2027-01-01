@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Complementos (accesorios en las recetas)
  * Description: En las tarjetas «Lo que necesitas para esta receta» pone los accesorios que usa cada receta (termómetro, molde, papel, aceitera…) en vez de otra freidora. Al final de la receta, las ofertas de freidoras también pasan a ser accesorios. Va aparte de RAF Chollo: al desactivarlo vuelven las tarjetas de antes.
- * Version: 1.4.0
+ * Version: 1.5.0
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -66,6 +66,8 @@ function rafc_fijos() {
 		'lomo-relleno-en-freidora-de-aire'       => array( 'asins' => array( 'B01LXI5HYH', 'B07MQ2CT98' ) ),
 		'paletilla-de-cordero-en-freidora-de-aire' => array( 'asins' => array( 'B01LXI5HYH', 'B07MQ2CT98', 'B0D3VCV459' ) ),
 		'pierna-de-cordero-en-freidora-de-aire'  => array( 'asins' => array( 'B01LXI5HYH', 'B07MQ2CT98' ) ),
+		// 1/1/2027: es un guiso; un molde que quepa y termómetro, sin papel ni pinzas.
+		'carrilleras-de-cerdo-en-freidora-de-aire' => array( 'asins' => array( 'B0DYDG6KPH', 'B01LXI5HYH' ), 'tras_lista' => true ),
 	);
 }
 
@@ -208,13 +210,24 @@ function rafc_bajar( $html, $tarjetas, $seccion, $fin, $cuantas ) {
 	return substr( $html, 0, $ini ) . substr_replace( $resto, $estilo . $abre . 'id="necesitas">' . $tarjetas . '</div></div>', $donde, 0 );
 }
 
+/** Accesorios que no pegan al final de una receta (1/1/2027). Las que se están midiendo cambian el 8/1. */
+function rafc_fuera_final( $slug ) {
+	$fuera = array(
+		'carrilleras-de-cerdo-en-freidora-de-aire' => array( 'B004NIH6T8', 'B0D3VCV459', 'B07MQ2CT98' ),
+		'cochinillo-en-freidora-de-aire'           => array( 'B004NIH6T8', 'B0D3VCV459' ),
+		'pierna-de-cordero-en-freidora-de-aire'    => array( 'B004NIH6T8' ),
+		'zamburinas-en-freidora-de-aire'           => array( 'B004NIH6T8', 'B000T5I364', 'B01LXI5HYH', 'B0B1M6LKGK' ),
+	);
+	return 'carrilleras-de-cerdo-en-freidora-de-aire' === $slug || wp_date( 'Ymd' ) >= '20270108' ? ( $fuera[ $slug ] ?? array() ) : array();
+}
+
 /** Accesorios del final: los que no salen ya arriba, primero los más rebajados. Solo con precio y foto de la última revisión. */
-function rafc_elegir_final( $arriba, $datos ) {
+function rafc_elegir_final( $arriba, $datos, $fuera = array() ) {
 	preg_match_all( '~/dp/(\w{10})~', $arriba, $m );
 	$usadas     = array_fill_keys( array_map( 'rafc_clase', $m[1] ), true );
 	$candidatos = array();
 	foreach ( rafc_catalogo_final() + rafc_catalogo() as $asin => $ficha ) {
-		if ( ! empty( $datos['p'][ $asin ]['p'] ) && ! empty( $datos['p'][ $asin ]['img'] ) ) {
+		if ( ! in_array( $asin, $fuera, true ) && ! empty( $datos['p'][ $asin ]['p'] ) && ! empty( $datos['p'][ $asin ]['img'] ) ) {
 			$candidatos[ $asin ] = (int) ( $datos['p'][ $asin ]['d'] ?? 0 );
 		}
 	}
@@ -238,7 +251,7 @@ function rafc_elegir_final( $arriba, $datos ) {
  * «Ofertas de hoy» del final de la receta: quien la lee ya tiene freidora, así que salen accesorios (28/12/2026).
  * Trabaja con la página montada porque RAF Chollo pinta ese bloque fuera del texto. Si el HTML no es el esperado, lo deja igual.
  */
-function rafc_final( $html, $datos ) {
+function rafc_final( $html, $datos, $fuera = array() ) {
 	$abre      = '<div class="raf2-sec" id="ofertas">';
 	$necesitas = strpos( $html, 'id="necesitas"' );
 	$seccion   = false === $necesitas ? false : strpos( $html, $abre, $necesitas );
@@ -248,7 +261,7 @@ function rafc_final( $html, $datos ) {
 		return $html;
 	}
 	$arriba = strpos( $html, '<div class="raf2-grid">', $necesitas );
-	$asins  = rafc_elegir_final( substr( $html, $arriba, max( 0, rafc_cierre( $html, $arriba ) - $arriba ) ), $datos );
+	$asins  = rafc_elegir_final( substr( $html, $arriba, max( 0, rafc_cierre( $html, $arriba ) - $arriba ) ), $datos, $fuera );
 	if ( count( $asins ) < 2 ) {
 		return $html;
 	}
@@ -276,7 +289,8 @@ add_action(
 			return;
 		}
 		$datos = rafc_precios(); // Antes de abrir el búfer: dentro no conviene pedir datos.
-		ob_start( fn( $html ) => rafc_final( $html, $datos ) );
+		$fuera = rafc_fuera_final( get_post_field( 'post_name', get_queried_object_id() ) );
+		ob_start( fn( $html ) => rafc_final( $html, $datos, $fuera ) );
 	},
 	2 // Dentro del búfer de RAF Sello, que pone después la hora de los precios.
 );
