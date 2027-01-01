@@ -65,7 +65,8 @@ if ran == "marcas":      # dónde cae cada pieza en la imagen, para los rótulos
         S.frame_set(f)
         for k, v in Q.items(): q = w2c(S, cam, bpy.data.objects["P_" + k].matrix_world @ Vector(v)); d[k].append((round(q.x, 4), round(1 - q.y, 4), round(q.z, 2)))
     json.dump(d, open(sal, "w")); sys.exit()
-a, b, s = map(int, ran.split(":")); fs = list(range(a, min(b, N), s))
+if os.path.exists(ran): fs = [int(x) for x in open(ran).read().split()]      # una lista de fotogramas sueltos
+else: a, b, s = map(int, ran.split(":")); fs = list(range(a, min(b, N), s))
 if len(sys.argv) > 5: k, n = map(int, sys.argv[5].split("/")); fs = fs[k::n]
 os.makedirs(sal, exist_ok=True)
 for f in fs:
