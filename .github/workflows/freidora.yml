@@ -1,0 +1,36 @@
+name: Render de la freidora por piezas
+
+# No publica nada: calcula los fotogramas y los deja como artefactos.
+on:
+  push:
+    branches: ['claude/**']
+    paths: [fabrica/freidora/render.txt]
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - env:
+          FREI_W: ${{ runner.temp }}/w/
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxrender1 libxxf86vm1 libxfixes3
+          pip install -q bpy==5.2.6 numpy
+          cd fabrica/freidora
+          python bajar.py
+          python escena.py | grep -a ESCENA
+          read ESC MU RANGO < render.txt
+          python anim.py "$RUNNER_TEMP/f" $ESC $MU "$RANGO" "${{ matrix.k }}/18" | grep -a HECHO
+          ls "$RUNNER_TEMP/f" | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: "f${{ matrix.k }}", path: "${{ runner.temp }}/f", compression-level: 0}
