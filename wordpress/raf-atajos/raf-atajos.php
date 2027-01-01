@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: RAF Atajos (del artículo al producto, sin rodeos)
- * Description: 1) En las guías con el primer botón de Amazon muy abajo, pone arriba los modelos de la propia guía. 2) Bajo un producto sin oferta en Amazon enseña uno parecido que sí la tiene. 3) Del 25 de diciembre al 31 de enero, ayuda a quien estrena freidora. 4) Las tablas anchas ya no se salen en el móvil. 5) Hasta el 31 de enero, la portada enlaza la guía de rebajas. No modifica nada guardado: al desactivarlo la web queda como antes.
- * Version: 1.1.0
+ * Description: 1) En las guías con el primer botón de Amazon muy abajo, pone arriba los modelos de la propia guía. 2) Bajo un producto sin oferta en Amazon enseña uno parecido que sí la tiene. 3) Del 25 de diciembre al 31 de enero, ayuda a quien estrena freidora. 4) Las tablas anchas ya no se salen en el móvil. 5) Hasta el 31 de enero, la portada enlaza la guía de rebajas. 6) El aviso de enlaces de afiliado sale arriba, antes del primer enlace a Amazon. 7) En las guías con varios modelos, el botón dice cuál abre. No modifica nada guardado: al desactivarlo la web queda como antes.
+ * Version: 1.2.1
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 const RAFAT_OFERTAS = 'https://raw.githubusercontent.com/vicjordan23/tesla-telegram/main/ofertas_recetas.json';
+const RAFAT_AVISO   = '<p class="rafat-aviso" data-nosnippet>Esta página tiene enlaces de afiliado de Amazon: si compras desde ellos, la web gana una comisión y tú pagas lo mismo.</p>';
 const RAFAT_MODELOS = 4; // Los que salen arriba en cada guía.
 
 function rafat_datos() {
@@ -183,6 +184,50 @@ function rafat_tablas( $html ) {
 	return null === $nuevo ? $html : $nuevo;
 }
 
+/** Hasta el 7 de enero de 2027 se miden los clics de estas guías: no se les cambia el botón. */
+function rafat_congelada( $slug ) {
+	return wp_date( 'Ymd' ) < '20270107' && preg_match( '~moulinex-vs-ninja|ninja-vs-cosori|empotrab|libros~', $slug );
+}
+
+/** En una guía con varios productos, «Ver en Amazon» pasa a «Ver Cosori TwinFry en Amazon». Con uno solo no hay duda y se queda igual. */
+function rafat_botones( $html ) {
+	$boton = '~(<a\b[^>]*\braf-amazon-btn\b[^>]*amazon\.es/dp/([A-Z0-9]{10})[^>]*>)\s*Ver en Amazon\s*</a>~';
+	if ( ! preg_match_all( $boton, $html, $m ) || count( array_unique( $m[2] ) ) < 2 ) {
+		return $html;
+	}
+	$nuevo = preg_replace_callback(
+		$boton,
+		function ( $x ) {
+			$modelo = rafat_datos()['modelos'][ $x[2] ] ?? null;
+			return $modelo ? $x[1] . 'Ver ' . esc_html( $modelo[0] ) . ' en Amazon</a>' : $x[0];
+		},
+		$html
+	);
+	return null === $nuevo ? $html : $nuevo;
+}
+
+/** El aviso de afiliado tiene que verse antes del primer enlace, no al final del artículo. */
+function rafat_aviso( $html ) {
+	if ( ! preg_match( '~href="[^"]*(?:amazon\.|amzn\.)~', $html ) ) {
+		return $html;
+	}
+	$aviso = RAFAT_AVISO;
+	$hero  = strpos( $html, '<section class="raf-hero-modern' );
+	$fin   = false === $hero ? false : strpos( $html, '</section>', $hero );
+	return false === $fin ? $aviso . $html : substr_replace( $html, $aviso, $fin + strlen( '</section>' ), 0 );
+}
+
+add_filter(
+	'the_content',
+	function ( $html ) {
+		if ( is_admin() || is_feed() || is_front_page() || ! is_singular( array( 'post', 'page' ) ) || ! in_the_loop() || ! is_main_query() ) {
+			return $html;
+		}
+		return rafat_aviso( has_category( 'guias' ) && ! rafat_congelada( get_post_field( 'post_name' ) ) ? rafat_botones( $html ) : $html );
+	},
+	9999 // Después de que los demás plugins pongan sus tarjetas.
+);
+
 add_filter(
 	'the_content',
 	function ( $html ) {
@@ -200,9 +245,18 @@ add_filter(
 add_action(
 	'wp_head',
 	function () {
-		if ( is_singular( 'post' ) ) {
+		if ( is_singular( array( 'post', 'page' ) ) ) {
 			echo '<style id="raf-atajos">' . file_get_contents( __DIR__ . '/atajos.css' ) . '</style>'; // phpcs:ignore
 		}
+	},
+	99
+);
+
+/** El aviso sale en toda la web. El de cookies va por encima del botón de subir, que tapaba «Rechazar» en el móvil. */
+add_action(
+	'wp_head',
+	function () {
+		echo '<style id="raf-atajos-aviso">.rafat-aviso{margin:10px 0 12px!important;padding:0 14px!important;font-size:13px!important;line-height:1.45!important;color:#6b5a56}#raf-cc{z-index:1000000!important}</style>';
 	},
 	99
 );
@@ -223,7 +277,7 @@ function rafat_rebajas() {
 add_action(
 	'template_redirect',
 	function () {
-		$enlace = is_front_page() && ! is_feed() ? rafat_rebajas() : ''; // Antes del búfer: dentro no conviene consultar la base de datos.
+		$enlace = is_front_page() && ! is_feed() ? RAFAT_AVISO . rafat_rebajas() : ''; // Antes del búfer: dentro no conviene consultar la base de datos.
 		if ( $enlace ) {
 			ob_start(
 				function ( $html ) use ( $enlace ) {
