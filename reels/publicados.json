@@ -2575,5 +2575,36 @@
       "fecha": "2026-12-31 21:01 UTC",
       "id": "18213222817374376"
     }
+  },
+  "video-vol-recetas-001": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2027-01-01 10:31 UTC",
+      "id": "1534453475318470",
+      "comentario": "ok"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2027-01-01 11:31 UTC",
+      "id": "18087680999341570"
+    }
+  },
+  "video-churros-recetas": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2027-01-01 11:01 UTC",
+      "id": "1498639985028204",
+      "comentario": "ok"
+    },
+    "telegram": {
+      "estado": "publicado",
+      "fecha": "2027-01-01 11:03 UTC",
+      "id": "1580"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2027-01-01 11:32 UTC",
+      "id": "18144712603711900"
+    }
   }
 }

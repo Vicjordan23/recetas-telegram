@@ -1,6 +1,6 @@
 {
   "sin_canal": {
-    "threads": "2026-12-31"
+    "threads": "2027-01-01"
   },
   "twitter": {
     "video-verguenza-recetas": {
@@ -32,6 +32,18 @@
       "fecha": "2026-12-31",
       "intentos": 1,
       "id": "6b36a74d897ea290663ac434"
+    },
+    "video-vol-recetas-001": {
+      "estado": "enviado",
+      "fecha": "2027-01-01",
+      "intentos": 1,
+      "id": "6b3780ea5871fb99d55a6008"
+    },
+    "video-churros-recetas": {
+      "estado": "enviado",
+      "fecha": "2027-01-01",
+      "intentos": 1,
+      "id": "6b37882785d68a419c26bba8"
     }
   }
 }
