@@ -2667,8 +2667,9 @@
       "id": "18082070900785700"
     },
     "telegram": {
-      "estado": "revisar",
-      "fecha": "2027-01-01 19:07 UTC"
+      "estado": "publicado",
+      "fecha": "2027-01-01 19:07 UTC",
+      "id": "1598"
     }
   }
 }
