@@ -2639,8 +2639,9 @@
   },
   "video-muse-recetas-2027-01-01": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2027-01-01 19:01 UTC"
+      "estado": "publicado",
+      "fecha": "2027-01-01 19:01 UTC",
+      "id": "1855199025698410"
     }
   }
 }
