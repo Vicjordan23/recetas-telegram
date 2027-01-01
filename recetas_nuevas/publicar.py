@@ -40,6 +40,15 @@ APARATOS = {
     "creami": {"categoria": ("ninja-creami", "Ninja Creami"), "dato": ("Programa", "Congelación", "Clave"), "tipo": "Postre",
                "final": "Cantidades para la tarrina original, de unos 470 ml. No pases nunca la línea MAX FILL de la tuya.",
                "mas": "Qué programa usar y qué hacer si sale en polvo: [ninja-creami-como-funciona-y-recetas|guía de la Ninja Creami]."},
+    "rapida": {"categoria": ("olla-rapida", "Olla rápida"), "dato": ("Presión", "Tiempo", "Clave"), "tipo": "Plato principal",
+               "final": "Los minutos cuentan desde que la olla coge presión y son orientativos: cambian con la olla y con el género. Sigue siempre las normas de seguridad de tu manual.",
+               "mas": "Los minutos de otros guisos están en la [olla-rapida-tiempos-y-recetas|tabla de la olla rápida]."},
+    "robot": {"categoria": ("robot-de-cocina", "Robot de cocina"), "dato": ("Ajuste", "Tiempo", "Clave"), "tipo": "Plato principal",
+              "final": "Los ajustes parten de recetas publicadas para Thermomix. En otros robots son orientativos: respeta el máximo de tu jarra y empieza a probar 5 minutos antes. Esta web no tiene relación con Vorwerk ni con Cecotec.",
+              "mas": "Cómo pasar una receta de un robot a otro: [robot-de-cocina-tiempos-y-recetas|guía de robots de cocina]."},
+    "pan": {"categoria": ("panificadora", "Panificadora"), "dato": ("Programa", "Tiempo", "Clave"), "tipo": "Pan y masas",
+            "final": "Las medidas son para una cubeta mediana. Cada harina y cada máquina absorben y hornean distinto: apunta lo que cambias.",
+            "mas": "Las medidas de los demás panes y los fallos más comunes están en la [panificadora-recetas-y-tabla|tabla de la panificadora]."},
 }
 FREIDORA = {"dato": ("Temperatura", "Tiempo", "Clave"),
             "final": "Los tiempos son orientativos: cambian con el modelo y con lo llena que vaya la cesta.",
@@ -134,7 +143,7 @@ def tarjetas(aparato, fotos):
         f'<a href="{WEB}/{r["slug"]}/" style="display:block;border:1px solid #7c1d14;border-radius:12px;overflow:hidden;background:#fff;text-decoration:none">'
         f'<img src="{fotos[foto_portada(r)]}" alt="" loading="lazy" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin:0;border-radius:0">'
         f'<span style="display:block;padding:10px 12px;font-weight:700;line-height:1.3;color:#7c1d14">'
-        f'{re.sub(r" en (olla lenta|Ninja Creami).*", "", r["titulo"])}</span></a>'
+        f'{re.sub(r" en (olla (lenta|rápida)|Ninja Creami|Thermomix|panificadora).*", "", r["titulo"])}</span></a>'
         for r in RECETAS if r.get("aparato") == aparato) + "</div>")
 
 

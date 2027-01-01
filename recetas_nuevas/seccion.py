@@ -13,6 +13,11 @@ PRODUCTOS_SECCION = {
     "Garras": ("B09DX1LSNB", "Garras para desmenuzar carne", "con dos tenedores también sale, pero con más trabajo."),
     "Creami": ("B0G26N7D9N", "Ninja CREAMi", "la máquina para la que está pensada la receta."),
     "Tarrinas": ("B0H5VZTR9D", "Juego de 4 tarrinas", "para tener varios sabores congelándose. Según su ficha valen para la NC300 y la NC301, no para la Deluxe ni la Swirl."),
+    "Rapida": ("B01EB5XTDY", "Olla rápida Tefal Secure 5 Neo de 6 litros", "dos niveles de presión y tamaño para cuatro o seis personas."),
+    "Robot": ("B0BJQQ78BY", "Robot de cocina Cecotec Mambo 11090", "con báscula y jarra de 3,3 litros, según su ficha. Thermomix se compra en la tienda de Vorwerk."),
+    "Panif": ("B092DHPJWV", "Panificadora Panasonic SD-B2510", "21 programas, con modos sin gluten, según su ficha."),
+    "Bascula": ("B06X9NQ8GX", "Báscula de cocina", "en masas, unos gramos de agua cambian el resultado."),
+    "Levadura": ("B0GD7QDLPX", "Levadura seca de panadero Caputo", "100 g en un bote que se vuelve a cerrar, cómodo si haces pan a menudo."),
 }
 
 SECCION = [
