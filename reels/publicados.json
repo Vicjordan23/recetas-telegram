@@ -2588,7 +2588,8 @@
     "facebook": {
       "estado": "publicado",
       "fecha": "2027-01-01 11:01 UTC",
-      "id": "1498639985028204"
+      "id": "1498639985028204",
+      "comentario": "ok"
     }
   }
 }
