@@ -2609,8 +2609,9 @@
   },
   "video-vol-recetas-002": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2027-01-01 14:01 UTC"
+      "estado": "publicado",
+      "fecha": "2027-01-01 14:01 UTC",
+      "id": "1846369506457602"
     }
   }
 }
