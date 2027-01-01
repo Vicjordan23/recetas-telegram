@@ -2584,8 +2584,9 @@
       "comentario": "ok"
     },
     "instagram": {
-      "estado": "revisar",
-      "fecha": "2027-01-01 11:31 UTC"
+      "estado": "publicado",
+      "fecha": "2027-01-01 11:31 UTC",
+      "id": "18087680999341570"
     }
   },
   "video-churros-recetas": {
