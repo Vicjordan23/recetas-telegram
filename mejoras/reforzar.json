@@ -289,52 +289,8 @@
  ],
  "como-descongelar-en-freidora-de-aire": [
   [
-   "sí se puede, con matices. Si tu freidora tiene programa de descongelar, úsalo (el manual lo explica). Si no, las fuentes que hemos leído apuntan a 100-130 °C durante 5-10 minutos para el pan y a 30-40 °C, en porciones pequeñas, para otros alimentos. La carne y el pescado, cocínalos justo después. Y los congelados como patatas, croquetas o nuggets normalmente no hace falta descongelarlos.",
-   "el pan, sí: 100-130 °C durante 5-10 minutos. La carne y el pescado crudos, mejor en la nevera. Las patatas, las croquetas y los nuggets van directos a la cesta, sin descongelar. Si tu freidora trae programa de descongelar, sigue su manual."
-  ],
-  [
-   "Si tu modelo no lo tiene, hay que improvisar a baja temperatura y vigilar.",
-   "Si tu modelo no lo tiene, usa el método del pan de esta guía y deja la carne y el pescado para la nevera."
-  ],
-  [
-   "<td>Precaución: método seguro, sin mantenerlos en la zona de peligro, y cocción inmediata después.</td>",
-   "<td>Mejor en la nevera. Cocínalos en cuanto estén descongelados.</td>"
-  ],
-  [
-   "<td>Otros alimentos</td><td>30-40 °C</td><td>Según tipo y peso</td><td>Porciones pequeñas y repartidas en la cesta (otra fuente)</td>",
-   "<td>Carne y pescado crudos</td><td>En la nevera, no en la cesta</td><td>Según tipo y peso</td><td>A temperatura templada pasan tiempo en la zona de peligro</td>"
-  ],
-  [
-   "<p>Las fuentes no coinciden entre sí en las cifras (30-40 °C frente a 100 °C), así que empieza siempre por la temperatura más baja y revisa con frecuencia.</p>",
-   "<p>Una de las fuentes propone una temperatura muy baja para otros alimentos. No la recomendamos: queda dentro de la zona de peligro que explicamos justo debajo.</p>"
-  ],
-  [
-   "Por eso, si descongelas carne o pescado en la freidora, <strong>cocínalo justo después</strong> y no lo dejes a temperatura ambiente.",
-   "Por eso la carne y el pescado crudos se descongelan mejor en la nevera. Si usas el programa de tu freidora, <strong>cocínalos justo después</strong> y no los dejes a temperatura ambiente."
-  ],
-  [
-   "Las fuentes leídas solo dan una pauta general para «otros alimentos» (30-40 °C, porciones pequeñas y repartidas en la cesta, según tipo y peso): no consta un tiempo específico para descongelar pescado. Por seguridad, cocínalo justo después de descongelarlo, hasta los 62,8 °C internos que indica el USDA, y para piezas grandes la nevera sigue siendo lo más prudente.",
-   "Mejor en la nevera: no hemos encontrado un tiempo fiable para descongelarlo en la freidora. Cocínalo justo después, hasta los 62,8 °C en el centro que indica el USDA."
-  ],
-  [
-   "<p>Una fuente sugiere hacerlo a baja temperatura (30-40 °C) en porciones pequeñas. Por seguridad, cocínala enseguida; para piezas grandes la nevera es más prudente.</p>",
-   "<p>El pan, sí; la carne cruda, mejor en la nevera: así no pasa horas en la zona de peligro (4,4-60 °C). Si tu freidora trae programa de descongelar, sigue su manual y cocínala justo después.</p>"
-  ],
-  [
-   "\"text\":\"Una fuente sugiere hacerlo a baja temperatura (30-40 °C) en porciones pequeñas. Por seguridad, cocínala enseguida; para piezas grandes la nevera es más prudente.\"",
-   "\"text\":\"El pan, sí; la carne cruda, mejor en la nevera: así no pasa horas en la zona de peligro (4,4-60 °C). Si tu freidora trae programa de descongelar, sigue su manual y cocínala justo después.\""
-  ],
-  [
-   "<p>No. Xataka Home advierte de que debe incluirlo el modelo; si no lo tiene, usa una temperatura baja y vigila.</p>",
-   "<p>No. Xataka Home advierte de que debe incluirlo el modelo; si no lo tiene, úsala solo para templar pan.</p>"
-  ],
-  [
-   "\"text\":\"No. Xataka Home advierte de que debe incluirlo el modelo; si no lo tiene, usa una temperatura baja y vigila.\"",
-   "\"text\":\"No. Xataka Home advierte de que debe incluirlo el modelo; si no lo tiene, úsala solo para templar pan.\""
-  ],
-  [
-   "<p>Las fuentes leídas no dan un tiempo específico para el pescado, solo la pauta general de 30-40 °C en porciones pequeñas. Cocínalo justo después, hasta 62,8 °C en el centro según el USDA; para piezas grandes, mejor la nevera.</p>",
-   "<p>Mejor en la nevera: no hemos encontrado un tiempo fiable para hacerlo en la freidora. Cocínalo justo después, hasta 62,8 °C en el centro según el USDA.</p>"
+   "en las que no lo tienen, se puede hacer a baja temperatura.",
+   "en las que no lo tienen, solo conviene para el pan."
   ]
  ],
  "como-recalentar-comida-en-freidora-de-aire": [
@@ -387,6 +343,20 @@
   [
    "sácalas en cuanto se doren y sírvelas al momento.</p>",
    "sácalas en cuanto se doren y sírvelas al momento. Si soléis ser uno o dos, mira las <a href=\"https://recetasdeairfryer.com/moulinex-crisp-and-go-cristal-review/\">opiniones de la Moulinex Crisp&amp;Go de cristal</a>.</p>"
+  ]
+ ],
+ "tabla-conversion-horno-a-freidora-de-aire": [
+  [
+   "<h2>🧮 ¿Calculadora, «bake» o equivalencia? La cuenta en dos pasos</h2><div class=\"af-specs\" id=\"raf-conversor\"><h3>🧮 Calculadora de horno a freidora de aire</h3><p><label>Temperatura de horno (°C) <input type=\"number\" id=\"raf-conv-temp\" value=\"180\" min=\"50\" max=\"300\" step=\"5\"></label> <label>Tiempo de horno (minutos) <input type=\"number\" id=\"raf-conv-min\" value=\"20\" min=\"1\" max=\"600\" step=\"1\"></label> <button type=\"button\" id=\"raf-conv-btn\">Calcular</button></p><p id=\"raf-conv-out\" aria-live=\"polite\">Introduce la temperatura y el tiempo de tu receta de horno.</p><p><strong>Equivalencias rápidas:</strong> 160 °C → 140 °C · 180 °C → 160 °C · 200 °C → 180 °C · 220 °C → 200 °C.</p><p>Resultado orientativo: revisa el punto antes de que acabe el tiempo estimado, sobre todo en piezas gruesas o rebozados.</p></div><script>",
+   "<h2>🧮 ¿Calculadora, «bake» o equivalencia? La cuenta en dos pasos</h2><script>"
+  ],
+  [
+   "Empieza a revisar antes de que se cumpla el tiempo de la receta.</p>",
+   "Empieza a revisar antes de que se cumpla el tiempo de la receta.</p><div class=\"af-specs\" id=\"raf-conversor\"><h3>🧮 Calculadora de horno a freidora de aire</h3><p><label>Temperatura de horno (°C) <input type=\"number\" id=\"raf-conv-temp\" value=\"180\" min=\"50\" max=\"300\" step=\"5\"></label> <label>Tiempo de horno (minutos) <input type=\"number\" id=\"raf-conv-min\" value=\"20\" min=\"1\" max=\"600\" step=\"1\"></label> <button type=\"button\" id=\"raf-conv-btn\">Calcular</button></p><p id=\"raf-conv-out\" aria-live=\"polite\">Introduce la temperatura y el tiempo de tu receta de horno.</p><p><strong>Equivalencias rápidas:</strong> 160 °C → 140 °C · 180 °C → 160 °C · 200 °C → 180 °C · 220 °C → 200 °C.</p><p>Resultado orientativo: revisa el punto antes de que acabe el tiempo estimado, sobre todo en piezas gruesas o rebozados.</p></div>"
+  ],
+  [
+   "Usa la calculadora sencilla de esta sección o resuelve",
+   "Usa la calculadora de arriba o resuelve"
   ]
  ]
 }
