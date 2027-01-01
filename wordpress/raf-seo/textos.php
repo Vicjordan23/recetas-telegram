@@ -2,7 +2,7 @@
 /**
  * Título y descripción para Google de páginas que no reciben visitas de Google (Search Console, 3 meses a 29/12/2026).
  * slug => array( título o '', descripción o '' ). Las categorías llevan «categoria:» delante.
- * No añadir aquí páginas con clics: un título nuevo puede moverlas de sitio.
+ * No añadir aquí páginas con clics (un título nuevo puede moverlas de sitio), salvo la prueba del final.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -56,4 +56,14 @@ return array(
 	'roscon-de-reyes-relleno-de-nata-en-freidora-de-aire' => array( '', 'Roscón de Reyes relleno de nata en freidora de aire: masa de brioche al azahar, 18-22 minutos a 160 °C, y cómo rellenarlo sin que se baje.' ),
 	'varitas-de-merluza-en-freidora-de-aire'    => array( '', 'Varitas de merluza en freidora de aire: directas del congelador, 8-10 minutos a 200 °C en una sola capa y con vuelta a mitad.' ),
 	'freidora-de-aire-cuisinart-opiniones'      => array( '', 'Opiniones de las freidoras de aire Cuisinart: ClearView de cristal, la doble de 10,4 litros y la Tri Zone con horno. Diferencias y pegas.' ),
+
+	// Prueba de títulos del 1/1/2027, con el OK de Vic (páginas CON visitas: muchas impresiones y pocos clics). Comparar hacia el 1/2.
+	// Antes: «Recalentar comida en freidora de aire: 150 °C y 3-5 min» · «Descongelar en freidora de aire: qué sí, qué no y tiempos» ·
+	// «Horno a freidora de aire: tabla de conversión y calculadora» · «Papel de aluminio en freidora de aire: sí, con estas 3 reglas».
+	'como-recalentar-comida-en-freidora-de-aire' => array( 'Recalentar en airfryer: pizza, patatas, pollo y croquetas', 'Recalentar en airfryer no es igual para todo. Tabla para pizza, patatas, pollo, pescado y bollería, con lo que debes vigilar en cada uno.' ),
+	'como-descongelar-en-freidora-de-aire'      => array( '¿Descongelar en airfryer? Cuándo sí y cuándo mejor no', 'Pan sí; carne y pescado, mejor en la nevera. Mira qué alimentos puedes meter congelados en la airfryer y cuáles no, en una tabla rápida.' ),
+	'tabla-conversion-horno-a-freidora-de-aire' => array( 'Convertir horno a freidora de aire: tabla y calculadora', 'Pon los grados y minutos del horno y te damos los de la freidora de aire. Con tabla por platos y el error que más comidas quema.' ),
+	'papel-de-aluminio-en-la-freidora-de-aire'  => array( 'Papel de aluminio en airfryer: cuándo sí y cuándo no', 'Sí, con comida encima y sin tapar la cesta. Con limón o tomate, mejor no. Qué dice tu manual y qué papel usar en su lugar.' ),
+	// Descripción desde el 8/1/2027: hasta entonces la página está en una medición.
+	'cochinillo-en-freidora-de-aire'            => array( '', wp_date( 'Ymd' ) >= '20270108' ? 'Cochinillo en freidora de aire con la piel crujiente: careta en 30-35 minutos a 200 ºC y medio cochinillo a 180 ºC. Cómo secar la piel y medir la pieza.' : '' ),
 );
