@@ -12,11 +12,11 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 170
     strategy:
       fail-fast: false
       matrix:
-        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,7 +30,8 @@ jobs:
           python bajar.py
           python escena.py | grep -a ESCENA
           read ESC MU RANGO < render.txt
-          python anim.py "$RUNNER_TEMP/f" $ESC $MU "$RANGO" "${{ matrix.k }}/18" | grep -a HECHO
+          python anim.py "$RUNNER_TEMP/f" $ESC $MU "$RANGO" "${{ matrix.k }}/17" | grep -a HECHO
           ls "$RUNNER_TEMP/f" | wc -l
       - uses: actions/upload-artifact@v4
+        if: always()      # si se corta, se guarda lo dibujado
         with: {name: "f${{ matrix.k }}", path: "${{ runner.temp }}/f", compression-level: 0}
