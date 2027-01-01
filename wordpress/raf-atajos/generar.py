@@ -78,7 +78,10 @@ def main():
             if len(t) >= 2:
                 guias[x["slug"]] = t
         pagina += 1
-    datos = {"modelos": dict(sorted(modelos.items())), "guias": dict(sorted(guias.items()))}
+    # «nombres»: productos sin análisis propio (ASIN => nombre corto del botón). Los hizo Muse (buzón #30); aquí se conservan.
+    viejos = json.loads((AQUI / "datos.json").read_text(encoding="utf-8")).get("nombres", {})
+    datos = {"modelos": dict(sorted(modelos.items())), "guias": dict(sorted(guias.items())),
+             "nombres": {a: n for a, n in viejos.items() if a not in modelos}}
     (AQUI / "datos.json").write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(len(modelos), "modelos;", len(guias), "guías")
 

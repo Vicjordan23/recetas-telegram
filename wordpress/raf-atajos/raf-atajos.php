@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF Atajos (del artículo al producto, sin rodeos)
  * Description: 1) En las guías con el primer botón de Amazon muy abajo, pone arriba los modelos de la propia guía. 2) Bajo un producto sin oferta en Amazon enseña uno parecido que sí la tiene. 3) Del 25 de diciembre al 31 de enero, ayuda a quien estrena freidora. 4) Las tablas anchas ya no se salen en el móvil. 5) Hasta el 31 de enero, la portada enlaza la guía de rebajas. 6) El aviso de enlaces de afiliado sale arriba, antes del primer enlace a Amazon. 7) En las guías con varios modelos, el botón dice cuál abre. No modifica nada guardado: al desactivarlo la web queda como antes.
- * Version: 1.2.1
+ * Version: 1.2.2
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -198,8 +198,9 @@ function rafat_botones( $html ) {
 	$nuevo = preg_replace_callback(
 		$boton,
 		function ( $x ) {
-			$modelo = rafat_datos()['modelos'][ $x[2] ] ?? null;
-			return $modelo ? $x[1] . 'Ver ' . esc_html( $modelo[0] ) . ' en Amazon</a>' : $x[0];
+			$datos  = rafat_datos();
+			$nombre = $datos['modelos'][ $x[2] ][0] ?? $datos['nombres'][ $x[2] ] ?? '';
+			return '' !== $nombre ? $x[1] . 'Ver ' . esc_html( $nombre ) . ' en Amazon</a>' : $x[0];
 		},
 		$html
 	);
