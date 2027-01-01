@@ -1,26 +1,26 @@
 {
- "generado": "2026-12-31T22:51:38Z",
+ "generado": "2027-01-01T13:57:32Z",
  "dias": 7,
  "youtube": {
   "usuario": "recetasdeairfryer",
-  "seguidores": 13,
-  "publicaciones": 82,
-  "vistas_total": 23357,
-  "recientes": 34,
-  "vistas": 14826,
-  "me_gusta": 96,
-  "ultimo": "2026-12-31T20:00:32Z",
-  "leido": "2026-12-31T22:51:38Z",
+  "seguidores": 15,
+  "publicaciones": 87,
+  "vistas_total": 24471,
+  "recientes": 35,
+  "vistas": 14491,
+  "me_gusta": 90,
+  "ultimo": "2027-01-01T11:04:28Z",
+  "leido": "2027-01-01T13:57:32Z",
   "error": null
  },
  "x": {
   "usuario": "recetairfryer",
   "seguidores": 1,
-  "recientes": 5,
-  "vistas": 3,
+  "recientes": 7,
+  "vistas": 4,
   "me_gusta": 0,
-  "ultimo": "2026-12-31T19:04:51Z",
-  "leido": "2026-12-31T22:51:38Z",
+  "ultimo": "2027-01-01T11:04:14Z",
+  "leido": "2027-01-01T13:57:32Z",
   "error": null
  },
  "pinterest": {
@@ -30,6 +30,6 @@
   "leidos": 50,
   "guardados": 0,
   "leido": "2026-12-31T22:51:38Z",
-  "error": null
+  "error": "widgets.pinterest.com respondió 429"
  }
 }
