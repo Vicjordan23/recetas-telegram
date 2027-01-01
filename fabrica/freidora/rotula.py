@@ -8,7 +8,7 @@ def F(n, t, p):
         nm = a["name"].decode() if isinstance(a["name"], bytes) else a["name"]
         v.append(p if nm.lower().startswith("weight") else min(144, a["maximum"]) if "optical" in nm.lower() else a["default"])
     f.set_variation_by_axes(v); return f
-FT, FN, FS, FW, FG = F("Fraunces", 92, 700), F("Nunito", 46, 900), F("Nunito", 32, 700), F("Nunito", 44, 900), F("Nunito", 32, 800)
+FT, FN, FS, FW, FG = F("Fraunces", 88, 700), F("Nunito", 46, 900), F("Nunito", 32, 700), F("Nunito", 44, 900), F("Nunito", 32, 800)
 GR, OR, CL = (124, 29, 20), (217, 164, 65), (255, 248, 246)
 logo = Image.open(lo).convert("RGBA").resize((92, 92), Image.LANCZOS); mk = Image.new("L", (368, 368), 0); ImageDraw.Draw(mk).ellipse((4, 4, 364, 364), fill=255); logo.putalpha(mk.resize((92, 92), Image.LANCZOS))
 R = [("cristal", 3.9, 5.5, 1, "Pantalla táctil", "Aquí eliges grados y minutos"), ("placa", 5.1, 6.9, -1, "Placa electrónica", "El cerebro: controla el calor"),
@@ -31,7 +31,7 @@ for x in fs:
     d.rounded_rectangle((210, 112, 870, 228), 58, fill=(*GR, 235), outline=(*OR, 255), width=3); c.alpha_composite(logo, (224, 124))
     d.text((590, 153), "recetasdeairfryer.com", font=FW, fill=CL, anchor="mm"); d.text((590, 198), "Telegram: @recetasdeairfryer_es", font=FG, fill=(255, 222, 160), anchor="mm")
     a = 1 - s((t - 1.5) / .35)
-    if a > 0: texto(d, (540, 318), "¿Qué hay dentro", FT, CL, a); texto(d, (540, 422), "de tu freidora?", FT, (255, 214, 140), a)
+    if a > 0: texto(d, (540, 304), "¿Qué hay dentro", FT, CL, a); texto(d, (540, 404), "de tu freidora?", FT, (255, 214, 140), a)
     for p, t0, t1, la, n1, n2 in R:
         a = vis(t, t0, t1)
         if a <= 0 or i >= len(M[p]): continue
