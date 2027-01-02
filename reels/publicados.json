@@ -2757,8 +2757,9 @@
   },
   "video-piezas-recetas": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2027-01-02 16:01 UTC"
+      "estado": "publicado",
+      "fecha": "2027-01-02 16:01 UTC",
+      "id": "1852184312701599"
     }
   }
 }
