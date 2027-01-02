@@ -2830,8 +2830,9 @@
       "comentario": "ok"
     },
     "instagram": {
-      "estado": "revisar",
-      "fecha": "2027-01-02 20:04 UTC"
+      "estado": "publicado",
+      "fecha": "2027-01-02 20:04 UTC",
+      "id": "17999774330848925"
     }
   }
 }
