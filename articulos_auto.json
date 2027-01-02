@@ -413,6 +413,22 @@
   "B0B6XRPZ31|B0CP1887MD|B0GC69WYZ3|B0HHN8SJPF": {
    "fecha": "2027-01-01",
    "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0CLXVD69T|B0DJBPL5C8|B0DYP7FWS2|B0GT69QK86": {
+   "fecha": "2027-01-02",
+   "motivo": "Productos de tipos distintos: no tiene sentido compararlos."
+  },
+  "B0CG6C26QW|B0CP1887MD|B0CZXXVKS7|B0GC69WYZ3": {
+   "fecha": "2027-01-02",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0BPYX2TGJ|B0G7HSS6JP": {
+   "fecha": "2027-01-02",
+   "motivo": "Ya hay una entrada que los compara."
+  },
+  "B0BFB3Q7SD|B0BQ1VZ1WP": {
+   "fecha": "2027-01-02",
+   "motivo": "Ya hay una entrada que los compara."
   }
  },
  "revisados": {
@@ -2988,6 +3004,22 @@
     13696,
     12372,
     9659
+   ]
+  },
+  "B09DL9JY4G": {
+   "fecha": "2027-01-02",
+   "review": true,
+   "posts": [
+    12486,
+    9659
+   ]
+  },
+  "B09N45CGS1": {
+   "fecha": "2027-01-02",
+   "review": true,
+   "posts": [
+    9659,
+    9376
    ]
   }
  }
