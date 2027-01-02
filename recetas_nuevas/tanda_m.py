@@ -20,7 +20,7 @@ TANDA_M = [
  'intro': 'La <strong>lubina a la sal en freidora de aire</strong> es el plato de dos que se abre en la mesa rompiendo '
           'la costra: carne blanca, jugosa y sin sal añadida, porque la piel y las escamas protegen el pescado. Solo '
           'necesitas una pieza que quepa en la cesta y un molde que recoja la sal.',
- 'dato': ['500 g, sin escamar', '190 °C, 20-22 min', '63 °C en el centro'],
+ 'dato': ['190 °C', '20-22 min', 'Comprueba 63 °C en el centro'],
  'ing': ['<strong>1</strong> lubina entera de 500 g, eviscerada y sin escamar',
          '<strong>1 kg</strong> de sal gruesa para hornear',
          '<strong>1</strong> clara de huevo',
@@ -86,7 +86,7 @@ TANDA_M = [
  'intro': 'La <strong>fondue de camembert en freidora de aire</strong> es el entrante de San Valentín que se pone en '
           'el centro y se comparte sin prisas: corteza dorada, interior cremoso y pan caliente para mojar. La clave es '
           'atemperar la pieza y vigilarla desde los 10 minutos, porque pasa de cremosa a líquida muy deprisa.',
- 'dato': ['250 g, atemperado 20 min', '180 °C, 10-12 min', 'Reposo 5 min'],
+ 'dato': ['180 °C', '10-12 min', 'El queso, 20 min fuera de la nevera antes'],
  'ing': ['<strong>1</strong> camembert de 250 g, en su caja de madera o molde de 12 cm',
          '<strong>1 cucharadita</strong> de miel',
          'Tomillo o romero, pimienta negra',
@@ -151,7 +151,7 @@ TANDA_M = [
  'intro': 'El <strong>hojaldre de espinacas y queso en freidora de aire</strong> es una cena vegetariana de dos que '
           'parece de pastelería: capas crujientes y un relleno verde y salado de feta. Todo depende de escurrir bien '
           'las espinacas; si sueltan agua dentro, la base queda blanda.',
- 'dato': ['200 g espinacas escurridas', '180 °C, 12 min', 'Enfriar relleno 10 min'],
+ 'dato': ['180 °C', '12 min', 'Espinacas bien escurridas y frías'],
  'ing': ['<strong>1</strong> lámina de hojaldre refrigerada de 230 g',
          '<strong>200 g</strong> de espinacas frescas',
          '<strong>100 g</strong> de queso feta escurrido',
@@ -222,7 +222,7 @@ TANDA_M = [
  'intro': 'La <strong>crème brûlée en freidora de aire</strong> es el final de San Valentín en dos ramequines: crema '
           'de vainilla sedosa bajo una lámina de caramelo que se rompe con la cuchara. La freidora mantiene un calor '
           'suave y parejo; la paciencia la pone la nevera, mínimo dos horas.',
- 'dato': ['150 °C, 14-16 min', 'Centro a 71 °C', '2 h mínimo de frío'],
+ 'dato': ['150 °C', '14-16 min, más 2 h de frío', 'Centro tembloroso, a 71 °C'],
  'ing': ['<strong>300 ml</strong> de nata para montar',
          '<strong>3</strong> yemas de huevo',
          '<strong>40 g</strong> de azúcar, más 2 cucharaditas para caramelizar',
