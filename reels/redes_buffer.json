@@ -64,9 +64,10 @@
       "id": "6b3817007dc5efb273725474"
     },
     "video-macarrones-recetas": {
-      "estado": "revisar",
+      "estado": "enviado",
       "fecha": "2027-01-02",
-      "intentos": 1
+      "intentos": 1,
+      "id": "6b38cb7b85d68a419cb5d175"
     }
   }
 }
