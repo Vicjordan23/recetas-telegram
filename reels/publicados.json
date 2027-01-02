@@ -2721,8 +2721,9 @@
   },
   "video-nevera-recetas": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2027-01-02 11:01 UTC"
+      "estado": "publicado",
+      "fecha": "2027-01-02 11:01 UTC",
+      "id": "41500665862879933"
     }
   }
 }
