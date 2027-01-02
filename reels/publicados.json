@@ -2706,8 +2706,9 @@
       "comentario": "ok"
     },
     "instagram": {
-      "estado": "revisar",
-      "fecha": "2027-01-02 11:32 UTC"
+      "estado": "publicado",
+      "fecha": "2027-01-02 11:32 UTC",
+      "id": "18123775400084507"
     }
   },
   "video-vol-recetas-007": {
