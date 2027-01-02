@@ -226,3 +226,7 @@ Adaptar a Mambo y otros: indicaciones propias a partir de sus funciones (pala, b
 | Masa madre | sustainweb.org, saladinajar.com, bernardoromeroensucocina.blogspot.com (versión con levadura) |
 | Avena, centeno | littlesunnykitchen.com (360 g, 100 g, 300 ml), breaddad.com; panasonic.com (280 + 120 g, 260 ml) |
 | Bizcocho de yogur, mermelada, masa de pizza | e-cocinablog y entreclavoycanela.com (1 h 30-1 h 40); rincon-marus.blogspot.com (500 + 250 g, 1 h 20); hola.com (500 g, 300 ml) |
+
+| Recetas de San Valentín (2/1/2027, textos y fotos de Muse) | Fuentes |
+| --- | --- |
+| Crème brûlée, hojaldre, lubina a la sal, camembert | `datos/recetas-31/` del repositorio buzon-agentes; notas de revisión en Drive, carpetas «31 - …» |
