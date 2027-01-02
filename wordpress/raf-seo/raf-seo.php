@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RAF SEO (páginas parecidas y textos para Google)
  * Description: 1) Al final de cada receta, guía y análisis enlaza seis páginas parecidas, para que ninguna se quede sin enlaces. 2) Corrige el título y la descripción para Google de páginas que no recibían visitas. 3) Pone título e introducción a los listados de categoría. No modifica nada guardado: al desactivarlo la web queda como antes.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires PHP: 7.4
  * Author: Recetas de Airfryer
  */
@@ -40,6 +40,30 @@ foreach ( array( 'title', 'description' ) as $rafseo_n => $rafseo_campo ) {
 	add_filter( "rank_math/opengraph/facebook/$rafseo_campo", $rafseo_f, 20 );
 	add_filter( "rank_math/opengraph/twitter/$rafseo_campo", $rafseo_f, 20 );
 }
+
+/**
+ * Costilla de ternera: los datos para Google que guarda Rank Math decían «costillar (short ribs)», una pieza que pide
+ * una hora o más, y la receta es de tiras finas en 25-30 minutos.
+ */
+add_filter(
+	'rank_math/json_ld',
+	function ( $datos ) {
+		if ( ! is_array( $datos ) || ! is_singular( 'post' ) || 'costilla-de-ternera-en-freidora-de-aire' !== get_post_field( 'post_name', get_queried_object_id() ) ) {
+			return $datos;
+		}
+		foreach ( $datos as $k => $x ) {
+			if ( is_array( $x ) && 'Recipe' === ( $x['@type'] ?? '' ) && is_array( $x['recipeIngredient'] ?? null ) ) {
+				foreach ( $x['recipeIngredient'] as $i => $t ) {
+					if ( false !== strpos( (string) $t, 'short ribs' ) ) {
+						$datos[ $k ]['recipeIngredient'][ $i ] = 'Costilla de ternera en tiras finas';
+					}
+				}
+			}
+		}
+		return $datos;
+	},
+	999
+);
 
 /* ---------- Título e introducción de las categorías ---------- */
 

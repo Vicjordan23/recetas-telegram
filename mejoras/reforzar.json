@@ -358,5 +358,33 @@
    "Usa la calculadora sencilla de esta sección o resuelve",
    "Usa la calculadora de arriba o resuelve"
   ]
+ ],
+ "bizcocho-ligero-en-freidora-de-aire": [
+  [
+   "<li><a href=\"https://www.amazon.es/dp/B0DYDG6KPH?tag=freidoras002-21\" rel=\"nofollow sponsored noopener\" target=\"_blank\">Molde para esta receta: usa un molde apto para freidora de aire de hasta 18 cm de diámetro y 7 cm de altura máxima, y llénalo solo hasta dos tercios. Mide tu cesta antes de comprarlo o usarlo.</a>: la masa no se pega y se desmolda entera (según la ficha, para cestas cuadradas de 4,5 a 8 L; mide la tuya antes).</li>",
+   "<li>Molde de hasta 18 cm de diámetro y 7 cm de alto: es la medida de esta receta.</li><li><a href=\"https://www.amazon.es/dp/B0DYDG6KPH?tag=freidoras002-21\" rel=\"nofollow sponsored noopener\" target=\"_blank\">Molde de silicona de 19-23 cm</a>: solo si tu cesta es cuadrada y de 4,5 a 8 L, según su ficha. Es más ancho, así que el bizcocho queda más bajo y se hace antes: míralo desde el minuto 20.</li>"
+  ],
+  [
+   "<strong>Útil para esta receta:</strong> Molde para esta receta: usa un molde apto para freidora de aire de hasta 18 cm de diámetro y 7 cm de altura máxima, y llénalo solo hasta dos tercios. Mide tu cesta antes de comprarlo o usarlo.</p>",
+   "<strong>Si tu cesta es grande (4,5 a 8 L):</strong> molde de silicona de 19-23 cm. El bizcocho queda más bajo y se hace antes.</p>"
+  ],
+  [
+   "<summary>¿Qué molde uso?</summary><p>Molde para esta receta: usa un molde apto para freidora de aire de hasta 18 cm de diámetro y 7 cm de altura máxima, y llénalo solo hasta dos tercios. Mide tu cesta antes de comprarlo o usarlo.</p>",
+   "<summary>¿Qué molde uso?</summary><p>Uno apto para freidora de aire, de hasta 18 cm de diámetro y 7 cm de alto, lleno solo hasta dos tercios. Mide tu cesta antes de comprarlo.</p>"
+  ],
+  [
+   "\"text\": \"Molde para esta receta: usa un molde apto para freidora de aire de hasta 18 cm de diámetro y 7 cm de altura máxima, y llénalo solo hasta dos tercios. Mide tu cesta antes de comprarlo o usarlo.\"",
+   "\"text\": \"Uno apto para freidora de aire, de hasta 18 cm de diámetro y 7 cm de alto, lleno solo hasta dos tercios. Mide tu cesta antes de comprarlo.\""
+  ],
+  [
+   "data-min=\"25\" data-temp=\"180\"",
+   "data-min=\"25\" data-temp=\"160\""
+  ]
+ ],
+ "costilla-de-ternera-en-freidora-de-aire": [
+  [
+   "<span>🥩 Costillar de ternera</span>",
+   "<span>🥩 Tiras finas de costilla</span>"
+  ]
  ]
 }
