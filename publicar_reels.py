@@ -89,6 +89,11 @@ def preparar_facebook(video, texto, token, llamar, dormir):
     return publicar
 
 
+class Video(bytes):
+    """El vídeo y su dirección pública, para que Instagram pueda bajárselo él si rechaza la subida directa."""
+    url = ""
+
+
 def preparar_instagram(video, texto, token, llamar, dormir):
     usuario = os.environ.get("IG_USER_ID", "")
     if not usuario:
@@ -98,7 +103,15 @@ def preparar_instagram(video, texto, token, llamar, dormir):
     parametros = urllib.parse.urlencode({"media_type": "REELS", "upload_type": "resumable", "caption": texto[:2200]})
     contenedor = llamar(f"{API}/{usuario}/media?{parametros}", token, datos={})
     id_ = campo(contenedor, "id")
-    subir(campo(contenedor, "uri"), video, token, llamar)
+    try:
+        subir(campo(contenedor, "uri"), video, token, llamar)
+    except Fallo as e:
+        # 02/01/2027: con algunos vídeos la subida directa da siempre «ProcessingFailedError»; entonces Instagram lo baja de su dirección
+        if "ProcessingFailedError" not in str(e) or not getattr(video, "url", ""):
+            raise
+        print("instagram: la subida directa ha fallado, se prueba con la dirección del vídeo")
+        parametros = urllib.parse.urlencode({"media_type": "REELS", "video_url": video.url, "caption": texto[:2200]})
+        id_ = campo(llamar(f"{API}/{usuario}/media?{parametros}", token, datos={}), "id")
     for _ in range(ESPERAS):
         estado = llamar(f"{API}/{id_}?fields=status_code,status", token)
         if estado.get("status_code") == "FINISHED":
@@ -342,7 +355,8 @@ def main(args):
     for entrada in entradas:
         try:
             if entrada["video"].startswith("http"):  # los reels del día viven en la rama «medios»
-                video = bajar_video(entrada["video"])
+                video = Video(bajar_video(entrada["video"]))
+                video.url = entrada["video"]
             else:
                 video = (AQUI / entrada["video"]).read_bytes()
         except OSError as e:
