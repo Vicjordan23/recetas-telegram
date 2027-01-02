@@ -88,9 +88,10 @@
       "id": "6b3903fb5491fab350bfd2ca"
     },
     "video-piezas-recetas": {
-      "estado": "revisar",
+      "estado": "enviado",
       "fecha": "2027-01-02",
-      "intentos": 1
+      "intentos": 1,
+      "id": "6b39200d5491fab350ce7678"
     }
   }
 }
