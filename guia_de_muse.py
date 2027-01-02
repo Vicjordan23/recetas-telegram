@@ -32,7 +32,7 @@ def con_enlaces(t):
 
 def tabla(t):
     cab = "".join(f'<th style="background:#7c1d14!important;color:#fff!important">{e(x)}</th>' for x in t["columnas"])
-    filas = "".join("<tr>" + "".join(f'<td style="background:{("#fff", "#fbf1f0")[i % 2]}!important">{e(x)}</td>' for x in f) + "</tr>"
+    filas = "".join("<tr>" + "".join(f'<td style="background:{("#fff", "#fbf1f0")[i % 2]}!important">{con_enlaces(x)}</td>' for x in f) + "</tr>"
                     for i, f in enumerate(t["filas"]))
     return f'<div class="raf-table-wrap"><table class="af-specs-table"><thead><tr>{cab}</tr></thead><tbody>{filas}</tbody></table></div>'
 
@@ -55,6 +55,10 @@ def montar(g, a):
     esquema = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q["pregunta"], "acceptedAnswer": {"@type": "Answer", "text": q["respuesta"]}} for q in g["preguntas"]]},
         ensure_ascii=False).replace("</", "<\\/")
+    # «sin_fuentes»: guías hechas solo con recetas nuestras, sin fabricantes que citar
+    consultadas = "" if a.get("sin_fuentes") else (
+        f'<section class="raf-section"><h2>Fuentes</h2><p>Consultadas el {a["consulta"]}: {fuentes}, y las fichas de Amazon.es de los '
+        'productos enlazados. No hemos probado estos aparatos ni tenemos relación con las marcas.</p></section>\n')
     return (
         '<!-- wp:html -->\n<article class="af-recipe raf-modern-recipe"><section class="raf-hero-modern"><div class="raf-hero-image">'
         f'<img src="{a["foto_url"]}" alt="{html.escape(g["titulo"])}"><div class="raf-hero-overlay"></div><div class="raf-hero-content">'
@@ -62,8 +66,7 @@ def montar(g, a):
         f'<p class="raf-hero-subtitle">{e(a["subtitulo"])}</p></div></div><div class="raf-hero-info">{datos}</div>'
         '<a href="#sec-1" class="raf-main-cta">Ver la guía ↓</a></section>\n<div class="raf-layout"><main class="raf-main-content">'
         f'<div class="raf-tip-modern"><div class="raf-tip-icon">💡</div><div><h3>Respuesta rápida</h3><p>{e(g["respuesta"])}</p></div></div>\n'
-        f'{secciones}\n<section class="raf-section"><h2>Fuentes</h2><p>Consultadas el {a["consulta"]}: {fuentes}, y las fichas de Amazon.es de los '
-        'productos enlazados. No hemos probado estos aparatos ni tenemos relación con las marcas.</p></section>\n'
+        f'{secciones}\n{consultadas}'
         f'<section class="af-faq raf-faq-modern"><h2>Preguntas frecuentes</h2>{faq}</section></main></div>\n'
         f'<script type="application/ld+json">{esquema}</script></article>\n<!-- /wp:html -->\n')
 
