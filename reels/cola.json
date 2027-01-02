@@ -3951,5 +3951,82 @@
         ]
       ]
     }
+  },
+  {
+    "id": "extra-2027-01-02-1-ESPACIO",
+    "desde": "2027-01-02 19:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2027-01-02-1-ESPACIO.mp4",
+    "facebook": "🚀 ¿Qué cenamos hoy?\nDel espacio a la plaza de Santa Ana en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: https://recetasdeairfryer.com/?utm_source=facebook&utm_medium=social&utm_campaign=espacio-santaana\n📢 Telegram: https://t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "instagram": "🚀 ¿Qué cenamos hoy?\nDel espacio a la plaza de Santa Ana en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "tiktok": "🚀 ¿Qué cenamos hoy?\nDel espacio a la plaza de Santa Ana en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n👉 Recetas fáciles y freidoras de aire comparadas: recetasdeairfryer.com (enlace en la bio)\n📢 Telegram: t.me/recetasdeairfryer_es\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Airfryer #FreidoraDeAire #RecetasFaciles #Cena #Madrid",
+    "telegram": {
+      "texto": "🚀 ¿Qué cenamos hoy?\nDel espacio a la plaza de Santa Ana en 6 segundos… y directos a la puerta de Recetas de Airfryer.\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.",
+      "botones": [
+        [
+          "🌐 Entrar en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/?utm_source=telegram&utm_medium=social&utm_campaign=espacio-santaana"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "extra-2027-01-02-2-B0CP1887MD",
+    "desde": "2027-01-02 20:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2027-01-02-2-B0CP1887MD.mp4",
+    "facebook": "🔥 JATA JEFR1229 Freidora de Aire 5L\n\n💶 PRECIO: 45,00 € (el 02/01)\n\nSi cenas tarde porque el horno tarda, mira esto. JATA JEFR1229 Freidora de Aire 5L, un 50 % menos hoy.\n\n🌐 Ficha y recetas: https://recetasdeairfryer.com/producto/b0cp1887md/?utm_source=facebook&utm_medium=social&utm_campaign=video-jata-jefr1229-freidora-de-aire-5l\n🛒 Comprar: https://www.amazon.es/dp/B0CP1887MD?tag=freidoras002-21\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "instagram": "🔥 JATA JEFR1229 Freidora de Aire 5L\n\n💶 PRECIO: 45,00 € (el 02/01)\n\nSi cenas tarde porque el horno tarda, mira esto. JATA JEFR1229 Freidora de Aire 5L, un 50 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "tiktok": "🔥 JATA JEFR1229 Freidora de Aire 5L\n\n💶 PRECIO: 45,00 € (el 02/01)\n\nSi cenas tarde porque el horno tarda, mira esto. JATA JEFR1229 Freidora de Aire 5L, un 50 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "telegram": {
+      "texto": "🔥 JATA JEFR1229 Freidora de Aire 5L\n\n💶 PRECIO: 45,00 € (el 02/01)\n\nSi cenas tarde porque el horno tarda, mira esto. JATA JEFR1229 Freidora de Aire 5L, un 50 % menos hoy.\n\nEnlace de afiliado de Amazon. Voz creada con IA.",
+      "botones": [
+        [
+          "🛒 Comprar en Amazon",
+          "https://www.amazon.es/dp/B0CP1887MD?tag=freidoras002-21"
+        ],
+        [
+          "🔥 Más en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/producto/b0cp1887md/?utm_source=telegram&utm_medium=social&utm_campaign=video-jata-jefr1229-freidora-de-aire-5l"
+        ],
+        [
+          "📘 Síguenos en Facebook",
+          "https://www.facebook.com/1144067245466140"
+        ]
+      ]
+    },
+    "gancho": {
+      "formula": "si te pasa",
+      "hablado": "Si cenas tarde porque el horno tarda, mira esto.",
+      "pantalla": "¿CENAS TARDE POR EL HORNO?"
+    }
+  },
+  {
+    "id": "extra-2027-01-02-3-B0CRLF32GY",
+    "desde": "2027-01-02 21:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/medios/extra-2027-01-02-3-B0CRLF32GY.mp4",
+    "facebook": "🔥 Breville Freidora de aire Halo Flexi\n\n💶 PRECIO: 94,16 € (el 02/01)\n\n¿Encender el horno para cuatro croquetas? Breville Freidora de aire Halo Flexi, un 30 % menos hoy.\n\n🌐 Ficha y recetas: https://recetasdeairfryer.com/producto/b0crlf32gy/?utm_source=facebook&utm_medium=social&utm_campaign=video-breville-freidora-de-aire-halo-flexi\n🛒 Comprar: https://www.amazon.es/dp/B0CRLF32GY?tag=freidoras002-21\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "instagram": "🔥 Breville Freidora de aire Halo Flexi\n\n💶 PRECIO: 94,16 € (el 02/01)\n\n¿Encender el horno para cuatro croquetas? Breville Freidora de aire Halo Flexi, un 30 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "tiktok": "🔥 Breville Freidora de aire Halo Flexi\n\n💶 PRECIO: 94,16 € (el 02/01)\n\n¿Encender el horno para cuatro croquetas? Breville Freidora de aire Halo Flexi, un 30 % menos hoy.\n\n👉 Ficha, precio y recetas en recetasdeairfryer.com (enlace en la bio)\nEnlace de afiliado de Amazon. Voz creada con IA.",
+    "telegram": {
+      "texto": "🔥 Breville Freidora de aire Halo Flexi\n\n💶 PRECIO: 94,16 € (el 02/01)\n\n¿Encender el horno para cuatro croquetas? Breville Freidora de aire Halo Flexi, un 30 % menos hoy.\n\nEnlace de afiliado de Amazon. Voz creada con IA.",
+      "botones": [
+        [
+          "🛒 Comprar en Amazon",
+          "https://www.amazon.es/dp/B0CRLF32GY?tag=freidoras002-21"
+        ],
+        [
+          "🔥 Más en recetasdeairfryer.com",
+          "https://recetasdeairfryer.com/producto/b0crlf32gy/?utm_source=telegram&utm_medium=social&utm_campaign=video-breville-freidora-de-aire-halo-flexi"
+        ],
+        [
+          "📘 Síguenos en Facebook",
+          "https://www.facebook.com/1144067245466140"
+        ]
+      ]
+    },
+    "gancho": {
+      "formula": "pregunta",
+      "hablado": "¿Encender el horno para cuatro croquetas?",
+      "pantalla": "¿EL HORNO PARA CUATRO CROQUETAS?"
+    }
   }
 ]
