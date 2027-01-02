@@ -94,9 +94,10 @@
       "id": "6b39200d5491fab350ce7678"
     },
     "video-muse-recetas-2027-01-02": {
-      "estado": "revisar",
+      "estado": "enviado",
       "fecha": "2027-01-02",
-      "intentos": 1
+      "intentos": 1,
+      "id": "6b394b60392b2fb2d373e532"
     }
   }
 }
